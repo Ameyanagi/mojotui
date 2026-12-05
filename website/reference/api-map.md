@@ -15,7 +15,7 @@ This page is a navigational map of MojoTUI's public surface, not a replacement f
 | Edit text documents | `mojotui.editor` | `Document`, `EditorEngine`, `SelectionSet`, `Editor` |
 | Build text-entry forms | `mojotui.forms` | `TextInput`, `TextArea` |
 
-The top-level `mojotui` package re-exports common public types for convenience. Subpackages provide narrower import paths. Consult the [API stability tiers](/quality/compatibility) before depending on a particular surface: core rendering and terminal APIs have a different stability designation from the application, event, editor and forms layers.
+The top-level `mojotui` package re-exports common public types for convenience. Subpackages provide narrower import paths. Consult the [API stability tiers](/quality/api-stability) before depending on a particular surface: core rendering and terminal APIs have a different stability designation from the application, event, editor and forms layers.
 
 ## Recommended adoption paths
 
