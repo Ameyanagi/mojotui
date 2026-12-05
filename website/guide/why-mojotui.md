@@ -50,4 +50,4 @@ This is not a claim that every application belongs in a terminal. It is a claim 
 
 MojoTUI is informed by [Ratatui](https://ratatui.rs/) and the wider terminal-UI ecosystem. It borrows proven ideas where appropriate, but does not promise Rust or Ratatui source compatibility. Its API and architecture are developed for Mojo.
 
-[Explore the architecture](/mojotui/architecture/overview) · [Start building](/mojotui/guide/quickstart)
+[Explore the architecture](/architecture/overview) · [Start building](/guide/quickstart)
