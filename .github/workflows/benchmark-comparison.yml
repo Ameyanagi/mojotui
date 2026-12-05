@@ -1,0 +1,87 @@
+name: Mojo benchmark comparison
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: macOS ARM64 benchmark comparison
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out MojoTUI 0.1.1 baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: 8495fe460b20745591fab1cf9f925e685b774bed
+          path: baseline
+          persist-credentials: false
+
+      - name: Check out MojoTUI 0.2.0 candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: e37966e54beb619a05e2378f0b58102f69e63777
+          path: candidate
+          persist-credentials: false
+
+      - name: Set up baseline Pixi environment
+        uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
+        with:
+          pixi-version: v0.76.2
+          cache: false
+          run-install: false
+          working-directory: baseline
+
+      - name: Set up candidate Pixi environment
+        uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
+        with:
+          pixi-version: v0.76.2
+          cache: false
+          run-install: false
+          working-directory: candidate
+
+      - name: Record runner and compiler metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            date -u
+            uname -a
+            system_profiler SPHardwareDataType
+            echo "BASELINE"
+            (cd baseline && pixi run --locked mojo --version)
+            echo "CANDIDATE"
+            (cd candidate && pixi run --locked mojo --version)
+          } | tee benchmark-metadata.txt
+
+      - name: Run baseline benchmarks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd baseline
+          pixi run --locked bench 2>&1 | tee ../baseline-render.txt
+          pixi run --locked bench-collections 2>&1 | tee ../baseline-collections.txt
+          pixi run --locked bench-large-list 2>&1 | tee ../baseline-large-list.txt
+          pixi run --locked bench-editor 2>&1 | tee ../baseline-editor.txt
+
+      - name: Run candidate benchmarks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd candidate
+          pixi run --locked bench 2>&1 | tee ../candidate-render.txt
+          pixi run --locked bench-collections 2>&1 | tee ../candidate-collections.txt
+          pixi run --locked bench-large-list 2>&1 | tee ../candidate-large-list.txt
+          pixi run --locked bench-editor 2>&1 | tee ../candidate-editor.txt
+
+      - name: Upload raw benchmark evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mojo-1.0.0-vs-1.2.0-benchmarks
+          path: |
+            benchmark-metadata.txt
+            baseline-*.txt
+            candidate-*.txt
+          if-no-files-found: error
