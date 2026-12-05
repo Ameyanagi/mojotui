@@ -121,8 +121,9 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
       unsafe-boundary audit, README compilation, and API reference coverage.
 - [x] Run all examples and benchmark build targets.
 - [x] Run the complete PTY lifecycle and byte/ANSI short-write regression suites.
-- [x] Execute the CI benchmark validation against the recorded 1.0.0 baseline;
-      retain the existing thresholds.
+- [x] Build benchmark targets in CI.
+- [ ] Compare measured benchmark results with the recorded 1.0.0 baseline;
+      investigate material regressions before release.
 
 ### Gate 3 — package and consumer validation
 
