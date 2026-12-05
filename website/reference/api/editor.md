@@ -220,6 +220,20 @@ Never pass a terminal display column where an API expects a UTF-8 byte offset.
 - `encode_base64(text)`
 - `osc52_copy_sequence(text, max_bytes=100_000)`
 
+## Member index
+
+- `Document`: `revision`, `byte_length`, `newline_count`, `line_count`, `piece_count`, `is_utf8_boundary`, `insert`, `to_string`, `slice`, `delete`, `replace`, `create_marker`, `marker_offset`, `remove_marker`, `active_marker_count`, `line_of_offset`, `line_start`, `line_end`, `line_text`, `position_at`, `offset_at`, `tree_height`, `validate`.
+- `DocumentRevision`: equality comparison.
+- `EditorEngine`: `apply`, `insert`, `delete`, `replace`, `can_undo`, `can_redo`, `undo`, `redo`, `clear_history`.
+- `Selection`: `caret`, `start`, `end`, `is_empty`; `SelectionSet`: `primary_selection`, `normalize`.
+- `CursorMotion`: carries target offset and optional desired display column.
+- `HighlightState`: `request`, `apply`, `style_for`.
+- `FileMetadata`: `equals`; `LocalFileService`: `metadata`, `load`, `has_external_change`, `serialize`, `save_atomic`.
+- `Clipboard`: `read`, `write`; `MemoryClipboard` and `Osc52Clipboard` implement this contract.
+- `EditorCommand`: `insert`, `motion`; `EditorControllerAction`: `edit`.
+- `EditorState`: `scroll_lines`; `Editor`: `with_block`, `render`, `render_readonly`.
+- Helper functions: `next_grapheme_offset`, `previous_grapheme_offset`, `display_column`, `offset_for_display_column`, `move_vertical`, `move_selection_left`, `move_selection_right`, `move_selection_vertical`, `selected_text`, `execute_editor_command`, `default_editor_keymap`, `emacs_editor_keymap`, `vim_normal_keymap`, `vim_insert_keymap`, `text_input_action`, `terminal_text_input_command`, `encode_base64`, `osc52_copy_sequence`, `clipboard_round_trip`.
+
 ## Source map
 
 - [Document](https://github.com/zharia/mojotui/blob/main/mojotui/editor/document.mojo)
