@@ -58,6 +58,16 @@ export default defineConfig({
       '/reference/': [
         { text: 'API reference guides', items: [
           { text: 'API map', link: '/reference/api-map' },
+          { text: 'API by package', collapsed: false, items: [
+            { text: 'Core', link: '/reference/api/core' },
+            { text: 'Text and Unicode', link: '/reference/api/text' },
+            { text: 'Widgets', link: '/reference/api/widgets' },
+            { text: 'Terminal', link: '/reference/api/terminal' },
+            { text: 'Events and input', link: '/reference/api/events' },
+            { text: 'Application and runtime', link: '/reference/api/application' },
+            { text: 'Editor', link: '/reference/api/editor' },
+            { text: 'Forms', link: '/reference/api/forms' }
+          ]},
           { text: 'Widgets', link: '/reference/widgets' },
           { text: 'Text and Unicode', link: '/reference/text-unicode' },
           { text: 'Layout and styling', link: '/reference/layout-styling' },
