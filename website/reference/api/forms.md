@@ -7,7 +7,7 @@ The `forms` package provides editor-backed and simple terminal form controls. It
 
 ## `TextInput`
 
-Single-line editable text control. It is a stateful widget using `EditorState` for text, selection, cursor and history semantics. Construct with its initial/configuration values, optionally decorate it with `with_block(block)`, and render with `render(area, buffer, state)`.
+Single-line editable text control. It is a stateful widget using `EditorState` for text, selection, cursor and history semantics. Its constructor accepts `placeholder: Line = Line()`, `focused: Bool = False`, and optional base, placeholder and cursor styles. It does not take the editable text itself: the caller supplies persistent `EditorState`. Use the static `TextInput.with_block(block, ...)` factory to add a block, then render with `render(area, buffer, state) .
 
 - `render_readonly(...)` renders a non-interactive projection.
 - `execute_text_input_command(state, command)` applies a typed editor/text-input command to the supplied state.
@@ -16,17 +16,17 @@ The control does not own the application's model. The caller owns and persists `
 
 ## `TextArea`
 
-Multiline editable text control, also backed by `EditorState`. It shares the editor's document, selection, movement and history semantics rather than introducing a second text-storage implementation. It supports `render` and `render_readonly`.
+Multiline editable text control, also backed by `EditorState`. Its constructor accepts `wrap_mode` (default `WrapMode.SOFT`), `tab_width` (default 4), `show_line_numbers` (default false) and `style`. It shares the editor's document, selection, movement and history semantics rather than introducing a second text-storage implementation. It supports `render` and `render_readonly`; unlike `TextInput`, it has no `with_block` factory.
 
 Use `TextInput` for one-line entry and `TextArea` for multiline content. For full editor behaviour, use the `Editor` widget directly.
 
 ## `Checkbox`
 
-Stateless visual checkbox. Its checked value is supplied when constructing/rendering the widget; the application owns the actual boolean and maps activation input into an application message that changes it.
+A stateless visual checkbox. Construct with `label: Line`, optional `checked` and `focused` booleans, and base/focused styles. The application owns the authoritative boolean and maps activation input into a message that changes it.
 
 ## `Button`
 
-Stateless button presentation. It renders a label and visual state; it does not invoke a callback or mutate application state. The application owns activation handling and any resulting action.
+Stateless button presentation. Construct with `label: Line`, optional `focused` boolean, and base/focused styles. It renders a label and visual state; it does not invoke a callback or mutate application state. The application owns activation handling and any resulting action.
 
 ## State and command flow
 
