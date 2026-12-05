@@ -7,7 +7,7 @@ hero:
   text: Terminal interfaces, reimagined for Mojo.
   tagline: A typed, immediate-mode toolkit for building capable, responsive and testable terminal applications. Native in spirit. Explicit by design.
   image:
-    src: /mojotui/mojotui-mark.svg
+    src: /mojotui-mark.svg
     alt: MojoTUI mark
   actions:
     - theme: brand
