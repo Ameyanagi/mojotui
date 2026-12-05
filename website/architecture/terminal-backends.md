@@ -22,4 +22,4 @@ Backends expose configured terminal capabilities. Colour resolution consumes tho
 
 Pseudo-terminal tests exercise startup, restoration, resize, input and failure paths. Leaving a shell in raw mode after an ordinary application failure is a serious defect.
 
-[Terminal assumptions](https://github.com/zharia/mojotui/blob/main/docs/terminals.md) · [Testing strategy](/mojotui/quality/testing)
+[Terminal assumptions](https://github.com/zharia/blob/main/docs/terminals.md) · [Testing strategy](/quality/testing)
