@@ -11,7 +11,7 @@ pixi install --locked
 pixi run --locked check
 ```
 
-The aggregate task runs the test suite, formatting and static checks, release-contract tests, and source-archive smoke tests. The current task graph is defined in [pixi.toml](https://github.com/zharia/mojotui/blob/main/pixi.toml).
+The aggregate task runs the Mojo tests and executable fixtures, PTY and file-service probes, formatting and static checks, release-contract tests, and source-archive handoff tests. The separate [source-artifact workflow](https://github.com/zharia/mojotui/actions/workflows/artifact-smoke.yml) restores the canonical archive and compiles a consumer from that extracted source on the supported platform matrix. The current task graph is defined in [pixi.toml](https://github.com/zharia/mojotui/blob/main/pixi.toml).
 
 ## What the checks cover
 
@@ -25,7 +25,7 @@ The aggregate task runs the test suite, formatting and static checks, release-co
 | Compiler diagnostics | Package compilation with warnings treated as errors |
 | Type policy | Static scan for prohibited declarations and dynamic escape-hatch types |
 | Unsafe boundary | Audit that pointer and FFI operations remain inside the approved platform module |
-| Source distribution | Archive checksum, extraction and fresh consumer smoke tests |
+| Source distribution | Archive handoff tests in the aggregate check; extracted-source consumer smoke in the separate artifact workflow |
 
 ## Focused development checks
 
