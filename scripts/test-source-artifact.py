@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix="mojotui-artifact-test-") as folder:
     root = pathlib.Path(folder)
     repo, archives, restored = (root / name for name in ("repo", "archives", "restored"))
     repo.mkdir()
-    for name in ("pixi.toml", "pixi.lock", "mojotui/__init__.mojo", "conda.recipe/recipe.yaml", "conda.recipe/test_package.mojo"):
+    for name in ("pixi.toml", "pixi.lock", "moji/__init__.mojo", "moji/UPSTREAM.md", "mojotui/__init__.mojo", "conda.recipe/recipe.yaml", "conda.recipe/test_package.mojo"):
         path = repo / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"fixture for {name}\n")

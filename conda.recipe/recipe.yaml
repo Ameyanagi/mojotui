@@ -1,5 +1,5 @@
 context:
-  version: "0.1.2"
+  version: "0.2.0"
 
 package:
   name: mojo-mojotui
@@ -11,18 +11,16 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile --Werror --warn-on-unstable-apis -I ${{ PREFIX }}/lib/mojo mojotui -o ${{ PREFIX }}/lib/mojo/mojotui.mojoc
+    - mojo precompile --Werror --warn-on-unstable-apis -I ${{ SRC_DIR }} moji -o ${{ PREFIX }}/lib/mojo/moji.mojoc
+    - mojo precompile --Werror --warn-on-unstable-apis -I ${{ SRC_DIR }} -I ${{ PREFIX }}/lib/mojo mojotui -o ${{ PREFIX }}/lib/mojo/mojotui.mojoc
 
 requirements:
   build:
-    - mojo-compiler ==1.0.0
-    - mojo-moji ==0.1.0
+    - mojo-compiler ==1.2.0
   host:
-    - mojo-compiler ==1.0.0
-    - mojo-moji ==0.1.0
+    - mojo-compiler ==1.2.0
   run:
-    - mojo-compiler ==1.0.0
-    - mojo-moji ==0.1.0
+    - mojo-compiler ==1.2.0
 
 tests:
   - script:
@@ -38,6 +36,8 @@ about:
   license_file:
     - LICENSE-MIT
     - LICENSE-APACHE
+    - moji/LICENSE-MIT
+    - moji/LICENSE-APACHE
   summary: A terminal user-interface library for Mojo.
 
 extra:

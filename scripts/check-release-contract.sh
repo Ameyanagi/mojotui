@@ -12,7 +12,6 @@ fi
 workspace_version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' pixi.toml)"
 recipe_version="$(sed -n 's/^  version: "\([^"]*\)"$/\1/p' conda.recipe/recipe.yaml)"
 workspace_mojo="$(sed -n 's/^mojo = "\([^"]*\)"$/\1/p' pixi.toml)"
-workspace_moji="$(sed -n 's/^mojo-moji = "\([^"]*\)"$/\1/p' pixi.toml)"
 
 [[ "$workspace_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
   echo "release version must be one semantic version; found '${workspace_version:-none}'" >&2
@@ -26,41 +25,43 @@ workspace_moji="$(sed -n 's/^mojo-moji = "\([^"]*\)"$/\1/p' pixi.toml)"
   echo "recipe version '$recipe_version' does not match workspace '$workspace_version'" >&2
   exit 1
 }
-[[ "$workspace_mojo" == "==1.0.0" ]] || {
-  echo "workspace must pin mojo ==1.0.0; found '${workspace_mojo:-none}'" >&2
+[[ "$workspace_mojo" =~ ^==[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+  echo "workspace must pin one exact stable Mojo version; found '${workspace_mojo:-none}'" >&2
   exit 1
 }
-[[ "$workspace_moji" == "==0.1.0" ]] || {
-  echo "workspace must pin mojo-moji ==0.1.0; found '${workspace_moji:-none}'" >&2
+
+[[ -f moji/UPSTREAM.md ]] || {
+  echo "vendored Moji source provenance is missing" >&2
+  exit 1
+}
+grep -Fq "6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e" moji/UPSTREAM.md || {
+  echo "vendored Moji source commit does not match the reviewed upstream snapshot" >&2
   exit 1
 }
 
 for section in build host run; do
-  for expected in "mojo-compiler ==1.0.0" "mojo-moji ==0.1.0"; do
-    awk -v wanted="$section" -v expected="$expected" '
-      $0 == "requirements:" { in_requirements = 1; next }
-      in_requirements && /^[^ ]/ { in_requirements = 0 }
-      in_requirements && /^  [[:alnum:]_-]+:$/ {
-        current = $1
-        sub(/:$/, "", current)
-      }
-      in_requirements && current == wanted && /^    - / {
-        dependency = substr($0, 7)
-        name = dependency
-        sub(/ .*/, "", name)
-        expected_name = expected
-        sub(/ .*/, "", expected_name)
-        if (name == expected_name) {
-          total += 1
-          if (dependency == expected) exact += 1
-        }
-      }
-      END { exit !(total == 1 && exact == 1) }
-    ' conda.recipe/recipe.yaml || {
-      echo "recipe $section must contain exactly '$expected'" >&2
-      exit 1
+  awk -v wanted="$section" -v expected="mojo-compiler $workspace_mojo" '
+    $0 == "requirements:" { in_requirements = 1; next }
+    in_requirements && /^[^ ]/ { in_requirements = 0 }
+    in_requirements && /^  [[:alnum:]_-]+:$/ {
+      current = $1
+      sub(/:$/, "", current)
     }
-  done
+    in_requirements && current == wanted && /^    - / {
+      dependency = substr($0, 7)
+      name = dependency
+      sub(/ .*/, "", name)
+      if (name == "mojo-compiler") {
+        total += 1
+        if (dependency == expected) exact += 1
+      }
+      if (name == "mojo-moji") unexpected += 1
+    }
+    END { exit !(total == 1 && exact == 1 && unexpected == 0) }
+  ' conda.recipe/recipe.yaml || {
+    echo "recipe $section must contain exactly '$workspace_mojo' compiler and no external mojo-moji dependency" >&2
+    exit 1
+  }
 done
 
 escaped_version="${workspace_version//./\\.}"

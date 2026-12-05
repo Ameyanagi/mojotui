@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
   workflow_dispatch:
 
@@ -67,7 +67,8 @@ jobs:
       - uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
         with:
           pixi-version: v0.76.2
-          cache: true
+          cache: false
+          run-install: false
           working-directory: ${{ runner.temp }}/mojotui-source
       - name: Build and inspect installed package
         working-directory: ${{ runner.temp }}/mojotui-source

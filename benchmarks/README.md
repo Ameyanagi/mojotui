@@ -33,8 +33,14 @@ changed cell, and an unchanged frame. It deliberately excludes terminal I/O and
 emulator painting.
 
 The collections suite constructs 50,000 uniform list items and table rows before
-measurement, then repeatedly jumps between distant 80x24 viewports. It isolates
-viewport adjustment and visible-row rendering from collection construction.
+measurement, then measures 500 distant 80x24 viewport jumps per sample. Five
+warm-up samples are discarded; 101 independent sample means are retained in
+acquisition order in the raw output, then sorted for nearest-rank p50/p95
+reporting. At 101 samples, p50 and p95 use the 51st and 96th ordered values
+respectively. Retaining acquisition order makes transient contention and
+within-run drift inspectable rather than hiding them behind percentile
+summaries. The suite isolates viewport adjustment and visible-row rendering
+from collection construction.
 
 The large-list suite reports nearest-rank p50/p95 construction and viewport
 frame time for eager `List` and lazy `VirtualList` versions of the same 50,000
@@ -54,6 +60,11 @@ sample $! 7 -file /tmp/mojotui-eager-profile.txt
 .pixi/large-list-profile profile-virtual &
 sample $! 7 -file /tmp/mojotui-virtual-profile.txt
 ```
+
+The editor suite measures middle insert/delete operations, undo/redo history,
+and 80x24 viewport rendering against a 10 MiB ASCII document. Each metric is
+collected over independent samples after warm-up; editor setup and history
+population are outside the corresponding timed region.
 
 The profiling task requests `-O3 -g1`: optimized code plus line-table symbols.
 Mojo 1.0 already defaults to optimization level 3, so this makes the evidence
@@ -78,3 +89,37 @@ both p50 and p95; generating and highlighting the 24 visible rows produced
 formatting for removal of the 50,000-row startup phase and an 84% lower sampled
 process peak in these two profiling workloads. Re-run the suites on the target
 machine rather than treating these observations as universal constants.
+
+
+## Mojo 1.0.0 / 1.2.0 release comparison
+
+The `benchmark-comparison.yml` workflow runs the same benchmark source against
+the MojoTUI 0.1.1 baseline and the MojoTUI 0.2.0 / Mojo 1.2.0 candidate on the
+same macOS ARM64 runner. It overlays the benchmark harness from the pull request
+onto both immutable source revisions, disables Pixi caching, and uses each
+revision's committed lockfile. Four full rounds alternate execution order
+(A/B, B/A, A/B, B/A) to reduce runner-order effects. Host/compiler metadata and
+all raw suite output are uploaded as one workflow artifact.
+
+The comparison is deliberately pinned to immutable revisions:
+
+- Baseline: `8495fe460b20745591fab1cf9f925e685b774bed` (MojoTUI 0.1.1,
+  Mojo 1.0.0).
+- Candidate: `e37966e54beb619a05e2378f0b58102f69e63777` (MojoTUI 0.2.0,
+  Mojo 1.2.0).
+
+Run it by opening a pull request against `milestone/mojo-1.2.0`, or dispatching
+the workflow manually from a branch containing the intended benchmark harness.
+Preserve the workflow artifact with any published comparison.
+
+This remains a release-to-release workload comparison, not a compiler-only
+experiment: the framework dependency composition changed between revisions.
+Using one benchmark harness controls workload drift, but it does not isolate
+compiler effects from dependency/runtime effects. Do not attribute a measured
+delta solely to Mojo 1.2.0. Likewise, do not compare these hosted-runner
+results directly with the historical Apple M4 measurements above; compare the
+two revisions within the same workflow execution and report runner metadata.
+
+A valid report must retain raw output, identify failed or missing suites, and
+compare matching metrics only. Do not infer a speedup from unlike metrics or
+from the historical profile figures.

@@ -1,0 +1,169 @@
+# Mojo 1.2.0 migration
+
+## Objective
+
+Move MojoTUI from exact stable Mojo 1.0.0 to exact stable Mojo 1.2.0 without
+weakening its type, warning, determinism, test, package, or platform contracts.
+The unchecked release-note audit bullets below remain explicit manual review
+items; passing CI and package tests do not, by themselves, attest each item.
+This migration also replaces the separately compiled Moji package with a
+source-vendored dependency compiled in the same compiler environment.
+
+Engineering changes are developed on dedicated branches and consolidated in
+`milestone/mojo-1.2.0`. Promotion to `main` is a separate milestone pull
+request and requires explicit authorisation.
+
+## Dependency decision
+
+Moji 0.2.0 is available in
+[`zharia/moji`](https://github.com/zharia/moji), at immutable commit
+`6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`.
+
+MojoTUI vendors the complete `src/moji/` package at repository root as
+`moji/`, retaining both upstream licence files. The exact source provenance
+is recorded in [`moji/UPSTREAM.md`](../moji/UPSTREAM.md).
+
+This is deliberate:
+
+- MojoTUI and Moji are compiled by the same exact Mojo compiler.
+- The package build emits both `moji.mojoc` and `mojotui.mojoc` into the
+  same package library directory.
+- The emitted MojoTUI package has no external `mojo-moji` runtime dependency.
+- The vendored source is present in Git archives and clean source builds; no
+  submodule initialisation or mutable network fetch is required.
+- Upstream updates are explicit source changes with a reviewed commit pin,
+  not an unconstrained dependency resolution.
+
+The source copy is a snapshot, not a claim that the two repositories share a
+release lifecycle. Update it only by reviewing a specific upstream commit,
+copying the complete package and licences, and changing the provenance record.
+
+## Baseline and constraints
+
+- Current package version for this migration: `0.2.0`.
+- Compiler: exact stable Mojo `1.2.0`.
+- Vendored Unicode/text dependency: Moji `0.2.0`.
+- Supported targets: `osx-arm64`, `linux-64`, and `linux-aarch64`.
+- Precompiled `.mojoc` files are compiler-specific and must be rebuilt with
+  the pinned compiler.
+- No external `mojo-moji` package is installed or declared.
+
+## Upstream migration evidence
+
+Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
+1.1.0 removals are cumulative:
+
+- [Mojo 1.1.0 release notes](https://mojolang.org/releases/v1.1.0/)
+- [Mojo 1.2.0 release notes](https://mojolang.org/releases/v1.2.0/)
+
+### Mojo 1.1.0 audit
+
+- [ ] Reject implicit variable declarations; walrus assignment must target an
+      existing variable.
+- [ ] Remove any remaining `read` argument convention; use `imm`.
+- [ ] Audit unified-closure changes and remove legacy closure parameter forms.
+- [ ] Audit `@parameter` syntax; use `comptime if` / `comptime for` and the
+      supported legacy closure decorator only where genuinely required.
+- [ ] Audit removed standard-library names and aliases, including
+      `UnsafeMaybeUninit`, `InlineArray`, pointer/origin aliases, and removed
+      overloads.
+- [ ] Audit old pointer spellings and deprecated APIs under the project's
+      warnings-as-errors policy.
+- [x] Replace deprecated `as_c_string_slice()` with
+      `as_c_string_span()` where used.
+- [ ] Confirm no dependency uses the removed public async task API or
+      `.mojopkg` artifacts.
+
+### Mojo 1.2.0 audit
+
+- [ ] Confirm no mutation is attempted through `StringSpan`; removed
+      `MutStringSpan` / `MutStringSlice` names must not be used.
+- [ ] Replace pointer-and-length byte hashing with `hash_bytes()` and use
+      `std.hash` where applicable.
+- [ ] Audit empty tuple type positions: use `Tuple[]`; `()` denotes a tuple
+      value.
+- [ ] Audit asynchronous spellings. Unprefixed `async` / `await` now warn
+      that async remains unstable; do not introduce async as a dependency of
+      the synchronous runtime-neutral host.
+- [ ] Audit remaining FFI character assumptions for target-specific `c_char`
+      signedness. Linux ARM64 is included in the test matrix.
+- [ ] Review pattern matching only where it improves clarity; new syntax is
+      not a migration requirement.
+
+## Migration sequence and gates
+
+### Gate 0 — dependency source and provenance
+
+- [x] Obtain Moji source compatible with Mojo 1.2.0.
+- [x] Pin the source to an immutable upstream commit.
+- [x] Vendor the complete package and both upstream licences.
+- [x] Remove the separately compiled package from workspace dependencies.
+- [x] Add and verify consumer tests for the vendored public Moji API in source and installed-package environments.
+
+### Gate 1 — compiler and source migration
+
+- [x] Pin exact Mojo 1.2.0 in `pixi.toml`.
+- [x] Regenerate `pixi.lock` using Pixi; never edit the lock manually.
+- [x] Update the Conda recipe to compile vendored Moji and MojoTUI with exact
+      Mojo 1.2.0.
+- [x] Update release-contract and package-metadata checks for source provenance
+      and the absence of an external Moji runtime package.
+- [x] Resolve compiler diagnostics without suppressing warnings or weakening
+      strict typing; the full CI suite passes.
+- [x] Keep raw pointers and FFI confined to the audited platform boundary;
+      ABI-sensitive corrections are covered by the passing regression suite.
+
+### Gate 2 — source validation
+
+- [x] Run the complete locked `pixi run check`.
+- [x] Run warnings-as-errors precompilation with unstable API warnings enabled
+      for both Moji and MojoTUI.
+- [x] Run compile-fail fixtures, strict type-policy checks, ontology checks,
+      unsafe-boundary audit, README compilation, and API reference coverage.
+- [x] Run all examples and benchmark build targets.
+- [x] Run the complete PTY lifecycle and byte/ANSI short-write regression suites.
+- [x] Build benchmark targets in CI.
+- [x] Compare measured benchmark results with the recorded 1.0.0 baseline;
+      preserve the four-round paired results and 101-sample collection distributions. No implementation regression is sufficiently repeatable to justify speculative widget changes.
+
+### Gate 3 — package and consumer validation
+
+- [x] Ensure the clean source archive includes the vendored Moji source.
+- [x] Build source and Conda packages from clean source archives.
+- [x] Verify exact compiler metadata and both compiled Mojo modules in the
+      emitted package on all supported targets.
+- [x] Install the package in fresh environments on macOS ARM64, Linux x86-64,
+      and Linux ARM64.
+- [x] Compile and run representative consumers against the installed package,
+      without importing the source checkout.
+- [x] Verify root and public subpackage imports, including editor, widgets,
+      forms, event parsing, file services, and terminal session APIs.
+
+### Gate 4 — release candidate
+
+- [x] Update compatibility, migration, changelog, README, and release docs.
+Do not publish a release until every platform and consumer gate is green.
+
+The current release workflow publishes a GitHub source archive. Conda packages
+are built and validated in CI but are not published to a hosted Conda channel.
+Therefore hosted-Conda consumer verification is not currently applicable. If
+hosted Conda distribution is required, its channel and publication credentials
+must be selected and a publish-plus-fresh-consumer workflow added before that
+claim can be made.
+
+Promotion to `main` must occur only through a separate milestone pull request
+and requires explicit authorisation.
+
+## Current status
+
+**Engineering validation complete — final release review remains.**
+Moji is vendored at immutable upstream commit
+`6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the Pixi lock was regenerated by
+Pixi. The full source, Nix, package/consumer, and clean-source-archive validations
+passed for macOS ARM64, Linux x86-64, and Linux ARM64. PRs #1–#6 are merged into
+`milestone/mojo-1.2.0`. The repeated release comparison and 101-sample collection
+follow-up are recorded in the benchmark report. The remaining release decisions are the distribution contract (source archive
+only, as the current workflow implements, or hosted Conda distribution), final
+release metadata review, and separately authorised promotion to `main`. The
+manual release-note audit bullets above remain open. No package or source
+release has been published.

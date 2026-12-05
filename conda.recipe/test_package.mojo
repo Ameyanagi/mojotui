@@ -2,6 +2,7 @@ from std.pathlib import Path
 from std.tempfile import TemporaryDirectory
 from std.testing import assert_equal, assert_false, assert_true
 
+from moji import GraphemeBoundaryIndex, GraphemeIndex, UNICODE_DATA_VERSION
 from mojotui import Point
 from mojotui.app import FocusId, FocusManager
 from mojotui.core import Buffer, Cell, Rect
@@ -50,6 +51,10 @@ def main() raises:
     check_installed_file_save()
     assert_true(Rect(2, 3, 4, 2).contains(Point(5, 4)))
     assert_equal(text_width("東京"), 4)
+    assert_equal(UNICODE_DATA_VERSION, "17.0.0")
+    var indexed_text = String("aé🇯🇵z")
+    var graphemes = GraphemeBoundaryIndex(indexed_text^)
+    assert_equal(graphemes.byte_offset(GraphemeIndex(2)).value(), 4)
 
     var buffer = Buffer(Rect(0, 0, 3, 1))
     var buffer_area = buffer.area.copy()
