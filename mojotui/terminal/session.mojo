@@ -1,6 +1,5 @@
 """Safe ownership of terminal presentation and raw-input state."""
 
-from std.io import FileDescriptor
 
 from ..platform import PosixTerminalMode, write_all
 
@@ -114,7 +113,7 @@ struct TerminalSession(Movable):
         output_descriptor: Int = 1,
         options: SessionOptions = SessionOptions(),
     ) raises:
-        if not FileDescriptor(output_descriptor).isatty():
+        if not RawFileDescriptor(output_descriptor).isatty():
             raise Error(
                 String(
                     "output descriptor ",
