@@ -106,7 +106,7 @@ An **adaptive colour** is unresolved appearance intent that selects an appropria
 
 An **input event** is a typed observation of user or terminal activity, such as a key, mouse action, paste, focus change or resize.
 
-A **input parser** incrementally transforms a byte stream into typed events. It must tolerate partial sequences and bounded input. It does not decide application meaning.
+An **input parser** incrementally transforms a byte stream into typed events. It must tolerate partial sequences and bounded input. It does not decide application meaning.
 
 A **keymap** interprets typed key observations as contextual, timed sequences and produces typed semantic actions. It belongs to the input/event layer: it does not own the application model or execute the actions it resolves. The application package retains a compatibility re-export for existing import paths; editor controllers depend directly on the event-layer contract.
 
