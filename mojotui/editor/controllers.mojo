@@ -2,7 +2,7 @@
 
 from std.collections import Optional
 
-from ..app.keymap import KeyChord, Keymap
+from ..event.keymap import KeyChord, Keymap
 from ..event.input import InputEvent, KeyEvent, PasteEvent
 from .commands import EditorCommand, EditorCommandKind
 
