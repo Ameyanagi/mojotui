@@ -113,7 +113,7 @@ struct TerminalSession(Movable):
         output_descriptor: Int = 1,
         options: SessionOptions = SessionOptions(),
     ) raises:
-        if not RawFileDescriptor(output_descriptor).isatty():
+        if not RawFileDescriptor(Int32(output_descriptor)).isatty():
             raise Error(
                 String(
                     "output descriptor ",

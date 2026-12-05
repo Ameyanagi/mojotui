@@ -99,7 +99,7 @@ struct PosixTerminalMode(Movable):
         self.saved = Array[UInt64, _TERMIOS_WORDS](fill=0)
         self.active = False
 
-        if not RawFileDescriptor(descriptor).isatty():
+        if not RawFileDescriptor(Int32(descriptor)).isatty():
             raise Error(
                 String(
                     "input descriptor ",
@@ -281,7 +281,7 @@ def read_available(descriptor: Int, limit: Int = 4096) raises -> List[UInt8]:
     """Read one ready descriptor through Mojo's safe `FileDescriptor` API."""
     var capacity = max(1, min(limit, 65536))
     var storage = List[UInt8](length=capacity, fill=0)
-    var fd = RawFileDescriptor(descriptor)
+    var fd = RawFileDescriptor(Int32(descriptor))
     var count = fd.read_bytes(storage)
     var result = List[UInt8](capacity=count)
     for index in range(count):

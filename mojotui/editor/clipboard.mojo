@@ -110,7 +110,7 @@ struct Osc52Clipboard(Clipboard):
 
     def write(mut self, var text: String) raises:
         var sequence = osc52_copy_sequence(text.copy(), self.max_bytes)
-        var output = RawFileDescriptor(self.output_descriptor)
+        var output = RawFileDescriptor(Int32(self.output_descriptor))
         output.write_string(sequence)
         self.content = text^
 
