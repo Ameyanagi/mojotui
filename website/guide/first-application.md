@@ -35,7 +35,7 @@ The conceptual loop is:
 
 The application owns its domain state. Widgets receive the state they need; they do not become hidden state containers.
 
-See the [counter example](https://github.com/zharia/mojotui/blob/main/examples/counter.mojo), [dashboard](https://github.com/zharia/mojotui/blob/main/examples/dashboard.mojo) and [application model](/mojotui/architecture/application-model).
+See the [counter example](https://github.com/zharia/blob/main/examples/counter.mojo), [dashboard](https://github.com/zharia/blob/main/examples/dashboard.mojo) and [application model](/architecture/application-model).
 
 ## Keep the first increment small
 
