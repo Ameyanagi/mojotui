@@ -14,45 +14,45 @@
     in
     {
       devShells = forAllSystems (
-  system:
-  let
-    pkgs = import nixpkgs { inherit system; };
-    commonPackages = with pkgs; [
-      pixi
-      git
-      bash
-      coreutils
-      curl
-      gnumake
-      pkg-config
-      python3
-      ripgrep
-    ];
-    linuxPackages = with pkgs; [
-      clang
-      ncurses
-      libffi
-      zlib
-    ];
-    darwinPackages = with pkgs; [
-      libiconv
-      darwin.apple_sdk.frameworks.Security
-      darwin.apple_sdk.frameworks.SystemConfiguration
-    ];
-  in
-  {
-    default = pkgs.mkShell {
-      packages = commonPackages
-        ++ pkgs.lib.optionals pkgs.stdenv.isLinux linuxPackages
-        ++ pkgs.lib.optionals pkgs.stdenv.isDarwin darwinPackages;
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          commonPackages = with pkgs; [
+            pixi
+            git
+            bash
+            coreutils
+            curl
+            gnumake
+            pkg-config
+            python3
+            ripgrep
+          ];
+          linuxPackages = with pkgs; [
+            clang
+            ncurses
+            libffi
+            zlib
+          ];
+          darwinPackages = with pkgs; [
+            libiconv
+            darwin.apple_sdk.frameworks.Security
+            darwin.apple_sdk.frameworks.SystemConfiguration
+          ];
+        in
+        {
+          default = pkgs.mkShell {
+            packages = commonPackages
+              ++ pkgs.lib.optionals pkgs.stdenv.isLinux linuxPackages
+              ++ pkgs.lib.optionals pkgs.stdenv.isDarwin darwinPackages;
 
-      shellHook = ''
-        echo "MojoTUI Nix development shell"
-        echo "Next: pixi install --locked"
-        echo "Run checks with: pixi run --locked check"
-      '';
-    };
-  }
+            shellHook = ''
+              echo "MojoTUI Nix development shell"
+              echo "Next: pixi install --locked"
+              echo "Run checks with: pixi run --locked check"
+            '';
+          };
+        }
       );
 
       formatter = forAllSystems (
