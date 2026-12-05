@@ -56,6 +56,38 @@ def imported_modules(source: str) -> set[str]:
     return modules
 
 
+PURE_FORBIDDEN_MODULES = (
+    "std.io",
+    "std.time",
+    "std.pathlib",
+    "std.os",
+    "std.sys",
+    "std.ffi",
+    "platform",
+    "terminal",
+    "event",
+    "app",
+    "editor",
+    "forms",
+)
+
+
+def pure_import_violations(source: str) -> list[str]:
+    violations: list[str] = []
+    for module in imported_modules(source):
+        normalized = module.lstrip(".")
+        if normalized.startswith("std."):
+            if any(
+                normalized == item or normalized.startswith(item + ".")
+                for item in PURE_FORBIDDEN_MODULES
+                if item.startswith("std.")
+            ):
+                violations.append(module)
+        elif normalized.split(".", 1)[0] in PURE_FORBIDDEN_MODULES:
+            violations.append(module)
+    return sorted(violations)
+
+
 def dependency_violations(
     package: str, dependencies: set[str], packages: dict
 ) -> list[str]:
@@ -141,6 +173,14 @@ def self_test() -> None:
         "lower": {"allowed_dependencies": ["upper"]},
     }):
         fail(["cyclic package graph was accepted by ontology self-test"])
+    if pure_import_violations("from std.collections import List"):
+        fail(["pure package check rejected a safe collection import"])
+    if pure_import_violations("import std.io") != ["std.io"]:
+        fail(["pure package check accepted a direct I/O import"])
+    if pure_import_violations("from ..terminal.backend import Terminal") != [
+        "..terminal.backend"
+    ]:
+        fail(["pure package check accepted a terminal dependency"])
 
 
 def main() -> None:
@@ -174,36 +214,10 @@ def main() -> None:
             )
 
         if package in contract["pure_packages"]:
-            forbidden_modules = (
-                "std.io",
-                "std.time",
-                "std.pathlib",
-                "std.os",
-                "std.sys",
-                "std.ffi",
-                "platform",
-                "terminal",
-                "event",
-                "app",
-                "editor",
-                "forms",
-            )
-            for module in imported_modules(source):
-                normalized = module.lstrip(".")
-                if normalized.startswith("std."):
-                    if any(
-                        normalized == item or normalized.startswith(item + ".")
-                        for item in forbidden_modules
-                        if item.startswith("std.")
-                    ):
-                        errors.append(
-                            f"{relative}: pure package imports "
-                            f"effectful module {module}"
-                        )
-                elif normalized.split(".", 1)[0] in forbidden_modules:
-                    errors.append(
-                        f"{relative}: pure package imports forbidden module {module}"
-                    )
+            for module in pure_import_violations(source):
+                errors.append(
+                    f"{relative}: pure package imports forbidden module {module}"
+                )
 
     missing_packages = set(packages) - seen_packages
     for package in sorted(missing_packages):
