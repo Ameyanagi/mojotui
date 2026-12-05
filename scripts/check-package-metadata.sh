@@ -4,9 +4,8 @@ set -euo pipefail
 package_name='mojo-mojotui'
 version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' pixi.toml)"
 mojo_version="$(sed -n 's/^mojo = "==\([^"]*\)"$/\1/p' pixi.toml)"
-moji_version="$(sed -n 's/^mojo-moji = "==\([^"]*\)"$/\1/p' pixi.toml)"
-[[ -n "$mojo_version" && -n "$moji_version" ]] || {
-  echo "workspace must declare exact Mojo and Moji dependencies" >&2
+[[ -n "$mojo_version" ]] || {
+  echo "workspace must declare an exact Mojo compiler dependency" >&2
   exit 1
 }
 artifacts="$({
@@ -31,13 +30,20 @@ index_json="$extract_dir/info/index.json"
 grep -Fq '"name": "mojo-mojotui"' "$index_json"
 grep -Fq "\"version\": \"$version\"" "$index_json"
 compiler_dependencies="$(grep -o '"mojo-compiler[^"]*"' "$index_json" || true)"
-moji_dependencies="$(grep -o '"mojo-moji[^"]*"' "$index_json" || true)"
 [[ "$compiler_dependencies" == "\"mojo-compiler ==${mojo_version}\"" ]] || {
   echo "expected exact runtime mojo-compiler ==${mojo_version}; found ${compiler_dependencies:-none}" >&2
   exit 1
 }
-[[ "$moji_dependencies" == "\"mojo-moji ==${moji_version}\"" ]] || {
-  echo "expected exact runtime mojo-moji ==${moji_version}; found ${moji_dependencies:-none}" >&2
+[[ -z "$(grep -o '"mojo-moji[^"]*"' "$index_json" || true)" ]] || {
+  echo "vendored Moji must not appear as an external runtime dependency" >&2
+  exit 1
+}
+find "$extract_dir" -type f -name 'moji.mojoc' -print -quit | grep -q . || {
+  echo "package is missing the compiled vendored moji.mojoc module" >&2
+  exit 1
+}
+find "$extract_dir" -type f -name 'mojotui.mojoc' -print -quit | grep -q . || {
+  echo "package is missing the compiled mojotui.mojoc module" >&2
   exit 1
 }
 

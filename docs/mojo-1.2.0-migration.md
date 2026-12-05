@@ -4,35 +4,48 @@
 
 Move MojoTUI from exact stable Mojo 1.0.0 to exact stable Mojo 1.2.0 without
 weakening its type, warning, determinism, test, package, or platform contracts.
-This is a compiler and artifact compatibility migration, not a feature-driven
-rewrite.
+This migration also replaces the separately compiled Moji package with a
+source-vendored dependency compiled in the same compiler environment.
 
-The migration is developed on `milestone/mojo-1.2.0`, based on
-`development`. It must merge back into `development`; promotion to `main`
-is a separate milestone decision.
+Development takes place on
+`feature/moji-0.2.0-mojo-1.2.0`, based on `milestone/mojo-1.2.0`.
+Only a completed milestone is to be promoted to `main` through a separate
+decision.
+
+## Dependency decision
+
+Moji 0.2.0 is available in
+[`zharia/moji`](https://github.com/zharia/moji), at immutable commit
+`6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`.
+
+MojoTUI vendors the complete `src/moji/` package at repository root as
+`moji/`, retaining both upstream licence files. The exact source provenance
+is recorded in [`moji/UPSTREAM.md`](../moji/UPSTREAM.md).
+
+This is deliberate:
+
+- MojoTUI and Moji are compiled by the same exact Mojo compiler.
+- The package build emits both `moji.mojoc` and `mojotui.mojoc` into the
+  same package library directory.
+- The emitted MojoTUI package has no external `mojo-moji` runtime dependency.
+- The vendored source is present in Git archives and clean source builds; no
+  submodule initialisation or mutable network fetch is required.
+- Upstream updates are explicit source changes with a reviewed commit pin,
+  not an unconstrained dependency resolution.
+
+The source copy is a snapshot, not a claim that the two repositories share a
+release lifecycle. Update it only by reviewing a specific upstream commit,
+copying the complete package and licences, and changing the provenance record.
 
 ## Baseline and constraints
 
-- Current published MojoTUI package: `0.1.2`.
-- Current workspace and recipe compiler: exact Mojo `1.0.0`.
-- Current Moji dependency: `mojo-moji==0.1.0`, built with exact Mojo
-  `1.0.0`.
+- Current package version for this migration: `0.2.0`.
+- Compiler: exact stable Mojo `1.2.0`.
+- Vendored Unicode/text dependency: Moji `0.2.0`.
 - Supported targets: `osx-arm64`, `linux-64`, and `linux-aarch64`.
-- The `.mojoc` artifact is compiler-specific. A Mojo 1.0.0 precompiled
-  dependency must not be assumed loadable by Mojo 1.2.0.
-
-**External prerequisite — now actively being resolved:** the upstream
-`Ameyanagi/moji` source and `mojo-moji 0.1.0` artifact remain pinned to Mojo
-1.0.0. A migration is now in progress in the user-owned fork
-[`zharia/moji`](https://github.com/zharia/moji), branch
-`milestone/mojo-1.2.0`, with draft
-[PR #1](https://github.com/zharia/moji/pull/1). That branch pins Mojo 1.2.0,
-builds compiler-specific package `0.2.0`, migrates the immutable grapheme
-origin model, and validates the Unicode 17 corpus. Linux source tests and
-Linux/macOS package builds have passed; the full macOS source test remains
-pending. The package has not yet been published to modular-community.
-MojoTUI must retain its 1.0.0 baseline until the Moji 0.2.0 recipe is accepted,
-published, and independently install-smoked.
+- Precompiled `.mojoc` files are compiler-specific and must be rebuilt with
+  the pinned compiler.
+- No external `mojo-moji` package is installed or declared.
 
 ## Upstream migration evidence
 
@@ -56,8 +69,7 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 - [ ] Audit old pointer spellings and deprecated APIs under the project's
       warnings-as-errors policy.
 - [ ] Replace deprecated `as_c_string_slice()` with
-      `as_c_string_span()` where used. The current POSIX boundary contains
-      calls to the former spelling.
+      `as_c_string_span()` where used.
 - [ ] Confirm no dependency uses the removed public async task API or
       `.mojopkg` artifacts.
 
@@ -79,24 +91,22 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 
 ## Migration sequence and gates
 
-### Gate 0 — dependency readiness
+### Gate 0 — dependency source and provenance
 
-- [ ] Obtain a Moji source release that supports Mojo 1.2.0.
-- [ ] Build and publish a new immutable `mojo-moji` package version with exact
-      Mojo 1.2.0 build, host, and run requirements.
-- [ ] Verify that package exists for all three supported platforms and that
-      its installed-package test and clean consumer test pass.
-- [ ] Record its exact version and artifact provenance before changing this
-      workspace's dependency pin.
+- [x] Obtain Moji source compatible with Mojo 1.2.0.
+- [x] Pin the source to an immutable upstream commit.
+- [x] Vendor the complete package and both upstream licences.
+- [x] Remove the separately compiled package from workspace dependencies.
+- [ ] Add and verify a consumer test for the vendored public Moji API.
 
 ### Gate 1 — compiler and source migration
 
-- [ ] Pin exact Mojo 1.2.0 in `pixi.toml`.
+- [x] Pin exact Mojo 1.2.0 in `pixi.toml`.
 - [ ] Regenerate `pixi.lock` using Pixi; never edit the lock manually.
-- [ ] Update the Conda recipe to exact Mojo 1.2.0 and the verified Moji package.
-- [ ] Update release-contract and package-metadata checks so compiler versions
-      are derived from and cross-checked against the workspace/recipe rather
-      than hard-coded to 1.0.0.
+- [x] Update the Conda recipe to compile vendored Moji and MojoTUI with exact
+      Mojo 1.2.0.
+- [x] Update release-contract and package-metadata checks for source provenance
+      and the absence of an external Moji runtime package.
 - [ ] Resolve every compiler diagnostic without suppressing warnings or
       weakening strict typing.
 - [ ] Keep raw pointers and FFI confined to the existing audited platform
@@ -105,7 +115,8 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 ### Gate 2 — source validation
 
 - [ ] Run the complete locked `pixi run check`.
-- [ ] Run warnings-as-errors precompilation with unstable API warnings enabled.
+- [ ] Run warnings-as-errors precompilation with unstable API warnings enabled
+      for both Moji and MojoTUI.
 - [ ] Run compile-fail fixtures, strict type-policy checks, ontology checks,
       unsafe-boundary audit, README compilation, and API reference coverage.
 - [ ] Run all examples and benchmark build targets.
@@ -115,11 +126,12 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 
 ### Gate 3 — package and consumer validation
 
+- [x] Ensure the clean source archive includes the vendored Moji source.
 - [ ] Build source and Conda packages from a clean checkout.
-- [ ] Verify exact compiler and Moji dependencies in the emitted package
-      metadata on all supported targets.
-- [ ] Install the package in fresh Pixi environments on macOS ARM64, Linux
-      x86-64, and Linux ARM64.
+- [ ] Verify exact compiler metadata and both compiled Mojo modules in the
+      emitted package on all supported targets.
+- [ ] Install the package in fresh environments on macOS ARM64, Linux x86-64,
+      and Linux ARM64.
 - [ ] Compile and run representative consumers against the installed package,
       without importing the source checkout.
 - [ ] Verify root and public subpackage imports, including the editor and
@@ -129,16 +141,14 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 
 - [ ] Update compatibility, migration, changelog, README, and release docs.
 - [ ] Publish no artifact until every platform and consumer gate is green.
-- [ ] Use a new immutable compiler-specific package release; the provisional
-      next pre-1.0 package version is `0.2.0`.
 - [ ] Verify the hosted package from a fresh consumer environment.
 - [ ] Merge the completed milestone into `development`; promote to `main`
       only through a separate milestone pull request.
 
 ## Current status
 
-**Active — Gate 0 is in progress.** The Moji source migration is underway
-in [`zharia/moji#1`](https://github.com/zharia/moji/pull/1), but the
-compiler-specific 0.2.0 package is not yet published. No MojoTUI compiler pin
-change or 1.2.0 compatibility claim is permitted until that artifact is
-available and the full gates above pass.
+**Active — source integration and compiler migration are in progress.**
+The vendored dependency and metadata changes are prepared. The lockfile still
+requires regeneration with Pixi, and no Mojo 1.2.0 compatibility claim should
+be treated as verified until the locked source, package, and three-platform
+test gates pass.
