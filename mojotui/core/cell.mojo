@@ -1,6 +1,6 @@
 """A safe logical terminal cell."""
 
-from ..text.width import grapheme_width
+from .unicode import grapheme_width
 from .style import Style, StylePatch
 
 
