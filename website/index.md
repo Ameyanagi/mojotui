@@ -70,9 +70,9 @@ features:
   <div class="mt-eyebrow">A coherent system, not a widget grab-bag</div>
   <h2>Explore the framework</h2>
   <div class="mt-grid">
-    <div class="mt-card"><span class="mt-index">GUIDES</span><h3>Build your first interface</h3><p>Move from a reproducible environment to a working interactive application.</p><p><a href="/mojotui/guide/quickstart">Start building →</a></p></div>
-    <div class="mt-card"><span class="mt-index">ARCHITECTURE</span><h3>Understand the design</h3><p>Follow the rendering pipeline, application model, backends and ownership boundaries.</p><p><a href="/mojotui/architecture/overview">Explore architecture →</a></p></div>
-    <div class="mt-card"><span class="mt-index">REFERENCE</span><h3>Use the building blocks</h3><p>Discover widgets, layout, text, themes, editor and backend capabilities.</p><p><a href="/mojotui/reference/widgets">Browse reference →</a></p></div>
+    <div class="mt-card"><span class="mt-index">GUIDES</span><h3>Build your first interface</h3><p>Move from a reproducible environment to a working interactive application.</p><p><a href="./guide/quickstart">Start building →</a></p></div>
+    <div class="mt-card"><span class="mt-index">ARCHITECTURE</span><h3>Understand the design</h3><p>Follow the rendering pipeline, application model, backends and ownership boundaries.</p><p><a href="./architecture/overview">Explore architecture →</a></p></div>
+    <div class="mt-card"><span class="mt-index">REFERENCE</span><h3>Use the building blocks</h3><p>Discover widgets, layout, text, themes, editor and backend capabilities.</p><p><a href="./reference/widgets">Browse reference →</a></p></div>
   </div>
 </section>
 
