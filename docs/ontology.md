@@ -297,6 +297,18 @@ When proposing a new concept or API, answer these questions before adding it:
 A proposed abstraction that cannot answer these questions is not yet sufficiently defined for the public architecture.
 
 
+## 10. Source of truth and maintenance
+
+This ontology defines conceptual meaning and normative relationships. The following sources have distinct authority:
+
+- **This document:** terminology, entity identity, ownership concepts and architectural invariants.
+- [Architecture](../ARCHITECTURE.md): current package boundaries, implementation structure and data flow.
+- [API map](api.md): exported names and usage-oriented API inventory.
+- [Stability policy](stability.md): compatibility expectations for public surfaces.
+- **Source and tests:** executable behaviour and compiler-checked contracts.
+
+Do not use the ontology as a substitute for checking source signatures. Do not change an invariant merely to make an implementation convenient. When the architecture intentionally evolves, update the ontology, architecture documentation, affected API guides and tests together.
+
 ## 11. Executable conformance
 
 The conceptual rules above are backed by a machine-readable contract at
@@ -332,15 +344,3 @@ headless and PTY tests.
 the ontology, machine-readable contract, affected source, and tests in the
 same change. Do not widen an allowed dependency merely to silence a failure;
 justify the new edge against the design test in section 9.
-
-## 10. Source of truth and maintenance
-
-This ontology defines conceptual meaning and normative relationships. The following sources have distinct authority:
-
-- **This document:** terminology, entity identity, ownership concepts and architectural invariants.
-- [Architecture](../ARCHITECTURE.md): current package boundaries, implementation structure and data flow.
-- [API map](api.md): exported names and usage-oriented API inventory.
-- [Stability policy](stability.md): compatibility expectations for public surfaces.
-- **Source and tests:** executable behaviour and compiler-checked contracts.
-
-Do not use the ontology as a substitute for checking source signatures. Do not change an invariant merely to make an implementation convenient. When the architecture intentionally evolves, update the ontology, architecture documentation, affected API guides and tests together.
