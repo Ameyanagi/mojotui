@@ -56,6 +56,7 @@ export default defineConfig({
       ],
       '/reference/': [
         { text: 'API reference guides', items: [
+          { text: 'API map', link: '/reference/api-map' },
           { text: 'Widgets', link: '/reference/widgets' },
           { text: 'Text and Unicode', link: '/reference/text-unicode' },
           { text: 'Layout and styling', link: '/reference/layout-styling' },
