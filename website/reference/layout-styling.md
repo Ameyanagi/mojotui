@@ -18,4 +18,4 @@ Resolved colours support monochrome, ANSI-16, ANSI-256 and truecolor output. Ada
 
 Layout and colour resolution should depend on explicit inputs. Rendering must not query the terminal or ambient environment while drawing.
 
-[Themes and colour](/mojotui/guide/themes) · [Backends](/mojotui/reference/backends)
+[Themes and colour](/guide/themes) · [Backends](/reference/backends)
