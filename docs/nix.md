@@ -41,7 +41,7 @@ nix develop github:zharia/mojotui
 
 ## Locking
 
-The flake tracks the NixOS 26.05 nixpkgs channel. On first use, Nix resolves
+The flake tracks the NixOS 26.11 nixpkgs channel. On first use, Nix resolves
 that input and writes `flake.lock`. Commit the generated lock file so all
 contributors and CI use the same nixpkgs revision:
 
@@ -67,6 +67,10 @@ host must provide compatibility for conventional Linux ELF interpreters and
 shared libraries (commonly through the system's `nix-ld` configuration).
 The flake supplies development libraries but cannot enable a system-level
 NixOS module on behalf of the user.
+
+## Continuous integration
+
+The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64 for pushes and pull requests. It also checks the flake formatter. This validates the Nix environment independently of the Pixi test matrix.
 
 ## Formatting and inspection
 
