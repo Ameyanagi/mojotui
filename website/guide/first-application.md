@@ -19,7 +19,7 @@ def main() raises:
     print("Rendered a frame.")
 ```
 
-This path is useful for small utilities, snapshots and tests.
+This path is useful for small utilities, snapshots and tests. It is also a good way to learn the rendering primitives before taking on terminal lifecycle and event handling.
 
 ## Move to an interactive host
 
@@ -35,8 +35,10 @@ The conceptual loop is:
 
 The application owns its domain state. Widgets receive the state they need; they do not become hidden state containers.
 
-See the [counter example](https://github.com/zharia/blob/main/examples/counter.mojo), [dashboard](https://github.com/zharia/blob/main/examples/dashboard.mojo) and [application model](/architecture/application-model).
+Study the [counter example](https://github.com/zharia/mojotui/blob/main/examples/counter.mojo) first, then the more substantial [dashboard example](https://github.com/zharia/mojotui/blob/main/examples/dashboard.mojo). The [application model guide](/architecture/application-model) explains the contracts; the [runtime integration guide](/architecture/runtime-integration) explains where effects are executed.
 
 ## Keep the first increment small
 
 Start with one screen, one model and a small message type. Add subscriptions and effects only when the application needs them. The framework is designed to support larger systems, but it should not force their complexity into a small tool.
+
+For the full list of public types, see the [API map](/reference/api-map).
