@@ -68,6 +68,7 @@ export default defineConfig({
         { text: 'Engineering quality', items: [
           { text: 'Testing strategy', link: '/quality/testing' },
           { text: 'Performance', link: '/quality/performance' },
+          { text: 'API stability', link: '/quality/api-stability' },
           { text: 'Compatibility', link: '/quality/compatibility' },
           { text: 'Known limitations', link: '/quality/limitations' },
           { text: 'Accessibility', link: '/quality/accessibility' }
