@@ -150,6 +150,27 @@ Generic helper to invoke a `StatefulWidget` implementation with caller-owned sta
 - `render_widget(widget, area, buffer)`
 - `render_stateful_widget(widget, area, buffer, state)`
 
+## Member index
+
+This is the public member index for the core exported types; private helpers and underscore-prefixed implementation members are intentionally excluded.
+
+- `Point`: `translated`, `equals`.
+- `Size`: `is_empty`, `area`, `equals`.
+- `Rect`: `from_size`, `size`, `is_empty`, `area`, `right`, `bottom`, `contains`, `intersects`, `intersection`, `inset`, `centered`, `translated`, `union`, `equals`.
+- `Margin`: `uniform`.
+- `Constraint`: `length`, `minimum`, `maximum`, `percentage`, `ratio`, `fill`.
+- `Layout`: `horizontal`, `vertical`, `with_margin`, `with_uniform_margin`, `margin`, `horizontal_margin`, `vertical_margin`, `with_spacing`, `spacing`, `with_flex`, `flex`, `split`.
+- `Color`: `default`, `indexed`, `rgb`, `index`, `equals`.
+- `ModifierSet`: `union`, `contains`, `without`, `is_empty`.
+- `Style`: `plain`, `has`, `bold`, `italic`, `dim`, `underlined`, `reversed`, `crossed_out`, `fg`, `bg`, `patched`, `apply_patch`, `equals`.
+- `StylePatch`: `plain`, `bold`, `italic`, `dim`, `underlined`, `reversed`, `crossed_out`, `fg`, `bg`, `from_style`, `resolved`, `then`.
+- `TerminalCapabilities`: `conservative`, `headless`, `equals`.
+- `ProfiledColor`: `from_rgb`, `plain`, `resolve`.
+- `AdaptiveColor`: `resolve`.
+- `Cell`: `blank`, `trailing`, `from_grapheme`, `is_valid`, `equals`, `apply_style_patch`, `patched_style`.
+- `Buffer`: `contains`, `cell`, `set_cell`, `set_grapheme`, `set_string`, `fill`, `clear`, `patch_style`, `resize`, `merge`, `differences`, `changed_cell_count`, `validate_topology`, plus `len`.
+- `Widget` and `StatefulWidget`: `render`; use `render_widget` and `render_stateful_widget` for generic dispatch.
+
 ## Source map
 
 - [Geometry](https://github.com/zharia/mojotui/blob/main/mojotui/core/geometry.mojo)
