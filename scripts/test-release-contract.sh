@@ -80,6 +80,8 @@ git -C "$fixture_dir" tag --annotate v0.1.1 -m 'annotated release'
 
 write_metadata 0.1.1 '>=1.0'
 expect_failure 'an inexact workspace compiler' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
+write_metadata 0.1.1 ==1.0.0 '>=0.1'
+expect_failure 'an inexact workspace Moji pin' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
 write_metadata 0.1.1 ==1.2.0 ==0.2.0
 (cd "$fixture_dir" && bash "$contract_check" --metadata-only) >/dev/null
 write_metadata 0.1.1 ==1.2.0 ==0.2.0 0.1.1 ==1.0.0 ==0.2.0
