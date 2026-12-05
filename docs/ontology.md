@@ -314,7 +314,10 @@ Do not use the ontology as a substitute for checking source signatures. Do not c
 The conceptual rules above are backed by a machine-readable contract at
 [`architecture/ontology.json`](../architecture/ontology.json). It records the
 permitted package dependency edges, packages that must remain pure, the
-audited platform boundary, and source-level structural contracts.
+audited platform boundary, source-level structural contracts, and a verification
+evidence map for each architectural invariant. Every invariant is classified by
+its enforcement mechanism (static, structural or behavioural) and points to the
+relevant checker, test suite or source contract.
 
 Run the conformance gate directly:
 
