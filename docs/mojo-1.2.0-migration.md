@@ -144,12 +144,32 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 - [x] Update compatibility, migration, changelog, README, and release docs.
 Do not publish a release until every platform and consumer gate is green.
 
-The current release workflow publishes a GitHub source archive. Conda packages
-are built and validated in CI but are not published to a hosted Conda channel.
-Therefore hosted-Conda consumer verification is not currently applicable. If
-hosted Conda distribution is required, its channel and publication credentials
-must be selected and a publish-plus-fresh-consumer workflow added before that
-claim can be made.
+The release workflow in this repository publishes a GitHub source archive.
+It builds and validates Conda packages in CI, but does not publish them to a
+hosted channel.
+
+A hosted channel does exist at
+[`Ameyanagi/mojo-channel`](https://github.com/Ameyanagi/mojo-channel), but its
+current publisher is **not compatible with this fork's 0.2.0 candidate**:
+
+- Its build workflow checks out `Ameyanagi/mojotui`, not this repository
+  (`zharia/mojotui`). The candidate commit promoted here is therefore not the
+  source revision that the channel workflow would build.
+- Its source and artifact validators currently require exact Mojo `1.0.0`
+  metadata. This candidate requires exact Mojo `1.2.0`.
+- Its hosted-consumer workflow can verify MojoTUI, but only after the package
+  has been published through that channel's reviewed artifact-PR process.
+
+Do not dispatch the channel publisher for this candidate until the source
+repository/ref contract and exact-compiler validation have been updated and
+tested in `Ameyanagi/mojo-channel` (or an equivalent authorised publication
+path is established). A hosted publication is not complete until the exact
+package is installed and its consumer smoke test passes on all three native
+platforms.
+
+The source archive remains independently publishable through this repository's
+tag workflow. The release owner must explicitly choose whether to publish that
+source release first or hold publication until the hosted Conda path is ready.
 
 Promotion to `main` must occur only through a separate milestone pull request
 and requires explicit authorisation.
