@@ -78,7 +78,7 @@ The `Terminal` owns frame sequencing and presentation history. A frame is accept
 
 A **style** describes resolved appearance for cells. A **style patch** describes requested changes that compose with a base style. The distinction matters: patches preserve intent; resolved styles are suitable for concrete cells.
 
-A **grapheme cluster** is a user-perceived text unit; its terminal display width may be zero, one or multiple columns. MojoTUI must not assume one Unicode scalar or byte equals one terminal column. A wide grapheme occupies a leader cell and continuation cell(s) as represented by the buffer model.
+A **grapheme cluster** is a user-perceived text unit; its terminal display width may be zero, one or multiple columns. The low-level scalar/grapheme measurement primitive belongs to `core` because `Cell` uses it to enforce the cell-footprint invariant. The richer text package builds on that primitive and retains compatibility exports for the established text-width API. MojoTUI must not assume one Unicode scalar or byte equals one terminal column. A wide grapheme occupies a leader cell and continuation cell(s) as represented by the buffer model.
 
 ### 3.5 Widget
 
@@ -172,9 +172,9 @@ flowchart TD
 The rendering dependency direction is:
 
 ```text
-core values and buffer contracts
+core values, Unicode cell width and buffer contracts
             ↑
-      text primitives
+      rich-text primitives
             ↑
          widgets
 
