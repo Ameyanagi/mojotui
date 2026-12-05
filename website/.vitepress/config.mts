@@ -47,6 +47,7 @@ export default defineConfig({
       '/architecture/': [
         { text: 'System design', items: [
           { text: 'Architecture overview', link: '/architecture/overview' },
+          { text: 'Ontology', link: '/architecture/ontology' },
           { text: 'Rendering pipeline', link: '/architecture/rendering-pipeline' },
           { text: 'Application model', link: '/architecture/application-model' },
           { text: 'Terminal and backends', link: '/architecture/terminal-backends' },
