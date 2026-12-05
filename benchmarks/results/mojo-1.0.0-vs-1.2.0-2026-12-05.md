@@ -132,19 +132,19 @@ Percentages below are candidate-versus-baseline changes within each paired round
 
 | Workload | Round | p50 change | p95 change |
 |---|---:|---:|---:|
-| List viewport | 1 | +0.3% | −9.1% |
-| List viewport | 2 | −4.4% | −11.6% |
-| List viewport | 3 | −4.7% | −9.5% |
-| List viewport | 4 | +9.0% | +2.6% |
-| Table viewport | 1 | −0.8% | −4.6% |
+| List viewport | 1 | +0.3% | −10.5% |
+| List viewport | 2 | −4.6% | −11.8% |
+| List viewport | 3 | −5.0% | −10.1% |
+| List viewport | 4 | +9.0% | +3.5% |
+| Table viewport | 1 | −0.6% | −5.4% |
 | Table viewport | 2 | −4.4% | −8.8% |
-| Table viewport | 3 | −6.1% | −8.1% |
-| Table viewport | 4 | +7.2% | +4.4% |
+| Table viewport | 3 | −6.3% | −7.7% |
+| Table viewport | 4 | +7.1% | +4.4% |
 
 | Workload | Median of four paired p50 changes | Median of four paired p95 changes |
 |---|---:|---:|
-| List viewport | −2.1% | −9.3% |
-| Table viewport | −2.6% | −6.4% |
+| List viewport | −2.1% | −10.3% |
+| Table viewport | −2.5% | −6.5% |
 
 ### Interpretation
 
