@@ -207,7 +207,7 @@ The top-level `mojotui` namespace re-exports the following names from the owning
 
 ### `mojotui.event`
 
-`FocusEvent`, `InputEvent`, `InputLimits`, `InputParser`, `KeyCode`, `KeyEvent`, `KeyEventKind`, `KeyModifiers`, `MouseButton`, `MouseEvent`, `MouseKind`, `PasteEvent`, `PosixReactor`, `ReactorPoll`, `UnknownEvent`.
+`FocusEvent`, `InputEvent`, `InputLimits`, `InputParser`, `KeyCode`, `KeyEvent`, `KeyEventKind`, `KeyModifiers`, `MouseButton`, `MouseEvent`, `MouseKind`, `PasteEvent`, `PosixReactor`, `ReactorPoll`, `UnknownEvent`, `KeyChord`, `KeyResolution`, `Keymap`, `KeymapState`.
 
 ### `mojotui.app`
 
