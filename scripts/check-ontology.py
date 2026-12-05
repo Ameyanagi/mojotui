@@ -56,12 +56,18 @@ def imported_modules(source: str) -> set[str]:
     return modules
 
 
-def dependency_violations(package: str, dependencies: set[str], packages: dict) -> list[str]:
+def dependency_violations(
+    package: str, dependencies: set[str], packages: dict
+) -> list[str]:
     allowed = set(packages[package]["allowed_dependencies"])
     return sorted(
         dependency
         for dependency in dependencies
-        if dependency in packages and dependency != package and dependency not in allowed
+        if (
+            dependency in packages
+            and dependency != package
+            and dependency not in allowed
+        )
     )
 
 
@@ -72,7 +78,9 @@ def dependency_graph_errors(packages: dict) -> list[str]:
     for name, record in packages.items():
         for dependency in record["allowed_dependencies"]:
             if dependency not in packages:
-                errors.append(f"package {name!r} depends on undeclared package {dependency!r}")
+                errors.append(
+                    f"package {name!r} depends on undeclared package {dependency!r}"
+                )
                 continue
             indegree[name] += 1
             dependents[dependency].append(name)
@@ -89,7 +97,9 @@ def dependency_graph_errors(packages: dict) -> list[str]:
 
     if visited != len(packages):
         cyclic = sorted(name for name, degree in indegree.items() if degree > 0)
-        errors.append("package dependency graph contains a cycle involving: " + ", ".join(cyclic))
+        errors.append(
+            "package dependency graph contains a cycle involving: " + ", ".join(cyclic)
+        )
     return errors
 
 
@@ -106,7 +116,12 @@ def self_test() -> None:
     for source, expected in cases.items():
         actual = imported_packages(source)
         if actual != expected:
-            fail([f"import parser self-test failed for {source!r}: {actual} != {expected}"])
+            fail(
+                [
+                    f"import parser self-test failed for {source!r}: "
+                    f"{actual} != {expected}"
+                ]
+            )
 
     fixture = {
         "core": {"allowed_dependencies": []},
@@ -145,7 +160,9 @@ def main() -> None:
             continue
         package = parts[0]
         if package not in packages:
-            errors.append(f"{relative}: source belongs to undeclared package {package!r}")
+            errors.append(
+                f"{relative}: source belongs to undeclared package {package!r}"
+            )
             continue
         seen_packages.add(package)
         source = path.read_text(encoding="utf-8")
@@ -189,7 +206,9 @@ def main() -> None:
 
     missing_packages = set(packages) - seen_packages
     for package in sorted(missing_packages):
-        errors.append(f"ontology declares package {package!r}, but no Mojo source exists")
+        errors.append(
+            f"ontology declares package {package!r}, but no Mojo source exists"
+        )
 
     boundary = contract["platform_boundary"]
     platform_root = boundary["package"]
@@ -205,12 +224,16 @@ def main() -> None:
                 + ", ".join(found)
             )
         if relative in allowed_unsafe and path.parts[-2] != platform_root:
-            errors.append(f"{relative}: allowlisted unsafe file is outside {platform_root}/")
+            errors.append(
+                f"{relative}: allowlisted unsafe file is outside {platform_root}/"
+            )
 
     for rule in contract["structural_contracts"]:
         path = ROOT / rule["path"]
         if not path.is_file():
-            errors.append(f"{rule['id']}: required source file is missing: {rule['path']}")
+            errors.append(
+                f"{rule['id']}: required source file is missing: {rule['path']}"
+            )
             continue
         source = path.read_text(encoding="utf-8")
         for fragment in rule["must_contain"]:
