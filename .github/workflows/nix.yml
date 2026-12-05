@@ -42,4 +42,10 @@ jobs:
         run: nix develop --command bash -euc 'pixi --version && git --version && python3 --version'
 
       - name: Check Nix formatting
-        run: nix fmt -- --fail-on-change --no-cache
+        run: |
+          nix fmt -- --no-cache
+          if ! git diff --quiet -- flake.nix; then
+            echo "::error::nixfmt changed flake.nix; formatter output follows"
+            git --no-pager diff -- flake.nix
+            exit 1
+          fi
