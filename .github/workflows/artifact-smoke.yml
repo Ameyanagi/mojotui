@@ -57,15 +57,8 @@ jobs:
       - uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
         with:
           pixi-version: v0.76.2
-          cache: false
-          run-install: false
+          cache: true
           working-directory: ${{ runner.temp }}/source
-      - name: Resolve and install extracted workspace
-        working-directory: ${{ runner.temp }}/source
-        run: |
-          set -euo pipefail
-          pixi lock
-          pixi install --locked
       - name: Compile extracted source and run packaged consumer
         working-directory: ${{ runner.temp }}/source
         run: pixi run --locked source-artifact-check
