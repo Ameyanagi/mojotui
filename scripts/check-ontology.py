@@ -33,11 +33,12 @@ def imported_packages(source: str) -> set[str]:
         dots, module = match.groups()
         if len(dots) >= 2:
             packages.add(module.split(".", 1)[0])
-    for match in ABSOLUTE_IMPORT.finditer(source):
-        module = match.group(1)
-        parts = module.split(".")
-        if len(parts) >= 2:
-            packages.add(parts[1])
+    for pattern in (ABSOLUTE_IMPORT, DIRECT_IMPORT):
+        for match in pattern.finditer(source):
+            module = match.group(1)
+            parts = module.split(".")
+            if parts[0] == "mojotui" and len(parts) >= 2:
+                packages.add(parts[1])
     return packages
 
 
@@ -46,8 +47,9 @@ def imported_modules(source: str) -> set[str]:
     for match in FROM_IMPORT.finditer(source):
         dots, module = match.groups()
         modules.add(("." * len(dots)) + module)
-    for match in ABSOLUTE_IMPORT.finditer(source):
-        modules.add(match.group(1))
+    for pattern in (ABSOLUTE_IMPORT, DIRECT_IMPORT):
+        for match in pattern.finditer(source):
+            modules.add(match.group(1))
     return modules
 
 
@@ -94,7 +96,9 @@ def self_test() -> None:
         "from ..platform import write_all": {"platform"},
         "from .history import EditorEngine": set(),
         "from std.collections import List": set(),
+        "import std.io": set(),
         "from mojotui.widgets import Block": {"widgets"},
+        "import mojotui.widgets": {"widgets"},
     }
     for source, expected in cases.items():
         actual = imported_packages(source)
