@@ -278,7 +278,7 @@ def poll_readable(descriptor: Int, timeout_ms: Int) raises -> PosixPollStatus:
 
 
 def read_available(descriptor: Int, limit: Int = 4096) raises -> List[UInt8]:
-    """Read one ready descriptor through Mojo's safe `FileDescriptor` API."""
+    """Read one ready descriptor through Mojo's `RawFileDescriptor` API."""
     var capacity = max(1, min(limit, 65536))
     var storage = List[UInt8](length=capacity, fill=0)
     var fd = RawFileDescriptor(Int32(descriptor))
