@@ -186,6 +186,10 @@ Convenience entry point for running an interactive terminal application through 
 
 The package also exports `ApplicationHost`, `ApplicationRuntime`, `Command`, `InitResult`, `KeyResolution`, `Keymap`, `KeymapState`, `MessageQueue`, `OperationResult`, `NoopAdapter`, `RuntimeScope`, `Subscription`, `SubscriptionDelta` and `TerminalApplicationHost` as the principal generic/runtime types. Its free helpers are `accept_operation_result(...)`, `dispatch(...)`, `render_application(...)`, `run(...)` and `subscriptions(...)`. All are described above; exact generic constraints and associated types are compiler-checked in the linked source modules.
 
+## Keymap compatibility
+
+`KeyChord`, `Keymap`, `KeymapState` and `KeyResolution` remain available from `mojotui.app` and `mojotui.app.keymap` as compatibility re-exports. Their implementation and architectural ownership are in [`mojotui.event.keymap`](events). New integrations should import them from `mojotui.event`.
+
 ## Member index
 
 - `InitResult`: `ready`, `take_model`, `take_commands`.
