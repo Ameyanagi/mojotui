@@ -138,7 +138,8 @@ The editor can also be started without a path to open an in-memory buffer. See t
 ### Requirements
 
 - A supported macOS ARM64, Linux x86-64 or Linux ARM64 environment.
-- [Pixi](https://pixi.sh/) for the pinned, reproducible toolchain.
+- [Pixi](https://pixi.sh/) for the pinned, reproducible Mojo toolchain.
+- [Nix with flakes enabled](docs/nix.md) for an optional reproducible system development shell.
 - A system C compiler and linker for source builds.
 - The exact stable Mojo compiler version pinned by this checkout: **1.0.0**.
 
@@ -146,7 +147,7 @@ The editor can also be started without a path to open an in-memory buffer. See t
 
 ### Build the checkout
 
-Clone the repository and install the locked environment:
+Clone the repository and install the locked environment. If you use Nix, enter the development shell first with `nix develop`; see [Nix development](docs/nix.md). Otherwise, install Pixi directly:
 
 ```sh
 git clone https://github.com/zharia/mojotui.git
@@ -252,7 +253,8 @@ The next compiler milestone is **Mojo 1.2.0 modernization**. It is not complete 
 
 ## Documentation
 
-- [Nix development](docs/nix.md) — flake-based development shell and NixOS compatibility notes.\n- [Ontology](docs/ontology.md) — normative concepts, relationships, ownership and architectural invariants.
+- [Nix development](docs/nix.md) — flake-based development shell and NixOS compatibility notes.\n- [Nix development](docs/nix.md) — flake-based development shell and NixOS compatibility notes.
+- [Ontology](docs/ontology.md) — normative concepts, relationships, ownership and architectural invariants.
 - [Architecture](ARCHITECTURE.md) — package boundaries and data flow.
 - [Plan and roadmap](PLAN.md) — phases, gates, risks and compiler modernization.
 - [Feasibility](FEASIBILITY.md) — initial feasibility evidence and go decision.
