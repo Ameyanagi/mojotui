@@ -218,7 +218,7 @@ flowchart TD
 
 The rendering core does not need to know where messages came from or how commands are executed. The terminal host coordinates frames and lifecycle; the application owns its model; adapters deliver effects as messages.
 
-For deeper technical detail, start with [ARCHITECTURE.md](ARCHITECTURE.md).
+For deeper technical detail, start with [ARCHITECTURE.md](ARCHITECTURE.md) and the normative [ontology](docs/ontology.md). The machine-readable dependency and ownership contract lives in [`architecture/ontology.json`](architecture/ontology.json) and is enforced by `pixi run ontology-check` (also included in `pixi run check`).
 
 ## Design commitments
 
@@ -227,6 +227,7 @@ MojoTUI is being developed around a few uncompromising principles:
 - **Safe by default:** unsafe and FFI operations are confined to a small, documented platform boundary. Moving code into C does not make it safe; the boundary still requires review and tests.
 - **Deterministic rendering:** rendering does not read the clock, query the terminal, perform I/O or depend on hidden mutable widget state.
 - **Explicit ownership:** frame, terminal-session and application-state lifetimes are visible in the architecture.
+- **Enforceable ontology:** package dependencies form an acyclic graph; pure rendering layers and platform boundaries are checked by the mandatory conformance gate.
 - **Bounded work:** event queues and host turns have defined limits; large collections render by viewport.
 - **No accidental executor:** the application host coordinates application work but does not replace Mojo's general runtime.
 - **Evidence before optimisation:** performance work is benchmarked; complexity is not justified by aesthetic preference.
