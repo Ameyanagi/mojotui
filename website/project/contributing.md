@@ -7,8 +7,9 @@ Contributions are welcome. The most valuable changes preserve MojoTUI's architec
 1. Read [ARCHITECTURE.md](https://github.com/zharia/mojotui/blob/main/ARCHITECTURE.md).
 2. Review the relevant phase and gate in [PLAN.md](https://github.com/zharia/mojotui/blob/main/PLAN.md).
 3. Check [docs/limitations.md](https://github.com/zharia/mojotui/blob/main/docs/limitations.md) and [docs/stability.md](https://github.com/zharia/mojotui/blob/main/docs/stability.md).
-4. Add focused tests for behavioural changes.
-5. Run `pixi run --locked check`.
+4. Treat [the ontology](https://github.com/zharia/mojotui/blob/main/docs/ontology.md) as normative. If package dependencies, ownership or architectural invariants change, update `architecture/ontology.json` and the relevant conformance tests.
+5. Add focused tests for behavioural changes.
+6. Run `pixi run ontology-check` and `pixi run --locked check`.
 
 Compiler changes require the exact compiler pin, lockfile, package recipe, compatibility documentation and release evidence to move together. Do not weaken warnings-as-errors or static policy to make a migration appear successful.
 
