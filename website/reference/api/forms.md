@@ -43,6 +43,14 @@ This separation keeps form rendering deterministic and avoids hidden callbacks o
 ### `execute_text_input_command(state, command)`
 Apply a typed text-input command to caller-owned `EditorState`. It returns the command execution outcome and may raise if the editing operation is invalid.
 
+## Member index
+
+- `TextInput`: `with_block`, `render`, `render_readonly`.
+- `TextArea`: `with_block`, `render`, `render_readonly`.
+- `Checkbox`: `render`.
+- `Button`: `render`.
+- Free function: `execute_text_input_command`.
+
 ## Source map
 
 - [Form controls](https://github.com/zharia/mojotui/blob/main/mojotui/forms/controls.mojo)
