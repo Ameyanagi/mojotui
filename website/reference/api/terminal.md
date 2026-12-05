@@ -132,6 +132,18 @@ Build terminal control sequences for session entry and restoration. These are us
 - `session_enter_sequence(options)`
 - `session_leave_sequence(options)`
 
+## Member index
+
+- `Backend`: `capabilities`, `viewport`, `resize_viewport`, `present`, `clear`, `flush`.
+- `FramePatch`: `validate`.
+- `Frame`: `area`, `render_widget`, `render_stateful_widget`, `set_cursor_position`, `hide_cursor`, `take_buffer`.
+- `Terminal`: `viewport`, `capabilities`, `begin_frame`, `finish_frame`, `present`, `invalidate`, `handle_resize`, `clear`, `flush`, `last_frame`.
+- `HeadlessBackend`: `capabilities`, `viewport`, `resize`, `resize_viewport`, `present`, `clear`, `flush`, `cell`.
+- `AnsiBackend`: `from_terminal`, `capabilities`, `viewport`, `refresh_viewport`, `resize_viewport`, `present`, `clear`, `flush`.
+- `InlineBackend`: `capabilities`, `viewport`, `resize_viewport`, `present`, `clear`, `flush`.
+- Free functions: `diff_frame`, `encode_ansi_diff`, `encode_ansi_inline_diff`, `inline_clear_sequence`, `inline_reserve_sequence`, `detect_terminal_capabilities`, `terminal_capabilities_from_environment`, `session_enter_sequence`, `session_leave_sequence`.
+- `TerminalSession`: `close`.
+
 ## Source map
 
 - [Backend and Terminal](https://github.com/zharia/mojotui/blob/main/mojotui/terminal/backend.mojo)
