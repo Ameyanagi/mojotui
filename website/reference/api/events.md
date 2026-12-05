@@ -77,9 +77,24 @@ An `InputEvent` is an observation from the terminal. It is not automatically an 
 
 This separation allows the same application model to receive messages from keyboard input, timers, files, network adapters or tests without coupling domain logic to terminal escape sequences.
 
+## Key-sequence mapping
+
+The event package also owns generic contextual key-sequence mapping:
+
+- `KeyChord`: comparable projection of a parsed key event.
+- `KeymapState[A]`: caller-owned pending sequence and timeout state.
+- `Keymap[A]`: typed action bindings, contextual fallback and sequence timeout.
+- `KeyResolution[A]`: resolved actions plus pending/consumed status.
+
+`Keymap` resolves typed `KeyEvent` values or explicit `KeyChord` values. It produces actions; it does not dispatch them or mutate an application model. The legacy `mojotui.app.keymap` module re-exports these same types for compatibility.
+
 ## Member index
 
 - `KeyModifiers`: `contains`, `union`.
+- `KeyChord`: `from_event`, `character`, `equals`.
+- `KeymapState`: `clear`.
+- `Keymap`: `bind`, `bind_key`, `resolve`, `flush`.
+- `KeyResolution`: carries resolved actions and pending/consumed flags.
 - `KeyEvent`: `character`, `named`, `is_char`, `is_activation`.
 - `InputLimits`: `defaults`, `validate`.
 - `InputParser`: `pending_byte_count`, `feed`, `flush_escape`, `finish`.
