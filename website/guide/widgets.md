@@ -18,4 +18,4 @@ Selection, scrolling, focus and editing state belong to the application or an ex
 
 The lazy `VirtualList` renders only visible rows. Its viewport navigation can jump through large logical collections without eagerly constructing rich-text content for every row.
 
-[Widget reference](/mojotui/reference/widgets)
+[Widget reference](/reference/widgets)
