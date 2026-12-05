@@ -4,13 +4,13 @@
   "packages": {
     "core": {
       "allowed_dependencies": [],
-      "role": "Pure geometry, style, cells, buffers, layout and widget contracts."
+      "role": "Pure geometry, Unicode cell-width primitives, style, cells, buffers, layout and widget contracts."
     },
     "text": {
       "allowed_dependencies": [
         "core"
       ],
-      "role": "Unicode-aware logical text and terminal width."
+      "role": "Unicode-aware rich text built on core cell-width primitives."
     },
     "widgets": {
       "allowed_dependencies": [
@@ -162,6 +162,23 @@
         "from ..event.keymap import"
       ],
       "reason": "Editor controller mappings depend on input contracts, not on the application host package."
+    },
+    {
+      "id": "core-unicode-ownership",
+      "path": "mojotui/core/cell.mojo",
+      "must_contain": [
+        "from .unicode import grapheme_width"
+      ],
+      "reason": "Cell integrity depends on a core-owned grapheme-width primitive; core must not import the higher-level text package."
+    },
+    {
+      "id": "text-width-compatibility",
+      "path": "mojotui/text/width.mojo",
+      "must_contain": [
+        "from ..core.unicode import",
+        "grapheme_width"
+      ],
+      "reason": "Preserve the established text width import path while keeping primitive Unicode measurement owned by core."
     }
   ]
 }
