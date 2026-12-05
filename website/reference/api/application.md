@@ -182,6 +182,10 @@ Convenience entry point for running an interactive terminal application through 
 - Operation generations prevent stale work from mutating current state.
 - The host coordinates a runtime but does not become the runtime.
 
+## Exported names and helpers
+
+The package also exports `ApplicationHost`, `ApplicationRuntime`, `Command`, `InitResult`, `KeyResolution`, `Keymap`, `KeymapState`, `MessageQueue`, `OperationResult`, `NoopAdapter`, `RuntimeScope`, `Subscription`, `SubscriptionDelta` and `TerminalApplicationHost` as the principal generic/runtime types. Its free helpers are `accept_operation_result(...)`, `dispatch(...)`, `render_application(...)`, `run(...)` and `subscriptions(...)`. All are described above; exact generic constraints and associated types are compiler-checked in the linked source modules.
+
 ## Source map
 
 - [Application contracts](https://github.com/zharia/mojotui/blob/main/mojotui/app/contracts.mojo)
