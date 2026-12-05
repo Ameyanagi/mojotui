@@ -68,7 +68,10 @@ jobs:
         with:
           pixi-version: v0.76.2
           cache: true
-          work-dir: ${{ runner.temp }}/mojotui-source
-      - name: Build package
+          working-directory: ${{ runner.temp }}/mojotui-source
+      - name: Build and inspect installed package
         working-directory: ${{ runner.temp }}/mojotui-source
-        run: pixi run --locked package
+        run: |
+          set -euo pipefail
+          pixi run --locked package
+          bash scripts/check-package-metadata.sh
