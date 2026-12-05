@@ -15,7 +15,10 @@ FROM_IMPORT = re.compile(
     r"(?m)^\s*from\s+(\.*)([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s+import\b"
 )
 ABSOLUTE_IMPORT = re.compile(
-    r"(?m)^\s*(?:from|import)\s+(mojotui(?:\.[A-Za-z_]\w*)*)"
+    r"(?m)^\s*from\s+(mojotui(?:\.[A-Za-z_]\w*)*)"
+)
+DIRECT_IMPORT = re.compile(
+    r"(?m)^\s*import\s+([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)"
 )
 
 
