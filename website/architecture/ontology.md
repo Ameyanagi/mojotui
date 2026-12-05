@@ -5,7 +5,7 @@ The ontology defines the meaning of MojoTUI's principal concepts, their relation
 **Start with the canonical [MojoTUI ontology in the repository](https://github.com/zharia/mojotui/blob/main/docs/ontology.md).** That document covers:
 
 - the distinction between values, state, descriptions, processes, artifacts and boundaries;
-- the identity and responsibility of terminals, sessions, frames, buffers, widgets, layout, events and application concepts;
+- the identity and responsibility of terminals, sessions, frames, buffers, widgets, layout, events, contextual keymaps and application concepts;
 - package dependency direction and lifecycle relationships;
 - ownership and lifetime rules;
 - rendering, effect, cell-integrity and terminal-restoration invariants; and
