@@ -109,10 +109,10 @@ def self_test() -> None:
         fail(["allowed dependency was rejected by ontology self-test"])
     if dependency_violations("core", {"terminal"}, fixture) != ["terminal"]:
         fail(["forbidden dependency was not rejected by ontology self-test"])
-    if not dependency_graph_errors({
+    if dependency_graph_errors({
         "upper": {"allowed_dependencies": ["lower"]},
         "lower": {"allowed_dependencies": []},
-    }) == []:
+    }):
         fail(["acyclic package graph was rejected by ontology self-test"])
     if not dependency_graph_errors({
         "upper": {"allowed_dependencies": ["lower"]},
