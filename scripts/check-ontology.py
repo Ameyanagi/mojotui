@@ -51,6 +51,15 @@ def imported_modules(source: str) -> set[str]:
     return modules
 
 
+def dependency_violations(package: str, dependencies: set[str], packages: dict) -> list[str]:
+    allowed = set(packages[package]["allowed_dependencies"])
+    return sorted(
+        dependency
+        for dependency in dependencies
+        if dependency in packages and dependency != package and dependency not in allowed
+    )
+
+
 def self_test() -> None:
     cases = {
         "from ..core.buffer import Buffer": {"core"},
@@ -64,6 +73,15 @@ def self_test() -> None:
         if actual != expected:
             fail([f"import parser self-test failed for {source!r}: {actual} != {expected}"])
 
+    fixture = {
+        "core": {"allowed_dependencies": []},
+        "text": {"allowed_dependencies": ["core"]},
+    }
+    if dependency_violations("text", {"core"}, fixture):
+        fail(["allowed dependency was rejected by ontology self-test"])
+    if dependency_violations("core", {"terminal"}, fixture) != ["terminal"]:
+        fail(["forbidden dependency was not rejected by ontology self-test"])
+
 
 def main() -> None:
     self_test()
@@ -76,7 +94,9 @@ def main() -> None:
     for path in source_files:
         relative = path.relative_to(ROOT).as_posix()
         parts = path.relative_to(ROOT / "mojotui").parts
-        if not parts:
+        if not parts or (len(parts) == 1 and path.name == "__init__.mojo"):
+            # The root package initializer is the public aggregation surface,
+            # not a dependency layer of its own.
             continue
         package = parts[0]
         if package not in packages:
@@ -84,17 +104,12 @@ def main() -> None:
             continue
         seen_packages.add(package)
         source = path.read_text(encoding="utf-8")
-        allowed = set(packages[package]["allowed_dependencies"])
-        for dependency in sorted(imported_packages(source)):
-            if dependency not in packages:
-                continue
-            if dependency == package:
-                continue
-            if dependency not in allowed:
-                errors.append(
-                    f"{relative}: forbidden dependency {package} -> {dependency}; "
-                    f"allowed: {sorted(allowed)}"
-                )
+        violations = dependency_violations(package, imported_packages(source), packages)
+        for dependency in violations:
+            errors.append(
+                f"{relative}: forbidden dependency {package} -> {dependency}; "
+                f"allowed: {sorted(packages[package]['allowed_dependencies'])}"
+            )
 
         if package in contract["pure_packages"]:
             forbidden_modules = (
