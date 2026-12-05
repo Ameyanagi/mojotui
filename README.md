@@ -143,7 +143,7 @@ The editor can also be started without a path to open an in-memory buffer. See t
 - A system C compiler and linker for source builds.
 - The exact stable Mojo compiler version pinned by this checkout: **1.2.0**.
 
-> **Compiler compatibility matters.** MojoTUI's source and precompiled packages are compiler-version-specific. Do not assume that a package built for one Mojo release can be consumed by another. This checkout currently targets exact Mojo 1.2.0; the Mojo 1.2.0 modernization is tracked separately in [PLAN.md](PLAN.md).
+> **Compiler compatibility matters.** MojoTUI's source and precompiled packages are compiler-version-specific. Do not assume that a package built for one Mojo release can be consumed by another. This checkout pins exact Mojo 1.2.0; see [PLAN.md](PLAN.md) for the migration gates and current verification status.
 
 ### Build the checkout
 
@@ -240,8 +240,8 @@ MojoTUI is being developed around a few uncompromising principles:
 
 MojoTUI is **experimental and pre-1.0**. The public API may change, including through breaking changes, as the language and framework evolve.
 
-- This checkout is pinned to exact stable Mojo **1.0.0**.
-- The published `0.1.2` package is compiled for that exact compiler release; it is not a compiler-independent static library.
+- This checkout pins exact stable Mojo **1.2.0**; the compiler pin is not a compatibility claim until the full verification matrix passes.
+- The migration package candidate is `0.2.0`; its precompiled `.mojoc` modules must be rebuilt with the exact compiler and are not compiler-independent static libraries.
 - Moji 0.2.0 is vendored from [`zharia/moji`](https://github.com/zharia/moji) at a recorded immutable commit. Its source and licences are included in this checkout and compiled as part of MojoTUI; no separately published `mojo-moji` binary package is required.
 - The CI workflow is configured for Linux x86-64, Linux ARM64 and macOS ARM64.
 - The locked check includes Mojo tests, executable fixtures, PTY lifecycle checks, formatting, warnings-as-errors compilation, static type policy and unsafe-boundary auditing.

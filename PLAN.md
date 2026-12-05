@@ -38,7 +38,7 @@ The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This 
 - Full source, PTY and installed-package consumer suites pass on the supported platform matrix.
 - The package installs both `moji.mojoc` and `mojotui.mojoc` and compiles a fresh consumer pinned to Mojo 1.2.0 without an external `mojo-moji` package.
 
-**Status:** Active on `feature/moji-0.2.0-mojo-1.2.0`, stacked on `milestone/mojo-1.2.0`. The Moji 0.2.0 source is vendored from immutable upstream commit `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the workspace and recipe now target exact Mojo 1.2.0. The Pixi lockfile and all source/package/platform validation gates remain outstanding, so 1.2.0 compatibility is not yet claimed. See [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md).
+**Status:** Active on `feature/moji-0.2.0-mojo-1.2.0`, stacked on `milestone/mojo-1.2.0`. The Moji 0.2.0 source is vendored from immutable upstream commit `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the workspace and recipe now target exact Mojo 1.2.0. The Pixi lockfile has been regenerated, and package builds plus installed-consumer checks have passed on Linux x86-64, Linux ARM64, and macOS ARM64. The full source test and clean-archive matrix is still running; 1.2.0 compatibility is not yet claimed. See [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md).
 
 The Phase 0 evidence and go decision are recorded in
 [`FEASIBILITY.md`](FEASIBILITY.md). Phases 1 through 6 have local
