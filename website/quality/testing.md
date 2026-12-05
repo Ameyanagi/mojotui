@@ -23,7 +23,7 @@ The aggregate task runs the Mojo tests and executable fixtures, PTY and file-ser
 | Terminal lifecycle | PTY tests for raw mode, restoration, resize, input, Ctrl-C and failure paths |
 | Formatting | Non-mutating formatting check |
 | Compiler diagnostics | Package compilation with warnings treated as errors |
-| Type policy | Static scan for prohibited declarations and dynamic escape-hatch types |
+| API reference coverage | Parses top-level package re-exports and verifies every exported symbol appears in its package reference and API map |\n| Type policy | Static scan for prohibited declarations and dynamic escape-hatch types |
 | Unsafe boundary | Audit that pointer and FFI operations remain inside the approved platform module |
 | Source distribution | Archive handoff tests in the aggregate check; extracted-source consumer smoke in the separate artifact workflow |
 
@@ -37,6 +37,7 @@ pixi run format-check
 pixi run type-check
 pixi run unsafe-check
 pixi run readme-check
+pixi run api-reference-check
 pixi run source-artifact-check
 ```
 
