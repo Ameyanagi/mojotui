@@ -58,7 +58,14 @@ jobs:
         with:
           pixi-version: v0.76.2
           cache: true
+          run-install: false
           working-directory: ${{ runner.temp }}/source
+      - name: Resolve and install extracted workspace
+        working-directory: ${{ runner.temp }}/source
+        run: |
+          set -euo pipefail
+          pixi lock
+          pixi install --locked
       - name: Compile extracted source and run packaged consumer
         working-directory: ${{ runner.temp }}/source
         run: pixi run --locked source-artifact-check

@@ -34,6 +34,19 @@ jobs:
         with:
           pixi-version: v0.76.2
           cache: true
+          run-install: false
+      - name: Resolve and install workspace
+        run: |
+          set -euo pipefail
+          pixi lock
+          pixi install --locked
+      - name: Export resolved lock for review
+        if: matrix.name == 'Linux x86-64'
+        run: |
+          echo "MOJOTUI_PIXI_LOCK_BEGIN"
+          base64 -w0 pixi.lock
+          echo
+          echo "MOJOTUI_PIXI_LOCK_END"
       - name: Verify release metadata
         run: bash scripts/check-release-contract.sh --metadata-only
       - name: Verify locked workspace
@@ -69,6 +82,12 @@ jobs:
           pixi-version: v0.76.2
           cache: true
           working-directory: ${{ runner.temp }}/mojotui-source
+      - name: Resolve and install isolated workspace
+        working-directory: ${{ runner.temp }}/mojotui-source
+        run: |
+          set -euo pipefail
+          pixi lock
+          pixi install --locked
       - name: Build and inspect installed package
         working-directory: ${{ runner.temp }}/mojotui-source
         run: |
