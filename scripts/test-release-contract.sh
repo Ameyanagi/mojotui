@@ -12,6 +12,8 @@ write_metadata() {
   local mojo="${2:-==1.0.0}"
   local moji="${3:-==0.1.0}"
   local recipe_version="${4:-$version}"
+  local recipe_mojo="${5:-$mojo}"
+  local recipe_moji="${6:-$moji}"
   printf '%s\n' \
     '[workspace]' \
     "version = \"$version\"" \
@@ -24,14 +26,14 @@ write_metadata() {
     "  version: \"$recipe_version\"" \
     'requirements:' \
     '  build:' \
-    '    - mojo-compiler ==1.0.0' \
-    '    - mojo-moji ==0.1.0' \
+    "    - mojo-compiler $recipe_mojo" \
+    "    - mojo-moji $recipe_moji" \
     '  host:' \
-    '    - mojo-compiler ==1.0.0' \
-    '    - mojo-moji ==0.1.0' \
+    "    - mojo-compiler $recipe_mojo" \
+    "    - mojo-moji $recipe_moji" \
     '  run:' \
-    '    - mojo-compiler ==1.0.0' \
-    '    - mojo-moji ==0.1.0' >"${fixture_dir}/conda.recipe/recipe.yaml"
+    "    - mojo-compiler $recipe_mojo" \
+    "    - mojo-moji $recipe_moji" >"${fixture_dir}/conda.recipe/recipe.yaml"
   printf '## [%s] - 2026-08-22\n' "$version" >"${fixture_dir}/CHANGELOG.md"
 }
 
@@ -78,6 +80,12 @@ git -C "$fixture_dir" tag --annotate v0.1.1 -m 'annotated release'
 
 write_metadata 0.1.1 '>=1.0'
 expect_failure 'an inexact workspace compiler' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
+write_metadata 0.1.1 ==1.2.0 ==0.2.0
+(cd "$fixture_dir" && bash "$contract_check" --metadata-only) >/dev/null
+write_metadata 0.1.1 ==1.2.0 ==0.2.0 0.1.1 ==1.0.0 ==0.2.0
+expect_failure 'a compiler recipe mismatch' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
+write_metadata 0.1.1 ==1.2.0 ==0.2.0 0.1.1 ==1.2.0 ==0.1.0
+expect_failure 'a Moji recipe mismatch' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
 write_metadata 0.1.1 ==1.0.0 ==0.1.0 0.1.2
 expect_failure 'a recipe version mismatch' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
 write_metadata
