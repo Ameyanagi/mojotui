@@ -21,7 +21,7 @@ profile-large-list-build = { cmd = "mojo build -O3 -g1 -I . benchmarks/large_lis
 profile-render-build = { cmd = "mojo build -O3 -g1 -I . benchmarks/render.mojo -o .pixi/render-profile", description = "Build the symbolized optimized render profiler binary" }
 check = { depends-on = ["test", "lint", "release-contract-test", "source-artifact-test"], description = "Run the complete non-mutating validation suite" }
 moji-precompile = { cmd = "mojo precompile --Werror --warn-on-unstable-apis moji -o .pixi/moji.mojoc", description = "Compile the vendored Moji dependency with warnings as errors" }
-compiler-lint = { cmd = "mojo precompile --Werror --warn-on-unstable-apis -I . mojotui -o .pixi/mojotui-lint.mojoc", description = "Compile the package with warnings treated as errors" }
+compiler-lint = { depends-on = ["moji-precompile"], cmd = "mojo precompile --Werror --warn-on-unstable-apis -I . mojotui -o .pixi/mojotui-lint.mojoc", description = "Compile the package with warnings treated as errors" }
 counter = { cmd = "mojo run -I . examples/counter.mojo", description = "Run the counter tutorial example" }
 dashboard = { cmd = "mojo run -I . examples/dashboard.mojo", description = "Run the interactive system-monitor dashboard example" }
 editor = { cmd = "mojo run -I . examples/editor.mojo", description = "Run the interactive text editor; pass a file path after --" }
