@@ -7,7 +7,7 @@ The `forms` package provides editor-backed and simple terminal form controls. It
 
 ## `TextInput`
 
-Single-line editable text control. It is a stateful widget using `EditorState` for text, selection, cursor and history semantics. Its constructor accepts `placeholder: Line = Line()`, `focused: Bool = False`, and optional base, placeholder and cursor styles. It does not take the editable text itself: the caller supplies persistent `EditorState`. Use the static `TextInput.with_block(block, ...)` factory to add a block, then render with `render(area, buffer, state) .
+Single-line editable text control. It is a stateful widget using `EditorState` for text, selection, cursor and history semantics. Its constructor accepts `placeholder: Line = Line()`, `focused: Bool = False`, and optional base, placeholder and cursor styles. It does not take the editable text itself: the caller supplies persistent `EditorState`. Use the static `TextInput.with_block(block, ...)` factory to add a block, then render with `render(area, buffer, state).
 
 - `render_readonly(...)` renders a non-interactive projection.
 - `execute_text_input_command(state, command)` applies a typed editor/text-input command to the supplied state.
@@ -41,7 +41,7 @@ This separation keeps form rendering deterministic and avoids hidden callbacks o
 ## Exported helper
 
 ### `execute_text_input_command(state, command)`
-Apply a typed text-input command to caller-owned `EditorState`. It returns the command execution outcome and may raise if the editing operation is invalid.
+Apply a typed text-input command to caller-owned `EditorState` with a caller-supplied `Clipboard` implementation. It returns `Bool` to report whether the document changed and may raise if the editing operation is invalid. Newline insertion and paste newlines are filtered to preserve the one-line invariant.
 
 ## Member index
 
