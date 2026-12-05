@@ -106,7 +106,9 @@ An **adaptive colour** is unresolved appearance intent that selects an appropria
 
 An **input event** is a typed observation of user or terminal activity, such as a key, mouse action, paste, focus change or resize.
 
-An **input parser** incrementally transforms a byte stream into typed events. It must tolerate partial sequences and bounded input. It does not decide application meaning.
+A **input parser** incrementally transforms a byte stream into typed events. It must tolerate partial sequences and bounded input. It does not decide application meaning.
+
+A **keymap** interprets typed key observations as contextual, timed sequences and produces typed semantic actions. It belongs to the input/event layer: it does not own the application model or execute the actions it resolves. The application package retains a compatibility re-export for existing import paths; editor controllers depend directly on the event-layer contract.
 
 A **reactor** observes readiness of operating-system descriptors and provides the host with input availability. It does not own application state or interpret domain commands.
 
@@ -177,7 +179,7 @@ core values and buffer contracts
          widgets
 
 terminal presentation ───── consumes core frame/buffer contracts
-event parsing/reactor ────── produces typed observations
+event parsing/keymaps/reactor ─ produces typed observations and key resolutions
 application coordinator ──── coordinates messages, updates and effects
 editor engine ────────────── owns document editing semantics
 forms ────────────────────── compose higher-level controls
