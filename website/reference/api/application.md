@@ -186,6 +186,28 @@ Convenience entry point for running an interactive terminal application through 
 
 The package also exports `ApplicationHost`, `ApplicationRuntime`, `Command`, `InitResult`, `KeyResolution`, `Keymap`, `KeymapState`, `MessageQueue`, `OperationResult`, `NoopAdapter`, `RuntimeScope`, `Subscription`, `SubscriptionDelta` and `TerminalApplicationHost` as the principal generic/runtime types. Its free helpers are `accept_operation_result(...)`, `dispatch(...)`, `render_application(...)`, `run(...)` and `subscriptions(...)`. All are described above; exact generic constraints and associated types are compiler-checked in the linked source modules.
 
+## Member index
+
+- `InitResult`: `ready`, `take_model`, `take_commands`.
+- `Application`: `init`, `update`, `view`, `subscriptions`, `on_input`, `on_tick`, `on_resize`.
+- `UpdateResult`: `unchanged`, `redraw_only`, `exit`, `take_commands`.
+- `Command`: `tracked`, `cancellation_token`.
+- `OperationId`: `equals`; `OperationTracker`: `begin`, `cancel`, `is_current`, `is_cancelled`.
+- `SubscriptionTracker`: `active_count`, `reconcile`; `SubscriptionDelta` carries added/removed subscriptions.
+- `RuntimeAdapter`: `execute`, `start`, `stop`, `take_messages`, `next_deadline_ns`, `on_deadline`, `close`, `close_silently`.
+- `RuntimeScope`: `execute_commands`, `apply_subscription_delta`, `take_messages`, `next_deadline_ns`, `on_deadline`, `close`.
+- `Clock`: `now_ns`; `ManualClock`: `advance`, `set`.
+- `ApplicationRuntime`: `now_ns`, `request_redraw`, `take_startup_commands`, `process_one`, `reconcile_subscriptions`, `render_if_needed`.
+- `MessageQueue`: `len`, `is_empty`, `can_accept_lossless`, `enqueue_lossless`, `enqueue_latest`, `dequeue`.
+- `FocusManager`: `set_order`, `current`, `focus`, `next`, `previous`, `push_scope`, `pop_scope`, `scope_depth`.
+- `HitMap`: `reset`, `current_clip`, `push_clip`, `pop_clip`, `register`, `hit`, `region_count`.
+- `KeyChord`: `from_event`, `character`, `equals`; `KeymapState`: `clear`.
+- `Keymap`: `bind`, `bind_key`, `resolve`, `flush`.
+- `HostSchedule`: `start`, `arm_escape`, `clear_escape`, `request_frame`, `mark_frame`, `set_runtime_deadline`, `tick_due`, `consume_tick`, `escape_due`, `frame_due`, `runtime_due`, `poll_timeout_ms`.
+- `ApplicationHost`: `start`, `enqueue`, `enqueue_latest`, `can_enqueue_lossless`, `has_immediate_work`, `handle_input`, `handle_tick`, `handle_resize`, `pending_adapter_message_count`, `render_if_needed`, `step`, `close`.
+- `TerminalApplicationHost`: `poll_once`, `run`, `close`.
+- Free functions: `dispatch`, `subscriptions`, `render_application`, `accept_operation_result`, `run`.
+
 ## Source map
 
 - [Application contracts](https://github.com/zharia/mojotui/blob/main/mojotui/app/contracts.mojo)
