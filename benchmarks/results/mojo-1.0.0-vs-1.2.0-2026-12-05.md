@@ -115,3 +115,45 @@ The workflow artifact contains all raw suite outputs, all four rounds, the bench
 [Workflow run and downloadable artifact](https://github.com/zharia/mojotui/actions/runs/47521792695)
 
 The artifact is retained by GitHub according to the workflow artifact retention policy. Preserve it alongside any future published performance claim.
+
+
+## Follow-up: 101-sample collection-tail comparison
+
+**Run:** [101-sample collection-tail comparison](https://github.com/zharia/mojotui/actions/runs/47523160540)  
+**Artifact:** `mojo-1.0.0-vs-1.2.0-repeated-benchmarks` (GitHub artifact ID `15933889844`)  
+**Harness revision:** `f2fc1eaf9eb5a38aee10b507b4cb4d2cc11158d4`  
+**Collection protocol:** five warm-ups followed by 101 independent samples per workload, per revision, per round; raw values retained in acquisition order. Four alternating baseline/candidate rounds were run on the same hosted macOS ARM64 runner.
+
+The follow-up was designed to test whether the earlier collection p95 volatility represented a sustained candidate regression or unstable runner behaviour. It does **not** alter the editor/render results from the earlier report; it increases the collection sample count and retains the raw acquisition sequence.
+
+### Collection results
+
+Percentages below are candidate-versus-baseline changes within each paired round. Negative values favour the candidate.
+
+| Workload | Round | p50 change | p95 change |
+|---|---:|---:|---:|
+| List viewport | 1 | +0.3% | −10.5% |
+| List viewport | 2 | −4.6% | −11.8% |
+| List viewport | 3 | −5.0% | −10.1% |
+| List viewport | 4 | +9.0% | +3.5% |
+| Table viewport | 1 | −0.6% | −5.4% |
+| Table viewport | 2 | −4.4% | −8.8% |
+| Table viewport | 3 | −6.3% | −7.7% |
+| Table viewport | 4 | +7.1% | +4.4% |
+
+| Workload | Median of four paired p50 changes | Median of four paired p95 changes |
+|---|---:|---:|
+| List viewport | −2.1% | −10.3% |
+| Table viewport | −2.5% | −6.5% |
+
+### Interpretation
+
+- The earlier apparent collection-tail regression does not reproduce in this higher-sample follow-up. Candidate p95 is lower in three of four paired rounds for both list and table workloads.
+- Candidate p50 is lower in two of four list rounds and three of four table rounds. The median paired changes are modestly favourable, not evidence of a large structural speedup.
+- Round four reverses direction for both p50 and p95, which confirms that round-level environmental variation remains material.
+- The 101 observations improve each within-round percentile estimate, but the experiment still has only four independent paired rounds. Do not treat 404 sample values as 404 independent machine-level replications.
+- Retaining acquisition order allows later investigation of drift and transient contention. The raw artifact is the authoritative evidence; percentile summaries alone are insufficient.
+
+**Engineering decision:** the 101-sample results remove the earlier p95 regression as a compelling reason to modify list/table implementation. Keep the widgets unchanged. If collection performance becomes commercially or operationally critical, repeat on a dedicated runner with more independent rounds before profiling or redesign.
+
+The artifact contains all four rounds, baseline and candidate outputs, 101 raw list and table observations per run, and runner/compiler metadata. The earlier 31-sample result remains documented above as the initial repeated comparison; this section supersedes its provisional collection-tail interpretation.
