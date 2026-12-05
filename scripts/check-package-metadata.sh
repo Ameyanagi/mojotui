@@ -3,6 +3,12 @@ set -euo pipefail
 
 package_name='mojo-mojotui'
 version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' pixi.toml)"
+mojo_version="$(sed -n 's/^mojo = "==\([^"]*\)"$/\1/p' pixi.toml)"
+moji_version="$(sed -n 's/^mojo-moji = "==\([^"]*\)"$/\1/p' pixi.toml)"
+[[ -n "$mojo_version" && -n "$moji_version" ]] || {
+  echo "workspace must declare exact Mojo and Moji dependencies" >&2
+  exit 1
+}
 artifacts="$({
   find output -type f -name "${package_name}-${version}-*.conda" \
     ! -path 'output/broken/*' ! -path 'output/test/*' -print
@@ -26,12 +32,12 @@ grep -Fq '"name": "mojo-mojotui"' "$index_json"
 grep -Fq "\"version\": \"$version\"" "$index_json"
 compiler_dependencies="$(grep -o '"mojo-compiler[^"]*"' "$index_json" || true)"
 moji_dependencies="$(grep -o '"mojo-moji[^"]*"' "$index_json" || true)"
-[[ "$compiler_dependencies" == '"mojo-compiler ==1.0.0"' ]] || {
-  echo "expected exact runtime mojo-compiler ==1.0.0; found ${compiler_dependencies:-none}" >&2
+[[ "$compiler_dependencies" == "\"mojo-compiler ==${mojo_version}\"" ]] || {
+  echo "expected exact runtime mojo-compiler ==${mojo_version}; found ${compiler_dependencies:-none}" >&2
   exit 1
 }
-[[ "$moji_dependencies" == '"mojo-moji ==0.1.0"' ]] || {
-  echo "expected exact runtime mojo-moji ==0.1.0; found ${moji_dependencies:-none}" >&2
+[[ "$moji_dependencies" == "\"mojo-moji ==${moji_version}\"" ]] || {
+  echo "expected exact runtime mojo-moji ==${moji_version}; found ${moji_dependencies:-none}" >&2
   exit 1
 }
 
