@@ -22,6 +22,21 @@ application wants narrower imports.
 | Editor data | `Document`, `SelectionSet`, `EditorEngine`, `EditorCommand`, `EditorCommandKind`, `ControllerActionKind`, `WrapMode`, `LineEnding` |
 | Editor services | `LocalFileService`, `Clipboard`, `MemoryClipboard`, `Osc52Clipboard` |
 
+## Detailed API reference
+
+The package-level API reference is published in the [documentation site](https://zharia.github.io/mojotui/reference/api-map). It covers every name re-exported by the top-level package, organised by its owning subpackage:
+
+- Core: geometry, layout, buffers, cells, colour, capabilities, styles and widget traits.
+- Text: rich-text values, rendering and Unicode width functions.
+- Widgets: basic, collection, chart, data and navigation widgets.
+- Terminal: backend contract, frame transactions, built-in backends, ANSI helpers and session lifecycle.
+- Events: typed input variants, parser limits, incremental parsing and POSIX readiness.
+- Application: application contract, effects, operations, subscriptions, runtime adapters, clocks, message queue, focus, hit testing, keymaps and hosts.
+- Editor: document, revision and markers, edit history, selections, commands, controllers, highlighting, file and clipboard services, and editor widget.
+- Forms: text input, text area, checkbox and button.
+
+The reference pages include direct links to the defining Mojo modules. Exact compiler-facing declarations remain defined by those source modules.
+
 ## List container alias
 
 The widget `List` shares its name with `std.collections.List`. When both are
