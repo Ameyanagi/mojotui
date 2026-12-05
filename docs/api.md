@@ -184,3 +184,41 @@ to be bracketed as one synchronized update.
 
 See [API stability tiers](stability.md) for the supported foundation,
 experimental ecosystem, and internal platform boundary.
+
+## Top-level export inventory
+
+The top-level `mojotui` namespace re-exports the following names from the owning subpackages. This inventory is checked against `mojotui/__init__.mojo`; the package-specific reference pages explain their roles and principal members.
+
+### `mojotui.core`
+
+`AdaptiveColor`, `Buffer`, `BufferDifference`, `BufferWrite`, `Cell`, `Color`, `ColorKind`, `ColorProfile`, `Constraint`, `ConstraintKind`, `Direction`, `Flex`, `Layout`, `Margin`, `ModifierSet`, `Point`, `ProfiledColor`, `Rect`, `Size`, `Style`, `StylePatch`, `TerminalAppearance`, `TerminalCapabilities`, `StatefulWidget`, `Widget`, `render_stateful_widget`, `render_widget`.
+
+### `mojotui.text`
+
+`Alignment`, `Line`, `Span`, `Text`, `codepoint_width`, `grapheme_width`, `render_line`, `render_text`, `text_width`, `unicode_version`.
+
+### `mojotui.widgets`
+
+`Axis`, `BarChart`, `Block`, `BorderType`, `Borders`, `Clear`, `Chart`, `Dataset`, `Fill`, `Gauge`, `GraphKind`, `HighlightSpacing`, `LineGauge`, `List`, `ListItem`, `ListLineProvider`, `ListRenderContext`, `ListState`, `Marker`, `Paragraph`, `Padding`, `Ratio`, `Row`, `Scrollbar`, `ScrollbarOrientation`, `ScrollbarState`, `ScrollbarSymbols`, `Sparkline`, `Table`, `TableSelection`, `TableState`, `Tabs`, `TitlePosition`, `VirtualList`.
+
+### `mojotui.terminal`
+
+`AnsiBackend`, `Backend`, `CellChange`, `CompletedFrame`, `Frame`, `FramePatch`, `HeadlessBackend`, `InlineBackend`, `MouseCapture`, `SessionOptions`, `Terminal`, `TerminalSession`, `detect_terminal_capabilities`, `diff_frame`, `encode_ansi_diff`, `encode_ansi_inline_diff`, `inline_clear_sequence`, `inline_reserve_sequence`, `session_enter_sequence`, `session_leave_sequence`, `terminal_capabilities_from_environment`.
+
+### `mojotui.event`
+
+`FocusEvent`, `InputEvent`, `InputLimits`, `InputParser`, `KeyCode`, `KeyEvent`, `KeyEventKind`, `KeyModifiers`, `MouseButton`, `MouseEvent`, `MouseKind`, `PasteEvent`, `PosixReactor`, `ReactorPoll`, `UnknownEvent`.
+
+### `mojotui.app`
+
+`Application`, `ApplicationHost`, `ApplicationRuntime`, `CancellationToken`, `Clock`, `Command`, `ControlFlow`, `EnqueueResult`, `FocusId`, `FocusManager`, `Hit`, `HitMap`, `HostSchedule`, `HostStep`, `InitResult`, `KeyChord`, `KeyResolution`, `Keymap`, `KeymapState`, `ManualClock`, `MessageClass`, `MessageQueue`, `NoopAdapter`, `OperationId`, `OperationResult`, `OperationTracker`, `RuntimeAdapter`, `RuntimeScope`, `Subscription`, `SubscriptionDelta`, `SubscriptionTracker`, `SystemClock`, `TerminalApplicationHost`, `UpdateResult`, `accept_operation_result`, `dispatch`, `render_application`, `run`, `subscriptions`.
+
+### `mojotui.editor`
+
+`Clipboard`, `ControllerActionKind`, `CursorMotion`, `Document`, `DocumentRevision`, `Edit`, `Editor`, `EditorCommand`, `EditorCommandKind`, `EditorControllerAction`, `EditorEngine`, `EditorState`, `FileMetadata`, `HighlightRange`, `HighlightRequest`, `HighlightSnapshot`, `HighlightState`, `LineEnding`, `LoadedFile`, `LocalFileService`, `MarkerAffinity`, `MarkerId`, `MemoryClipboard`, `Osc52Clipboard`, `PieceSource`, `SaveOptions`, `Selection`, `SelectionSet`, `TextPosition`, `WrapMode`, `clipboard_round_trip`, `default_editor_keymap`, `display_column`, `emacs_editor_keymap`, `encode_base64`, `execute_editor_command`, `move_selection_left`, `move_selection_right`, `move_selection_vertical`, `move_vertical`, `next_grapheme_offset`, `offset_for_display_column`, `osc52_copy_sequence`, `previous_grapheme_offset`, `selected_text`, `terminal_text_input_command`, `text_input_action`, `vim_insert_keymap`, `vim_normal_keymap`.
+
+### `mojotui.forms`
+
+`Button`, `Checkbox`, `TextArea`, `TextInput`, `execute_text_input_command`.
+
+The package-level website reference pages are organised at [API by package](https://zharia.github.io/mojotui/reference/api-map). Each page is intended to document the public symbol inventory, principal methods, semantics and source locations for its package.
