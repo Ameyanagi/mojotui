@@ -20,7 +20,7 @@ layers can rely on it.
 
 **Target:** Bring the fork to exact stable Mojo `1.2.0` compatibility before it is adopted as a dependency by Hyrx++ and other consumers.
 
-The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This is an intentional compiler-specific package boundary, not a claim of source compatibility with later Mojo releases. Do not simply change the version pin and publish: compiler/API changes must be repaired and validated as a complete release candidate.
+The `0.2.0` package and source manifest now target exact stable Mojo `1.2.0`. This is an intentional compiler-specific package boundary, not a claim of source compatibility with other Mojo releases. The migration is complete; do not publish until the release audit, metadata review, and distribution contract are closed.
 
 ### Work
 
@@ -38,7 +38,7 @@ The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This 
 - Full source, PTY and installed-package consumer suites pass on the supported platform matrix.
 - The package installs both `moji.mojoc` and `mojotui.mojoc` and compiles a fresh consumer pinned to Mojo 1.2.0 without an external `mojo-moji` package.
 
-**Status:** Mojo 1.2.0 source and package compatibility validation is complete on `milestone/mojo-1.2.0`. Moji 0.2.0 is vendored from immutable upstream commit `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the workspace and recipe target exact Mojo 1.2.0. The full source, installed-consumer, Nix, and clean-source-archive matrix passed on Linux x86-64, Linux ARM64, and macOS ARM64. The migration, package and benchmark workstreams have been merged through PRs #1–#6. The repeated benchmark comparison and 101-sample collection-tail follow-up are documented in `benchmarks/results/mojo-1.0.0-vs-1.2.0-2026-12-05.md`. The milestone is ready for final release review; publication and promotion remain separate decisions. See [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md).
+**Status:** Mojo 1.2.0 source and package compatibility validation is complete on `main`. Moji 0.2.0 is vendored from immutable upstream commit `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the workspace and recipe target exact Mojo 1.2.0. The full source, installed-consumer, Nix, and clean-source-archive matrix passed on Linux x86-64, Linux ARM64, and macOS ARM64. The migration, package and benchmark workstreams were consolidated through PRs #1–#8 and promoted to `main` by PR #9 (merge commit `e7295ea9b1b16019138f4daa5c25d5ed8b1c6cde`). CI, Nix and source-artifact smoke all passed on that merge commit. The repeated benchmark comparison and 101-sample collection-tail follow-up are documented in `benchmarks/results/mojo-1.0.0-vs-1.2.0-2026-12-05.md`. The official Mojo 1.1.0 and 1.2.0 release-note source audit is complete; see [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md). Publication remains gated by final release metadata review and the distribution decision. The existing hosted Conda channel currently targets a different source repository and exact Mojo 1.0.0, so it cannot publish this fork's Mojo 1.2.0 candidate without a separate channel update.
 
 The Phase 0 evidence and go decision are recorded in
 [`FEASIBILITY.md`](FEASIBILITY.md). Phases 1 through 6 have local

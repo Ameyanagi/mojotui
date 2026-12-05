@@ -30,8 +30,8 @@ tests:
         - test_package.mojo
 
 about:
-  homepage: https://github.com/Ameyanagi/mojotui
-  repository: https://github.com/Ameyanagi/mojotui
+  homepage: https://github.com/zharia/mojotui
+  repository: https://github.com/zharia/mojotui
   license: MIT OR Apache-2.0
   license_file:
     - LICENSE-MIT
@@ -42,4 +42,4 @@ about:
 
 extra:
   maintainers:
-    - Ameyanagi
+    - zharia

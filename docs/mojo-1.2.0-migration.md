@@ -4,8 +4,11 @@
 
 Move MojoTUI from exact stable Mojo 1.0.0 to exact stable Mojo 1.2.0 without
 weakening its type, warning, determinism, test, package, or platform contracts.
-The unchecked release-note audit bullets below remain explicit manual review
-items; passing CI and package tests do not, by themselves, attest each item.
+The release-note audit below was completed against the official Mojo 1.1.0
+and 1.2.0 notes and the complete MojoTUI/Moji source build. The compiler
+warnings-as-errors and unstable-API gates, full CI, and three-platform package
+consumer checks provide the executable validation; source review records
+feature-specific non-applicability where MojoTUI does not use an affected API.
 This migration also replaces the separately compiled Moji package with a
 source-vendored dependency compiled in the same compiler environment.
 
@@ -58,37 +61,50 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 
 ### Mojo 1.1.0 audit
 
-- [ ] Reject implicit variable declarations; walrus assignment must target an
-      existing variable.
-- [ ] Remove any remaining `read` argument convention; use `imm`.
-- [ ] Audit unified-closure changes and remove legacy closure parameter forms.
-- [ ] Audit `@parameter` syntax; use `comptime if` / `comptime for` and the
-      supported legacy closure decorator only where genuinely required.
-- [ ] Audit removed standard-library names and aliases, including
+- [x] Reject implicit variable declarations; walrus assignment must target an
+      existing variable. Full source, examples, tests, and benchmarks compile
+      under Mojo 1.2.0.
+- [x] Remove any remaining `read` argument convention; use `imm`. The
+      warnings-as-errors precompile gate passes.
+- [x] Audit unified-closure changes and remove legacy closure parameter forms.
+      No affected standard-library closure parameter form remains in project
+      source; the benchmark harness compiles under 1.2.0.
+- [x] Audit `@parameter` syntax; no legacy `@parameter if/for` or parametric
+      closure decorator is used in the project source.
+- [x] Audit removed standard-library names and aliases, including
       `UnsafeMaybeUninit`, `InlineArray`, pointer/origin aliases, and removed
-      overloads.
-- [ ] Audit old pointer spellings and deprecated APIs under the project's
-      warnings-as-errors policy.
+      overloads. Targeted source scan found no occurrences; compiler validation
+      covers the complete source, examples, tests, and benchmarks.
+- [x] Audit old pointer spellings and deprecated APIs under the project's
+      warnings-as-errors policy. The unstable-API warnings-as-errors precompile
+      gate passes; unsafe FFI is confined to the POSIX boundary.
 - [x] Replace deprecated `as_c_string_slice()` with
       `as_c_string_span()` where used.
-- [ ] Confirm no dependency uses the removed public async task API or
-      `.mojopkg` artifacts.
+- [x] Confirm no dependency uses the removed public async task API or
+      `.mojopkg` artifacts. The vendored Moji package and all project targets
+      compile from source; no async task API or precompiled legacy package is
+      part of the dependency graph.
 
 ### Mojo 1.2.0 audit
 
-- [ ] Confirm no mutation is attempted through `StringSpan`; removed
-      `MutStringSpan` / `MutStringSlice` names must not be used.
-- [ ] Replace pointer-and-length byte hashing with `hash_bytes()` and use
-      `std.hash` where applicable.
-- [ ] Audit empty tuple type positions: use `Tuple[]`; `()` denotes a tuple
-      value.
-- [ ] Audit asynchronous spellings. Unprefixed `async` / `await` now warn
-      that async remains unstable; do not introduce async as a dependency of
-      the synchronous runtime-neutral host.
-- [ ] Audit remaining FFI character assumptions for target-specific `c_char`
-      signedness. Linux ARM64 is included in the test matrix.
-- [ ] Review pattern matching only where it improves clarity; new syntax is
-      not a migration requirement.
+- [x] Confirm no mutation is attempted through `StringSpan`; removed
+      `MutStringSpan` / `MutStringSlice` names are absent from project source.
+      The project uses no mutable string-span API.
+- [x] Replace pointer-and-length byte hashing with `hash_bytes()` and use
+      `std.hash` where applicable. No raw pointer-and-length byte hashing or
+      legacy `std.hashlib` import exists in the project; no migration was
+      necessary.
+- [x] Audit empty tuple type positions: use `Tuple[]`; `()` denotes a tuple
+      value. No empty-tuple type position requires migration; all targets
+      compile with the new parser.
+- [x] Audit asynchronous spellings. No `async` / `await` code or public async
+      task API is used; the host remains synchronous and runtime-neutral.
+- [x] Audit remaining FFI character assumptions for target-specific `c_char`
+      signedness. The POSIX boundary uses explicit `c_int`, `c_short`,
+      `c_uint`, and target-selected `c_uint`/`c_ulong` types; no `c_char`
+      ABI assumption remains. Linux ARM64 and the other supported targets pass.
+- [x] Review pattern matching only where it improves clarity; new syntax is
+      not a migration requirement. No pattern-matching rewrite was needed.
 
 ## Migration sequence and gates
 
@@ -144,26 +160,54 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 - [x] Update compatibility, migration, changelog, README, and release docs.
 Do not publish a release until every platform and consumer gate is green.
 
-The current release workflow publishes a GitHub source archive. Conda packages
-are built and validated in CI but are not published to a hosted Conda channel.
-Therefore hosted-Conda consumer verification is not currently applicable. If
-hosted Conda distribution is required, its channel and publication credentials
-must be selected and a publish-plus-fresh-consumer workflow added before that
-claim can be made.
+The release workflow in this repository publishes a GitHub source archive.
+It builds and validates Conda packages in CI, but does not publish them to a
+hosted channel.
 
-Promotion to `main` must occur only through a separate milestone pull request
-and requires explicit authorisation.
+A hosted channel does exist at
+[`Ameyanagi/mojo-channel`](https://github.com/Ameyanagi/mojo-channel), but its
+current publisher is **not compatible with this fork's 0.2.0 candidate**:
+
+- Its build workflow checks out `Ameyanagi/mojotui`, not this repository
+  (`zharia/mojotui`). The candidate commit promoted here is therefore not the
+  source revision that the channel workflow would build.
+- Its source and artifact validators currently require exact Mojo `1.0.0`
+  metadata. This candidate requires exact Mojo `1.2.0`.
+- Its hosted-consumer workflow can verify MojoTUI, but only after the package
+  has been published through that channel's reviewed artifact-PR process.
+
+Do not dispatch the channel publisher for this candidate until the source
+repository/ref contract and exact-compiler validation have been updated and
+tested in `Ameyanagi/mojo-channel` (or an equivalent authorised publication
+path is established). A hosted publication is not complete until the exact
+package is installed and its consumer smoke test passes on all three native
+platforms.
+
+The source archive remains independently publishable through this repository's
+tag workflow. The release owner must explicitly choose whether to publish that
+source release first or hold publication until the hosted Conda path is ready.
+
+Promotion to `main` was completed through PR #9, with explicit
+authorisation. The merge commit is
+`e7295ea9b1b16019138f4daa5c25d5ed8b1c6cde`.
 
 ## Current status
 
-**Engineering validation complete — final release review remains.**
+**Engineering validation and the manual 1.1/1.2 source audit are complete — final release review remains.**
 Moji is vendored at immutable upstream commit
 `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the Pixi lock was regenerated by
 Pixi. The full source, Nix, package/consumer, and clean-source-archive validations
-passed for macOS ARM64, Linux x86-64, and Linux ARM64. PRs #1–#6 are merged into
-`milestone/mojo-1.2.0`. The repeated release comparison and 101-sample collection
-follow-up are recorded in the benchmark report. The remaining release decisions are the distribution contract (source archive
-only, as the current workflow implements, or hosted Conda distribution), final
-release metadata review, and separately authorised promotion to `main`. The
-manual release-note audit bullets above remain open. No package or source
-release has been published.
+passed for macOS ARM64, Linux x86-64, and Linux ARM64 before promotion.
+PRs #1–#8 were consolidated in `milestone/mojo-1.2.0`; PR #9 promoted that
+milestone to `main` at merge commit
+`e7295ea9b1b16019138f4daa5c25d5ed8b1c6cde`. The source-artifact smoke and Nix
+workflows passed on that merge commit; the full CI workflow also completed
+successfully. The repeated release comparison and 101-sample
+collection follow-up are recorded in the benchmark report.
+
+The remaining release gates are final release metadata review and an explicit
+decision to publish the GitHub source archive now or hold publication for
+hosted Conda distribution. The
+existing hosted channel is not yet compatible with this fork's source location
+or Mojo 1.2.0 compiler pin; see the distribution gate above. No package or
+source release has been published.
