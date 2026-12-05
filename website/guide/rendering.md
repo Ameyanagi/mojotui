@@ -18,4 +18,4 @@ Given the same model, widget state, viewport, theme and terminal capabilities, r
 
 This separation makes headless snapshots meaningful and prevents presentation concerns from leaking into domain logic.
 
-[Architecture details](/mojotui/architecture/rendering-pipeline) · [Testing strategy](/mojotui/quality/testing)
+[Architecture details](/architecture/rendering-pipeline) · [Testing strategy](/quality/testing)
