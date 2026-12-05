@@ -76,6 +76,13 @@ Rich-text spans store `StylePatch`, not a fully resolved `Style`. This allows a 
 - `render_line(line, area, buffer, ...)`
 - `render_text(text, area, buffer, ...)`
 
+## Member index
+
+- `Span`: `raw`, `styled`, `patched`, `width`, `resolved_style`, `render`, `write`, `apply_style_patch`, `patched_style`, `bold`, `italic`, `dim`, `underlined`, `reversed`, `crossed_out`, `fg`, `bg`.
+- `Line`: `from_text`, `highlighted`, `raw`, `styled`, `width`, `append`, `set_alignment`, `aligned`, `write`, `render`, `wrapped`, `wrapped_words`, `scrolled`, `apply_style_patch`, `patched_style`, and the style helpers listed for `Span`.
+- `Text`: `from_line`, `from_text`, `raw`, `styled`, `height`, `width`, `append`, `set_alignment`, `aligned`, `apply_style_patch`, `patched_style`, `render`.
+- Free functions: `unicode_version`, `codepoint_width`, `grapheme_width`, `text_width`, `render_line`, `render_text`.
+
 ## Source map
 
 - [Rich text values and rendering](https://github.com/zharia/mojotui/blob/main/mojotui/text/rich.mojo)
