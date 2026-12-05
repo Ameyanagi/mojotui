@@ -46,7 +46,7 @@ Apply a typed text-input command to caller-owned `EditorState`. It returns the c
 ## Member index
 
 - `TextInput`: `with_block`, `render`, `render_readonly`.
-- `TextArea`: `with_block`, `render`, `render_readonly`.
+- `TextArea`: `render`, `render_readonly`.
 - `Checkbox`: `render`.
 - `Button`: `render`.
 - Free function: `execute_text_input_command`.
