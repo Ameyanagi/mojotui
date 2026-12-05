@@ -200,7 +200,8 @@ def main() -> None:
         evidence = invariant.get("evidence", [])
         if not evidence:
             errors.append(
-                f"ontology invariant {invariant.get('id', '<unnamed>')!r} has no verification evidence"
+                f"ontology invariant {invariant.get('id', '<unnamed>')!r} "
+                "has no verification evidence"
             )
         for evidence_path in evidence:
             if not (ROOT / evidence_path).is_file():
@@ -246,9 +247,11 @@ def main() -> None:
     workflow_path = ROOT / contract.get("ci_gate", {}).get(
         "workflow", ".github/workflows/ci.yml"
     )
-    if not workflow_path.is_file() or "pixi run --locked check" not in workflow_path.read_text(
-        encoding="utf-8"
-    ):
+    workflow_runs_check = (
+        workflow_path.is_file()
+        and "pixi run --locked check" in workflow_path.read_text(encoding="utf-8")
+    )
+    if not workflow_runs_check:
         errors.append("CI workflow does not invoke the locked aggregate check")
     for package in packages:
         initializer = ROOT / "mojotui" / package / "__init__.mojo"
@@ -276,7 +279,8 @@ def main() -> None:
         source = path.read_text(encoding="utf-8")
         if "mojotui" in imported_modules(source):
             errors.append(
-                f"{relative}: implementation package must not import the root public facade"
+                f"{relative}: implementation package must not import "
+                "the root public facade"
             )
         violations = dependency_violations(package, imported_packages(source), packages)
         for dependency in violations:
