@@ -36,9 +36,12 @@ also defines pure terminal capability values and adaptive colors without
 reading the environment. `text` adds grapheme width and rich text. Widgets
 depend on those two packages.
 
-`terminal` owns presentation, while `event` parses input and polls descriptors.
-Both packages call the private POSIX boundary where the standard library lacks
-a safe terminal operation. Platform pointers do not appear in public types.
+`terminal` owns presentation, while `event` parses input, resolves contextual key
+sequences and polls descriptors. Generic keymap primitives live in `event`;
+`app/keymap.mojo` remains a compatibility re-export, so editor controllers do
+not depend on the application coordinator. Both terminal and event packages
+call the private POSIX boundary where the standard library lacks a safe
+terminal operation. Platform pointers do not appear in public types.
 
 `app` owns sequential model updates, bounded messages, focus, keymaps, hit
 testing, operation generations, and the runtime-neutral adapter contract.
