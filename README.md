@@ -251,6 +251,7 @@ The next compiler milestone is **Mojo 1.2.0 modernization**. It is not complete 
 
 ## Documentation
 
+- [Ontology](docs/ontology.md) — normative concepts, relationships, ownership and architectural invariants.
 - [Architecture](ARCHITECTURE.md) — package boundaries and data flow.
 - [Plan and roadmap](PLAN.md) — phases, gates, risks and compiler modernization.
 - [Feasibility](FEASIBILITY.md) — initial feasibility evidence and go decision.
