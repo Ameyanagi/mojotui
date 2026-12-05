@@ -313,7 +313,7 @@ pixi run ontology-check
 The gate is also a dependency of `pixi run lint` and therefore of the aggregate
 `pixi run check` used by CI. It fails when:
 
-- a package imports an undeclared or forbidden architectural dependency;
+- a package imports an undeclared or forbidden architectural dependency, or the declared package graph contains a cycle;
 - a pure rendering package imports terminal, filesystem, clock, OS or FFI
   facilities;
 - unsafe pointer or FFI tokens escape the explicitly allowlisted POSIX module;
