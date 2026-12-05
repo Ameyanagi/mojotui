@@ -90,7 +90,9 @@ def main() raises:
     # Warm both paths before collecting independent sample means.
     for index in range(WARMUP_SAMPLES):
         _ = _list_sample(list_widget, list_state, list_buffer, index + SAMPLES)
-        _ = _table_sample(table_widget, table_state, table_buffer, index - WARMUP_SAMPLES)
+        _ = _table_sample(
+            table_widget, table_state, table_buffer, index + SAMPLES
+        )
 
     var list_timings = MojoList[Int](capacity=SAMPLES)
     var table_timings = MojoList[Int](capacity=SAMPLES)
