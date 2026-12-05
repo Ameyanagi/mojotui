@@ -28,7 +28,9 @@ jobs:
           path: candidate
           persist-credentials: false
 
-      - name: Set up baseline Pixi environment
+      # Pixi is installed once per runner. Both workspaces have independent
+      # pixi.toml/pixi.lock files; the pixi executable is shared via PATH.
+      - name: Set up Pixi
         uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
         with:
           pixi-version: v0.76.2
@@ -36,13 +38,13 @@ jobs:
           run-install: false
           working-directory: baseline
 
-      - name: Set up candidate Pixi environment
-        uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
-        with:
-          pixi-version: v0.76.2
-          cache: false
-          run-install: false
-          working-directory: candidate
+      - name: Verify both locked workspaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          pixi --version
+          (cd baseline && pixi run --locked mojo --version)
+          (cd candidate && pixi run --locked mojo --version)
 
       - name: Record runner and compiler metadata
         shell: bash
