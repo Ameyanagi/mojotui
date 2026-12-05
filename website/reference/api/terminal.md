@@ -120,6 +120,18 @@ Build terminal control sequences for session entry and restoration. These are us
 - Headless rendering does not require a `TerminalSession`.
 - Session cleanup is best-effort on destructor/unwinding paths; explicit `close()` is the deterministic lifecycle operation.
 
+## Exported free functions
+
+- `detect_terminal_capabilities()`
+- `terminal_capabilities_from_environment(...)`
+- `diff_frame(before, after)`
+- `encode_ansi_diff(before, after)`
+- `encode_ansi_inline_diff(before, after)`
+- `inline_clear_sequence(height)`
+- `inline_reserve_sequence(height)`
+- `session_enter_sequence(options)`
+- `session_leave_sequence(options)`
+
 ## Source map
 
 - [Backend and Terminal](https://github.com/zharia/mojotui/blob/main/mojotui/terminal/backend.mojo)
