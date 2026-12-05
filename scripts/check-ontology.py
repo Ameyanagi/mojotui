@@ -173,6 +173,8 @@ def self_test() -> None:
         "lower": {"allowed_dependencies": ["upper"]},
     }):
         fail(["cyclic package graph was accepted by ontology self-test"])
+    if "mojotui" not in imported_modules("from mojotui import Buffer"):
+        fail(["root facade import was not detected by ontology self-test"])
     if pure_import_violations("from std.collections import List"):
         fail(["pure package check rejected a safe collection import"])
     if pure_import_violations("import std.io") != ["std.io"]:
@@ -251,6 +253,10 @@ def main() -> None:
             continue
         seen_packages.add(package)
         source = path.read_text(encoding="utf-8")
+        if "mojotui" in imported_modules(source):
+            errors.append(
+                f"{relative}: implementation package must not import the root public facade"
+            )
         violations = dependency_violations(package, imported_packages(source), packages)
         for dependency in violations:
             errors.append(
