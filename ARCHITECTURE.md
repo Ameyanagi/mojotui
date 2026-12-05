@@ -1,5 +1,11 @@
 # Architecture
 
+The normative concepts, ownership rules and invariants are defined in
+[`docs/ontology.md`](docs/ontology.md). Package dependency edges and structural
+conformance rules are machine-readable in
+[`architecture/ontology.json`](architecture/ontology.json) and enforced by
+`pixi run ontology-check` as part of the lint/check gate.
+
 Mojotui separates deterministic rendering from terminal I/O and task execution.
 You can use the core and widgets without the application layer, and you can use
 the editor engine without a terminal.
