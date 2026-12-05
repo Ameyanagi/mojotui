@@ -289,9 +289,14 @@
   "ci_gate": {
     "pixi_task": "ontology-check",
     "required_by": [
-      "lint",
-      "check"
+      "lint"
     ],
-    "workflow": ".github/workflows/ci.yml"
+    "workflow": ".github/workflows/ci.yml",
+    "aggregate_task": "check",
+    "aggregate_requires": [
+      "lint",
+      "test"
+    ],
+    "test_runner": "scripts/test.sh"
   }
 }
