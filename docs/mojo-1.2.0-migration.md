@@ -4,13 +4,14 @@
 
 Move MojoTUI from exact stable Mojo 1.0.0 to exact stable Mojo 1.2.0 without
 weakening its type, warning, determinism, test, package, or platform contracts.
+The unchecked release-note audit bullets below remain explicit manual review
+items; passing CI and package tests do not, by themselves, attest each item.
 This migration also replaces the separately compiled Moji package with a
 source-vendored dependency compiled in the same compiler environment.
 
-Development takes place on
-`feature/moji-0.2.0-mojo-1.2.0`, based on `milestone/mojo-1.2.0`.
-Only a completed milestone is to be promoted to `main` through a separate
-decision.
+Engineering changes are developed on dedicated branches and consolidated in
+`milestone/mojo-1.2.0`. Promotion to `main` is a separate milestone pull
+request and requires explicit authorisation.
 
 ## Dependency decision
 
@@ -141,10 +142,17 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 ### Gate 4 — release candidate
 
 - [x] Update compatibility, migration, changelog, README, and release docs.
-- [ ] Publish no artifact until every platform and consumer gate is green.
-- [ ] Verify the hosted package from a fresh consumer environment.
-- [ ] Merge the completed milestone into `development`; promote to `main`
-      only through a separate milestone pull request.
+Do not publish a release until every platform and consumer gate is green.
+
+The current release workflow publishes a GitHub source archive. Conda packages
+are built and validated in CI but are not published to a hosted Conda channel.
+Therefore hosted-Conda consumer verification is not currently applicable. If
+hosted Conda distribution is required, its channel and publication credentials
+must be selected and a publish-plus-fresh-consumer workflow added before that
+claim can be made.
+
+Promotion to `main` must occur only through a separate milestone pull request
+and requires explicit authorisation.
 
 ## Current status
 
@@ -154,6 +162,8 @@ Moji is vendored at immutable upstream commit
 Pixi. The full source, Nix, package/consumer, and clean-source-archive validations
 passed for macOS ARM64, Linux x86-64, and Linux ARM64. PRs #1–#6 are merged into
 `milestone/mojo-1.2.0`. The repeated release comparison and 101-sample collection
-follow-up are recorded in the benchmark report. The remaining gates are hosted
-package verification, final release metadata review, and the separately
-authorised branch promotion. No package or source release has been published.
+follow-up are recorded in the benchmark report. The remaining release decisions are the distribution contract (source archive
+only, as the current workflow implements, or hosted Conda distribution), final
+release metadata review, and separately authorised promotion to `main`. The
+manual release-note audit bullets above remain open. No package or source
+release has been published.
