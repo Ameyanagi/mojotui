@@ -6,17 +6,26 @@ correctness, and testable behavior without a live terminal.
 
 ## Development environment
 
-Install Pixi, clone the repository, and run:
+Clone the repository. You can install Pixi directly, or use the optional Nix
+flake to provide the system development tools:
+
+```bash
+nix develop
+```
+
+Then install the locked Pixi environment and run:
 
 ```bash
 pixi install --locked
 pixi run check
 ```
 
-`pixi run check` is the required local gate. The Nix shell is documented in [docs/nix.md](docs/nix.md); Pixi remains the source of truth for Mojo and project dependencies. It covers formatting, strict type
+`pixi run check` is the required local gate. It covers formatting, strict type
 and safety checks, the Mojo test suites, compile-fail fixtures, and PTY-backed
-terminal tests. See `PLAN.md`, `ARCHITECTURE.md`, `RUNTIME.md`, and
-`TYPE_SAFETY.md` before changing the corresponding subsystem.
+terminal tests. The Nix shell is documented in [docs/nix.md](docs/nix.md);
+Pixi remains the source of truth for Mojo and project dependencies. See
+`PLAN.md`, `ARCHITECTURE.md`, `RUNTIME.md`, and `TYPE_SAFETY.md` before
+changing the corresponding subsystem.
 
 ## Changes
 
