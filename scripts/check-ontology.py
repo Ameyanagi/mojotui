@@ -197,7 +197,8 @@ def main() -> None:
                         if item.startswith("std.")
                     ):
                         errors.append(
-                            f"{relative}: pure package imports effectful module {module}"
+                            f"{relative}: pure package imports "
+                            f"effectful module {module}"
                         )
                 elif normalized.split(".", 1)[0] in forbidden_modules:
                     errors.append(
