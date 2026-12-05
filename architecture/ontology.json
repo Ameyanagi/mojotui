@@ -180,5 +180,118 @@
       ],
       "reason": "Preserve the established text width import path while keeping primitive Unicode measurement owned by core."
     }
-  ]
+  ],
+  "invariants": [
+    {
+      "id": "acyclic-package-graph",
+      "statement": "Internal package dependencies follow the declared acyclic graph.",
+      "enforcement": "static",
+      "evidence": [
+        "scripts/check-ontology.py"
+      ]
+    },
+    {
+      "id": "pure-rendering-layers",
+      "statement": "Core, text and widgets do not depend on terminal I/O, clocks, filesystem, OS or FFI facilities.",
+      "enforcement": "static-and-behavioural",
+      "evidence": [
+        "scripts/check-ontology.py",
+        "tests/test_core.mojo",
+        "tests/test_text.mojo",
+        "tests/test_widgets.mojo"
+      ]
+    },
+    {
+      "id": "cell-footprint-integrity",
+      "statement": "Cell writes preserve grapheme footprints and never leave orphaned wide-cell continuations.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_core.mojo",
+        "tests/test_rich_text.mojo",
+        "tests/test_text.mojo"
+      ]
+    },
+    {
+      "id": "frame-history-commit",
+      "statement": "A terminal advances its last-presented frame history only after successful backend presentation.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_ansi_backend.mojo",
+        "scripts/test-short-write.py"
+      ]
+    },
+    {
+      "id": "sequential-model-transitions",
+      "statement": "Application messages transition the authoritative model sequentially.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_app_runtime.mojo",
+        "tests/test_app_host.mojo"
+      ]
+    },
+    {
+      "id": "effects-outside-update",
+      "statement": "Update returns effect descriptions; adapters execute effects outside the state transition.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_effects.mojo",
+        "tests/test_runtime_adapter.mojo"
+      ]
+    },
+    {
+      "id": "bounded-input-and-queues",
+      "statement": "Input parsing, message queues and host turns have explicit bounds or budgets.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_input.mojo",
+        "tests/test_message_queue.mojo",
+        "tests/test_reactor.mojo"
+      ]
+    },
+    {
+      "id": "terminal-session-restoration",
+      "statement": "Normal and catchable failure paths attempt terminal-session restoration.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "scripts/test-pty.py",
+        "tests/fixtures/session_probe.mojo"
+      ]
+    },
+    {
+      "id": "unsafe-platform-boundary",
+      "statement": "Unsafe pointer and FFI operations remain in the audited POSIX platform module.",
+      "enforcement": "static-and-behavioural",
+      "evidence": [
+        "scripts/check-unsafe.sh",
+        "mojotui/platform/SAFETY.md"
+      ]
+    },
+    {
+      "id": "editor-form-composition",
+      "statement": "Forms reuse editor state and commands rather than introducing a parallel text model.",
+      "enforcement": "structural-and-behavioural",
+      "evidence": [
+        "mojotui/forms/controls.mojo",
+        "tests/test_forms.mojo",
+        "tests/test_editor_widget.mojo"
+      ]
+    },
+    {
+      "id": "public-api-reference",
+      "statement": "Every top-level exported symbol appears in the API reference.",
+      "enforcement": "static",
+      "evidence": [
+        "scripts/check-api-reference.py",
+        "docs/api.md"
+      ]
+    }
+  ],
+  "ci_gate": {
+    "pixi_task": "ontology-check",
+    "required_by": [
+      "lint",
+      "check"
+    ],
+    "workflow": ".github/workflows/ci.yml"
+  }
 }
