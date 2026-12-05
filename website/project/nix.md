@@ -32,7 +32,7 @@ nix develop github:zharia/mojotui
 
 ## Locking the Nix input
 
-The flake follows the NixOS 26.05 nixpkgs channel. Resolve and commit the
+The flake follows the NixOS 26.11 nixpkgs channel. Resolve and commit the
 generated lock file before relying on a fixed nixpkgs revision:
 
 ```sh
@@ -42,6 +42,10 @@ git add flake.lock
 
 Use `nix flake update` for deliberate dependency updates. Review lock-file
 changes independently of the Pixi lock-file changes.
+
+## CI coverage
+
+The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64.
 
 ## NixOS compatibility
 
