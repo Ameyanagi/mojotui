@@ -77,6 +77,15 @@ An `InputEvent` is an observation from the terminal. It is not automatically an 
 
 This separation allows the same application model to receive messages from keyboard input, timers, files, network adapters or tests without coupling domain logic to terminal escape sequences.
 
+## Member index
+
+- `KeyModifiers`: `contains`, `union`.
+- `KeyEvent`: `character`, `named`, `is_char`, `is_activation`.
+- `InputLimits`: `defaults`, `validate`.
+- `InputParser`: `pending_byte_count`, `feed`, `flush_escape`, `finish`.
+- `ReactorPoll`: carries the readiness result for the wait operation.
+- `PosixReactor`: `wait`, `read_events`, `read_wakeup`.
+
 ## Source map
 
 - [Input types and parser](https://github.com/zharia/mojotui/blob/main/mojotui/event/input.mojo)
