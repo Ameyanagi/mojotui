@@ -21,13 +21,18 @@ is a separate milestone decision.
 - The `.mojoc` artifact is compiler-specific. A Mojo 1.0.0 precompiled
   dependency must not be assumed loadable by Mojo 1.2.0.
 
-**External prerequisite:** the current `Ameyanagi/moji` source workspace and
-`mojo-moji 0.1.0` recipe are pinned to Mojo 1.0.0. The package recipe records
-that exact compiler dependency in build, host, and run requirements. MojoTUI
-cannot safely switch its compiler while retaining that precompiled artifact.
-A Moji release rebuilt and published for Mojo 1.2.0 is required first. The
-GitHub integration currently cannot create a branch in `Ameyanagi/moji`;
-this repository will not pretend that dependency has been migrated.
+**External prerequisite — now actively being resolved:** the upstream
+`Ameyanagi/moji` source and `mojo-moji 0.1.0` artifact remain pinned to Mojo
+1.0.0. A migration is now in progress in the user-owned fork
+[`zharia/moji`](https://github.com/zharia/moji), branch
+`milestone/mojo-1.2.0`, with draft
+[PR #1](https://github.com/zharia/moji/pull/1). That branch pins Mojo 1.2.0,
+builds compiler-specific package `0.2.0`, migrates the immutable grapheme
+origin model, and validates the Unicode 17 corpus. Linux source tests and
+Linux/macOS package builds have passed; the full macOS source test remains
+pending. The package has not yet been published to modular-community.
+MojoTUI must retain its 1.0.0 baseline until the Moji 0.2.0 recipe is accepted,
+published, and independently install-smoked.
 
 ## Upstream migration evidence
 
