@@ -1,7 +1,5 @@
 """Pluggable clipboard contracts and bounded OSC 52 copy support."""
 
-
-
 comptime _BASE64_ALPHABET = (
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 )

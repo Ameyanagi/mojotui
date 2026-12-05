@@ -1,6 +1,5 @@
 """Safe ownership of terminal presentation and raw-input state."""
 
-
 from ..platform import PosixTerminalMode, write_all
 
 
