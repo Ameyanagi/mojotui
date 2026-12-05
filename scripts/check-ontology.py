@@ -186,8 +186,19 @@ def self_test() -> None:
 def main() -> None:
     self_test()
     contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+    if contract.get("schema_version") != 1:
+        fail(["unsupported or missing ontology contract schema_version"])
+    ontology_path = ROOT / contract["ontology"]
+    if not ontology_path.is_file():
+        fail([f"canonical ontology document is missing: {contract['ontology']}"])
     packages = contract["packages"]
     errors: list[str] = dependency_graph_errors(packages)
+    for package in packages:
+        initializer = ROOT / "mojotui" / package / "__init__.mojo"
+        if not initializer.is_file():
+            errors.append(
+                f"package {package!r} is missing its public __init__.mojo boundary"
+            )
     source_files = sorted((ROOT / "mojotui").rglob("*.mojo"))
     seen_packages: set[str] = set()
 
