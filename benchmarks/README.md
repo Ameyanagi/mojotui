@@ -34,9 +34,13 @@ emulator painting.
 
 The collections suite constructs 50,000 uniform list items and table rows before
 measurement, then measures 500 distant 80x24 viewport jumps per sample. Five
-warm-up samples are discarded; 31 independent sample means are sorted and
-nearest-rank p50/p95 are reported. It isolates viewport adjustment and
-visible-row rendering from collection construction.
+warm-up samples are discarded; 101 independent sample means are retained in
+acquisition order in the raw output, then sorted for nearest-rank p50/p95
+reporting. At 101 samples, p50 and p95 use the 51st and 96th ordered values
+respectively. Retaining acquisition order makes transient contention and
+within-run drift inspectable rather than hiding them behind percentile
+summaries. The suite isolates viewport adjustment and visible-row rendering
+from collection construction.
 
 The large-list suite reports nearest-rank p50/p95 construction and viewport
 frame time for eager `List` and lazy `VirtualList` versions of the same 50,000
