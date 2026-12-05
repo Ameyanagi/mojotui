@@ -26,6 +26,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: true
+          ref: development
 
       - name: Install Nix
         uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b1 # v31.11.3
@@ -67,7 +68,7 @@ jobs:
           else
             gh pr create \
               --head automation/nix-flake-lock \
-              --base main \
+              --base development \
               --title "chore(nix): update flake lock" \
               --body "Automated Nix input refresh. The workflow resolved the flake lock, evaluated all declared outputs, smoke-tested the Linux development shell, and checked Nix formatting."
           fi
