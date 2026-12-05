@@ -183,7 +183,7 @@ Validated editor line-wrapping policy.
 Move-owned state for the interactive editor widget. Construct with initial text or an empty document. `scroll_lines(delta)` adjusts viewport scroll. The state owns editor/document interaction data; the widget value does not.
 
 ### `Editor`
-Stateful editor widget. Construct/configure with optional block and wrapping policy; `with_block(...)` returns a configured value. `render(area, buffer, state)` draws the editable viewport and may raise. `render_readonly(...)` draws a read-only projection.
+Stateful editor widget. Its constructor accepts `wrap_mode` (default `WrapMode.NONE`), `tab_width` (4), `show_line_numbers` (false), `ambiguous_is_wide` (false), and base, selection, cursor and line-number styles. `Editor.with_block(block, ...)` is the static block-decorated factory. `render(area, buffer, state)` draws the editable viewport and may raise; `render_readonly(...)` draws a read-only projection.
 
 The widget handles visible line rendering, line-number gutter, cursor visibility, selection styling and wrapping. The document and engine remain usable without this widget.
 
