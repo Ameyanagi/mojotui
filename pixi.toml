@@ -13,6 +13,7 @@ version = "0.1.2"
 source-artifact-check = { cmd = "bash scripts/check-source-artifact.sh", description = "Precompile extracted sources and run a consumer against the artifact" }
 source-artifact-test = { cmd = "python scripts/test-source-artifact.py", description = "Test the shared PR/release archive handoff and checksum failures" }
 bench = { cmd = "mojo run -I . benchmarks/render.mojo", description = "Benchmark full, changed, and unchanged 80x24 ANSI frames" }
+api-reference-check = { cmd = "python scripts/check-api-reference.py", description = "Verify every top-level export is covered by the API reference" }
 bench-collections = { cmd = "mojo run -I . benchmarks/collections.mojo", description = "Benchmark distant viewport jumps in 50k-row lists and tables" }
 bench-large-list = { cmd = "mojo run -I . benchmarks/large_list.mojo", description = "Benchmark eager and lazy highlighted 50k-row lists with p50/p95" }
 bench-editor = { cmd = "mojo run -I . benchmarks/editor.mojo", description = "Benchmark 10 MiB editor edits, history, and viewport rendering" }
@@ -29,7 +30,7 @@ form = { cmd = "mojo run -I . examples/form.mojo", description = "Run the focuse
 virtual-list = { cmd = "mojo run -I . examples/virtual_list.mojo", description = "Run the lazy 50k-row list example" }
 format-check = { cmd = "bash scripts/check-format.sh", description = "Verify Mojo formatting without modifying source files" }
 hello-loop = { cmd = "mojo run -I . examples/hello_loop.mojo", description = "Run the manual-event-loop hello example" }
-lint = { depends-on = ["format-check", "readme-check", "type-check", "unsafe-check"], description = "Run formatting, README, strict-type, and unsafe-boundary checks" }
+lint = { depends-on = ["format-check", "readme-check", "api-reference-check", "type-check", "unsafe-check"], description = "Run formatting, README, API reference coverage, strict-type, and unsafe-boundary checks" }
 package = { cmd = "rattler-build build --recipe conda.recipe/recipe.yaml -c https://ameyanagi.github.io/mojo-channel -c https://conda.modular.com/max -c conda-forge", description = "Build the local Conda package" }
 precompile = { cmd = "mojo precompile mojotui -o .pixi/mojotui-check.mojoc", description = "Precompile the mojotui package" }
 release-contract-test = { cmd = "bash scripts/test-release-contract.sh", description = "Verify release tag, version, and compiler guards" }
