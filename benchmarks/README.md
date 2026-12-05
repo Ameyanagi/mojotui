@@ -78,3 +78,35 @@ both p50 and p95; generating and highlighting the 24 visible rows produced
 formatting for removal of the 50,000-row startup phase and an 84% lower sampled
 process peak in these two profiling workloads. Re-run the suites on the target
 machine rather than treating these observations as universal constants.
+
+
+## Mojo 1.0.0 / 1.2.0 release comparison
+
+The `benchmark-comparison.yml` workflow runs the benchmark suites from the
+MojoTUI 0.1.1 baseline and the MojoTUI 0.2.0 / Mojo 1.2.0 candidate sequentially
+on the same macOS ARM64 runner. It disables Pixi caching, uses each revision's
+committed lockfile, records host/compiler metadata, and uploads the unmodified
+stdout from each suite as a workflow artifact.
+
+The comparison is deliberately pinned to immutable revisions:
+
+- Baseline: `8495fe460b20745591fab1cf9f925e685b774bed` (MojoTUI 0.1.1,
+  Mojo 1.0.0).
+- Candidate: `e37966e54beb619a05e2378f0b58102f69e63777` (MojoTUI 0.2.0,
+  Mojo 1.2.0).
+
+Run it from **Actions → Mojo benchmark comparison → Run workflow** on the
+`benchmark/mojo-1.0-vs-1.2` branch. Preserve the workflow artifact with any
+published comparison.
+
+This is a release-to-release workload comparison, not a compiler-only
+experiment: the framework implementation and dependency composition changed
+between revisions. The benchmark source and workloads are substantially
+aligned, but a measured delta must not be attributed solely to Mojo 1.2.0.
+Likewise, do not compare these hosted-runner results directly with the
+historical Apple M4 measurements above; compare the two revisions within the
+same workflow execution and report the runner metadata.
+
+A valid report must retain raw output, identify failed or missing suites, and
+compare matching metrics only. Do not infer a speedup from unlike metrics or
+from the historical profile figures.
