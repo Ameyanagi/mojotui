@@ -30,13 +30,13 @@ def fail(message: str) -> None:
 
 def exported_symbols(source: str) -> dict[str, list[str]]:
     result: dict[str, list[str]] = {}
-    pattern = re.compile(r"from \\.(\\w+) import \\((.*?)\\)", re.DOTALL)
+    pattern = re.compile(r"from \.(\w+) import \((.*?)\)", re.DOTALL)
     for match in pattern.finditer(source):
         package, body = match.groups()
         names = [
             item.strip()
             for item in body.split(",")
-            if re.fullmatch(r"[A-Za-z_]\\w*", item.strip())
+            if re.fullmatch(r"[A-Za-z_]\w*", item.strip())
         ]
         result[package] = names
     return result
@@ -44,7 +44,7 @@ def exported_symbols(source: str) -> dict[str, list[str]]:
 
 def documented(content: str, symbol: str) -> bool:
     # Accept a code span followed by a call, generic parameter, or closing tick.
-    pattern = re.compile(r"`" + re.escape(symbol) + r"(?=`|\\s|\\(|\\[)")
+    pattern = re.compile(r"`" + re.escape(symbol) + r"(?=`|\s|\(|\[)")
     return pattern.search(content) is not None
 
 
@@ -77,7 +77,7 @@ def main() -> None:
                 missing.append(f"{page_path.relative_to(ROOT)}: {symbol}")
 
     if missing:
-        fail("undocumented exported symbols:\\n  " + "\\n  ".join(missing))
+        fail("undocumented exported symbols:\n  " + "\n  ".join(missing))
 
     count = sum(len(symbols) for symbols in exports.values())
     print(
