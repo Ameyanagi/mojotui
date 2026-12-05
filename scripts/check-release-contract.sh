@@ -30,8 +30,8 @@ workspace_moji="$(sed -n 's/^mojo-moji = "\([^"]*\)"$/\1/p' pixi.toml)"
   echo "workspace must pin one exact stable Mojo version; found '${workspace_mojo:-none}'" >&2
   exit 1
 }
-[[ "$workspace_moji" == "==0.1.0" ]] || {
-  echo "workspace must pin mojo-moji ==0.1.0; found '${workspace_moji:-none}'" >&2
+[[ "$workspace_moji" =~ ^==[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+  echo "workspace must pin one exact stable Moji package version; found '${workspace_moji:-none}'" >&2
   exit 1
 }
 
