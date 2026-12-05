@@ -77,19 +77,6 @@ features:
 </section>
 
 <section class="mt-section">
-  <div class="mt-eyebrow">Visual system</div>
-  <h2>Midnight, with a signal.</h2>
-  <p>The documentation site uses a deliberate dark palette: deep midnight surfaces, cool blue structure, cyan interaction accents and restrained violet highlights. Contrast and hierarchy—not gratuitous glow—do the work.</p>
-  <div class="mt-palette">
-    <div class="mt-swatch"><i style="background:#080c16"></i><span>Void<br/>#080C16</span></div>
-    <div class="mt-swatch"><i style="background:#0e1626"></i><span>Surface<br/>#0E1626</span></div>
-    <div class="mt-swatch"><i style="background:#263751"></i><span>Structure<br/>#263751</span></div>
-    <div class="mt-swatch"><i style="background:#70d9f2"></i><span>Signal<br/>#70D9F2</span></div>
-    <div class="mt-swatch"><i style="background:#9a9cff"></i><span>Accent<br/>#9A9CFF</span></div>
-  </div>
-</section>
-
-<section class="mt-section">
   <div class="mt-band">
     <div class="mt-eyebrow">Open source · Mojo · Terminal</div>
     <h2>Build thoughtful interfaces for the terminal.</h2>
