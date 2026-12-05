@@ -193,6 +193,40 @@ def main() -> None:
         fail([f"canonical ontology document is missing: {contract['ontology']}"])
     packages = contract["packages"]
     errors: list[str] = dependency_graph_errors(packages)
+
+    for invariant in contract.get("invariants", []):
+        evidence = invariant.get("evidence", [])
+        if not evidence:
+            errors.append(
+                f"ontology invariant {invariant.get('id', '<unnamed>')!r} has no verification evidence"
+            )
+        for evidence_path in evidence:
+            if not (ROOT / evidence_path).is_file():
+                errors.append(
+                    f"ontology invariant {invariant.get('id', '<unnamed>')!r} "
+                    f"references missing evidence: {evidence_path}"
+                )
+
+    pixi_text = (ROOT / "pixi.toml").read_text(encoding="utf-8")
+    for task in (contract.get("ci_gate", {}).get("pixi_task", "ontology-check"),):
+        task_pattern = rf"(?m)^{re.escape(task)}\\s*=\\s*\\{{[^\\n]*\\}}"
+        if not re.search(task_pattern, pixi_text):
+            errors.append(f"required Pixi task {task!r} is missing")
+    for parent_task in contract.get("ci_gate", {}).get("required_by", []):
+        task_pattern = rf"(?m)^{re.escape(parent_task)}\\s*=\\s*\\{{([^\\n]*)\\}}"
+        match = re.search(task_pattern, pixi_text)
+        if not match or contract["ci_gate"]["pixi_task"] not in match.group(1):
+            errors.append(
+                f"Pixi task {parent_task!r} does not require "
+                f"{contract['ci_gate']['pixi_task']!r}"
+            )
+    workflow_path = ROOT / contract.get("ci_gate", {}).get(
+        "workflow", ".github/workflows/ci.yml"
+    )
+    if not workflow_path.is_file() or "pixi run --locked check" not in workflow_path.read_text(
+        encoding="utf-8"
+    ):
+        errors.append("CI workflow does not invoke the locked aggregate check")
     for package in packages:
         initializer = ROOT / "mojotui" / package / "__init__.mojo"
         if not initializer.is_file():
