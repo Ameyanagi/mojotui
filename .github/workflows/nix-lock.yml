@@ -57,7 +57,7 @@ jobs:
           git switch -C automation/nix-flake-lock
           git add flake.lock
           git commit -m "chore(nix): update flake lock"
-          git push --force-with-lease origin automation/nix-flake-lock
+          git push --force origin automation/nix-flake-lock
 
           if gh pr view automation/nix-flake-lock --json number >/dev/null 2>&1; then
             gh pr edit automation/nix-flake-lock \
