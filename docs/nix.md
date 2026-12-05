@@ -70,14 +70,20 @@ NixOS module on behalf of the user.
 
 ## Continuous integration
 
-The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64 for pushes and pull requests. It also checks the flake formatter. This validates the Nix environment independently of the Pixi test matrix.
+The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64 for pushes and pull requests. It checks all Nix files with the `nixfmt-tree` formatter using Treefmt's `--fail-on-change` and `--no-cache` CI mode. This validates the Nix environment independently of the Pixi test matrix.
 
 ## Formatting and inspection
 
-Format the flake with:
+Format all Nix files with:
 
 ```sh
 nix fmt
+```
+
+Check formatting without modifying files (the same check used in CI):
+
+```sh
+nix fmt -- --fail-on-change --no-cache
 ```
 
 Inspect the resolved inputs and outputs with:
