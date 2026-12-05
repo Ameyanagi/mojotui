@@ -6,6 +6,7 @@ on:
     - cron: "23 8 * * 1"
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -70,3 +71,8 @@ jobs:
               --title "chore(nix): update flake lock" \
               --body "Automated Nix input refresh. The workflow resolved the flake lock, evaluated all declared outputs, smoke-tested the Linux development shell, and checked Nix formatting."
           fi
+
+          # GITHUB_TOKEN-created PRs do not trigger pull_request workflows.
+          # Dispatch both validation workflows explicitly against the PR branch.
+          gh workflow run CI --ref automation/nix-flake-lock
+          gh workflow run Nix --ref automation/nix-flake-lock
