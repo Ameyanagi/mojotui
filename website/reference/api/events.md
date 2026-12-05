@@ -90,5 +90,5 @@ This separation allows the same application model to receive messages from keybo
 
 - [Input types and parser](https://github.com/zharia/mojotui/blob/main/mojotui/event/input.mojo)
 - [POSIX reactor](https://github.com/zharia/mojotui/blob/main/mojotui/event/reactor.mojo)
-- [Application model](../architecture/application-model)
+- [Application model](/architecture/application-model)
 - [Keymap API](application)
