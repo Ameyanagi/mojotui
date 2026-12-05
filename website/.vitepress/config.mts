@@ -68,7 +68,8 @@ export default defineConfig({
           { text: 'Testing strategy', link: '/quality/testing' },
           { text: 'Performance', link: '/quality/performance' },
           { text: 'Compatibility', link: '/quality/compatibility' },
-          { text: 'Known limitations', link: '/quality/limitations' }
+          { text: 'Known limitations', link: '/quality/limitations' },
+          { text: 'Accessibility', link: '/quality/accessibility' }
         ]}
       ],
       '/project/': [
