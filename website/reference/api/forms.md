@@ -38,6 +38,11 @@ Stateless button presentation. It renders a label and visual state; it does not 
 
 This separation keeps form rendering deterministic and avoids hidden callbacks or widget-owned domain state.
 
+## Exported helper
+
+### `execute_text_input_command(state, command)`
+Apply a typed text-input command to caller-owned `EditorState`. It returns the command execution outcome and may raise if the editing operation is invalid.
+
 ## Source map
 
 - [Form controls](https://github.com/zharia/mojotui/blob/main/mojotui/forms/controls.mojo)
