@@ -106,6 +106,7 @@ def test_release_in_new_context_clears_pending_exact_before_flush() raises:
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
 
+
 def test_event_package_owns_public_keymap_contract() raises:
     var keymap = EventKeymap[Int]()
     keymap.bind_key("editor", EventKeyChord.character("x"), 42)
