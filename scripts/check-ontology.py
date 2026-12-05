@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Enforce the machine-readable MojoTUI ontology against source structure."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRACT = ROOT / "architecture" / "ontology.json"
+
+FROM_IMPORT = re.compile(
+    r"(?m)^\\s*from\\s+(\\.*)([A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*)\\s+import\\b"
+)
+ABSOLUTE_IMPORT = re.compile(
+    r"(?m)^\\s*(?:from|import)\\s+(mojotui(?:\\.[A-Za-z_]\\w*)*)"
+)
+
+
+def fail(errors: list[str]) -> None:
+    print("Ontology conformance failed:", file=sys.stderr)
+    for error in errors:
+        print(f"  - {error}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def imported_packages(source: str) -> set[str]:
+    """Return internal package dependencies expressed by Mojo imports."""
+    packages: set[str] = set()
+    for match in FROM_IMPORT.finditer(source):
+        dots, module = match.groups()
+        if len(dots) >= 2:
+            packages.add(module.split(".", 1)[0])
+    for match in ABSOLUTE_IMPORT.finditer(source):
+        module = match.group(1)
+        parts = module.split(".")
+        if len(parts) >= 2:
+            packages.add(parts[1])
+    return packages
+
+
+def imported_modules(source: str) -> set[str]:
+    modules: set[str] = set()
+    for match in FROM_IMPORT.finditer(source):
+        dots, module = match.groups()
+        modules.add(("." * len(dots)) + module)
+    for match in ABSOLUTE_IMPORT.finditer(source):
+        modules.add(match.group(1))
+    return modules
+
+
+def self_test() -> None:
+    cases = {
+        "from ..core.buffer import Buffer": {"core"},
+        "from ..platform import write_all": {"platform"},
+        "from .history import EditorEngine": set(),
+        "from std.collections import List": set(),
+        "from mojotui.widgets import Block": {"widgets"},
+    }
+    for source, expected in cases.items():
+        actual = imported_packages(source)
+        if actual != expected:
+            fail([f"import parser self-test failed for {source!r}: {actual} != {expected}"])
+
+
+def main() -> None:
+    self_test()
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+    packages = contract["packages"]
+    errors: list[str] = []
+    source_files = sorted((ROOT / "mojotui").rglob("*.mojo"))
+    seen_packages: set[str] = set()
+
+    for path in source_files:
+        relative = path.relative_to(ROOT).as_posix()
+        parts = path.relative_to(ROOT / "mojotui").parts
+        if not parts:
+            continue
+        package = parts[0]
+        if package not in packages:
+            errors.append(f"{relative}: source belongs to undeclared package {package!r}")
+            continue
+        seen_packages.add(package)
+        source = path.read_text(encoding="utf-8")
+        allowed = set(packages[package]["allowed_dependencies"])
+        for dependency in sorted(imported_packages(source)):
+            if dependency not in packages:
+                continue
+            if dependency == package:
+                continue
+            if dependency not in allowed:
+                errors.append(
+                    f"{relative}: forbidden dependency {package} -> {dependency}; "
+                    f"allowed: {sorted(allowed)}"
+                )
+
+        if package in contract["pure_packages"]:
+            forbidden_modules = (
+                "std.io",
+                "std.time",
+                "std.pathlib",
+                "std.os",
+                "std.sys",
+                "std.ffi",
+                "platform",
+                "terminal",
+                "event",
+                "app",
+                "editor",
+                "forms",
+            )
+            for module in imported_modules(source):
+                normalized = module.lstrip(".")
+                if normalized.startswith("std."):
+                    if any(
+                        normalized == item or normalized.startswith(item + ".")
+                        for item in forbidden_modules
+                        if item.startswith("std.")
+                    ):
+                        errors.append(
+                            f"{relative}: pure package imports effectful module {module}"
+                        )
+                elif normalized.split(".", 1)[0] in forbidden_modules:
+                    errors.append(
+                        f"{relative}: pure package imports forbidden module {module}"
+                    )
+
+    missing_packages = set(packages) - seen_packages
+    for package in sorted(missing_packages):
+        errors.append(f"ontology declares package {package!r}, but no Mojo source exists")
+
+    boundary = contract["platform_boundary"]
+    platform_root = boundary["package"]
+    allowed_unsafe = set(boundary["allowed_unsafe_paths"])
+    unsafe_tokens = tuple(boundary["forbidden_tokens_outside"])
+    for path in source_files:
+        relative = path.relative_to(ROOT).as_posix()
+        source = path.read_text(encoding="utf-8")
+        found = [token for token in unsafe_tokens if token in source]
+        if found and relative not in allowed_unsafe:
+            errors.append(
+                f"{relative}: unsafe/FFI token outside the audited platform allowlist: "
+                + ", ".join(found)
+            )
+        if relative in allowed_unsafe and path.parts[-2] != platform_root:
+            errors.append(f"{relative}: allowlisted unsafe file is outside {platform_root}/")
+
+    for rule in contract["structural_contracts"]:
+        path = ROOT / rule["path"]
+        if not path.is_file():
+            errors.append(f"{rule['id']}: required source file is missing: {rule['path']}")
+            continue
+        source = path.read_text(encoding="utf-8")
+        for fragment in rule["must_contain"]:
+            if fragment not in source:
+                errors.append(
+                    f"{rule['id']}: {rule['path']} no longer contains {fragment!r}. "
+                    f"{rule['reason']}"
+                )
+
+    if errors:
+        fail(errors)
+
+    edge_count = sum(
+        len(set(packages[name]["allowed_dependencies"])) for name in packages
+    )
+    print(
+        "Ontology conformance passed: "
+        f"{len(source_files)} Mojo source files, {len(packages)} packages, "
+        f"{edge_count} permitted dependency edges, "
+        f"{len(contract['structural_contracts'])} structural contracts."
+    )
+
+
+if __name__ == "__main__":
+    main()
