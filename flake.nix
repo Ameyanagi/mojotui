@@ -3,7 +3,8 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-  outputs = { self, nixpkgs }:
+  outputs =
+    { self, nixpkgs }:
     let
       supportedSystems = [
         "x86_64-linux"
@@ -42,7 +43,8 @@
         in
         {
           default = pkgs.mkShell {
-            packages = commonPackages
+            packages =
+              commonPackages
               ++ pkgs.lib.optionals pkgs.stdenv.isLinux linuxPackages
               ++ pkgs.lib.optionals pkgs.stdenv.isDarwin darwinPackages;
 
@@ -55,8 +57,6 @@
         }
       );
 
-      formatter = forAllSystems (
-        system: (import nixpkgs { inherit system; }).nixfmt-tree
-      );
+      formatter = forAllSystems (system: (import nixpkgs { inherit system; }).nixfmt-tree);
     };
 }
