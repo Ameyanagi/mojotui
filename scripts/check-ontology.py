@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "architecture" / "ontology.json"
 
 FROM_IMPORT = re.compile(
-    r"(?m)^\\s*from\\s+(\\.*)([A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*)\\s+import\\b"
+    r"(?m)^\s*from\s+(\.*)([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s+import\b"
 )
 ABSOLUTE_IMPORT = re.compile(
-    r"(?m)^\\s*(?:from|import)\\s+(mojotui(?:\\.[A-Za-z_]\\w*)*)"
+    r"(?m)^\s*(?:from|import)\s+(mojotui(?:\.[A-Za-z_]\w*)*)"
 )
 
 
