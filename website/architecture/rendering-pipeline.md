@@ -15,4 +15,4 @@ A backend that receives changed cells does not need to own a second complete ren
 
 Changed-cell rendering can reduce output when only a small region changes. It is not a promise that every workload is faster: benchmarks must establish the actual cost of buffer construction, diffing and presentation.
 
-[Rendering guide](/mojotui/guide/rendering) · [Performance](/mojotui/quality/performance)
+[Rendering guide](/guide/rendering) · [Performance](/quality/performance)
