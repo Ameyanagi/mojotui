@@ -89,6 +89,7 @@ export default defineConfig({
         { text: 'Project', items: [
           { text: 'Roadmap', link: '/project/roadmap' },
           { text: 'Contributing', link: '/project/contributing' },
+          { text: 'Nix development', link: '/project/nix' },
           { text: 'Release policy', link: '/project/releases' },
           { text: 'Acknowledgements', link: '/project/acknowledgements' }
         ]}
