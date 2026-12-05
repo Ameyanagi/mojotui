@@ -150,6 +150,10 @@ Generic helper to invoke a `StatefulWidget` implementation with caller-owned sta
 - `render_widget(widget, area, buffer)`
 - `render_stateful_widget(widget, area, buffer, state)`
 
+## Unicode cell-width foundation
+
+The internal `mojotui.core.unicode` module owns scalar and grapheme measurement because the `Cell` validity invariant depends on it. The public compatibility functions remain available through `mojotui.text` and the top-level package; they are documented in the [Text API](text).
+
 ## Member index
 
 This is the public member index for the core exported types; private helpers and underscore-prefixed implementation members are intentionally excluded.
