@@ -158,10 +158,11 @@ def self_test() -> None:
     fixture = {
         "core": {"allowed_dependencies": []},
         "text": {"allowed_dependencies": ["core"]},
+        "platform": {"allowed_dependencies": []},
     }
     if dependency_violations("text", {"core"}, fixture):
         fail(["allowed dependency was rejected by ontology self-test"])
-    if dependency_violations("core", {"terminal"}, fixture) != ["terminal"]:
+    if dependency_violations("core", {"platform"}, fixture) != ["platform"]:
         fail(["forbidden dependency was not rejected by ontology self-test"])
     if dependency_graph_errors({
         "upper": {"allowed_dependencies": ["lower"]},
@@ -211,6 +212,7 @@ def main() -> None:
                 )
 
     pixi_text = (ROOT / "pixi.toml").read_text(encoding="utf-8")
+
     def task_line(name: str) -> str:
         prefix = f"{name} = "
         return next(
@@ -235,8 +237,7 @@ def main() -> None:
         for required_task in contract["ci_gate"].get("aggregate_requires", []):
             if required_task not in aggregate_line:
                 errors.append(
-                    f"aggregate task {aggregate_task!r} does not require "
-                    f"{required_task!r}"
+                    f"aggregate task {aggregate_task!r} does not require {required_task!r}"
                 )
 
     test_runner = contract["ci_gate"].get("test_runner")
