@@ -27,6 +27,9 @@ terminal tests. See `PLAN.md`, `ARCHITECTURE.md`, `RUNTIME.md`, and
   behavior depends on a real terminal session.
 - Keep platform-specific and unsafe operations inside the established terminal
   boundary.
+- Treat `docs/ontology.md` as normative. Update `architecture/ontology.json` and
+  add or adjust conformance tests whenever a package dependency, ownership rule,
+  or architectural invariant changes. Run `pixi run ontology-check`.
 - Update user documentation and `CHANGELOG.md` when a change affects users.
 - Include reproducible benchmark methodology with performance changes.
 
