@@ -45,7 +45,7 @@ changes independently of the Pixi lock-file changes.
 
 ## CI coverage
 
-The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64.
+The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64. It checks Nix formatting with `nixfmt-tree` and Treefmt's `--fail-on-change` mode.
 
 ## NixOS compatibility
 
