@@ -38,7 +38,7 @@ The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This 
 - Full source, PTY and installed-package consumer suites pass on the supported platform matrix.
 - The published package can be resolved and compiled by a fresh consumer pinned to Mojo 1.2.0.
 
-**Status:** Planned. Current baseline remains pinned to Mojo 1.0.0; no 1.2.0 compatibility is claimed.
+**Status:** Active on `milestone/mojo-1.2.0`; Gate 0 is blocked on a Moji package rebuilt for Mojo 1.2.0. The current baseline remains pinned to Mojo 1.0.0; no 1.2.0 compatibility is claimed. The migration gates and upstream API audit are tracked in [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md).
 
 The Phase 0 evidence and go decision are recorded in
 [`FEASIBILITY.md`](FEASIBILITY.md). Phases 1 through 6 have local
