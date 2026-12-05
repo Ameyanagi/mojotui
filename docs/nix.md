@@ -72,7 +72,7 @@ NixOS module on behalf of the user.
 
 The dedicated Nix workflow evaluates the flake and enters the development shell on Linux x86-64, Linux ARM64, and macOS ARM64 for pushes and pull requests. It checks all Nix files with the `nixfmt-tree` formatter using Treefmt's `--fail-on-change` and `--no-cache` CI mode. This validates the Nix environment independently of the Pixi test matrix.
 
-The **Update Nix flake lock** workflow runs weekly and can also be started manually from the Actions tab. It refreshes the pinned Nix inputs, evaluates the flake, smoke-tests the Linux development shell, and checks formatting. When `flake.lock` changes, it opens or updates a dedicated pull request and explicitly dispatches the full CI and cross-platform Nix workflows against that branch. Review and merge the resulting pull request to adopt the new lock.
+The **Update Nix flake lock** workflow runs weekly and can also be started manually from the Actions tab. It checks out `development`, refreshes the pinned Nix inputs, evaluates the flake, smoke-tests the Linux development shell, and checks formatting. When `flake.lock` changes, it opens or updates a dedicated pull request against `development` and explicitly dispatches the full CI and cross-platform Nix workflows against that branch. Review and merge the resulting pull request into `development`; promotion to `main` remains a separate milestone decision.
 
 ## Formatting and inspection
 
