@@ -209,11 +209,11 @@ def main() -> None:
 
     pixi_text = (ROOT / "pixi.toml").read_text(encoding="utf-8")
     for task in (contract.get("ci_gate", {}).get("pixi_task", "ontology-check"),):
-        task_pattern = rf"(?m)^{re.escape(task)}\\s*=\\s*\\{{[^\\n]*\\}}"
+        task_pattern = rf"(?m)^{re.escape(task)}\s*=\s*\{{[^\n]*\}}"
         if not re.search(task_pattern, pixi_text):
             errors.append(f"required Pixi task {task!r} is missing")
     for parent_task in contract.get("ci_gate", {}).get("required_by", []):
-        task_pattern = rf"(?m)^{re.escape(parent_task)}\\s*=\\s*\\{{([^\\n]*)\\}}"
+        task_pattern = rf"(?m)^{re.escape(parent_task)}\s*=\s*\{{([^\n]*)\}}"
         match = re.search(task_pattern, pixi_text)
         if not match or contract["ci_gate"]["pixi_task"] not in match.group(1):
             errors.append(
