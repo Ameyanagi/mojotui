@@ -10,7 +10,7 @@ This guide gets the repository's current source checkout running.
 - Exact stable Mojo **1.0.0**, installed through the repository's locked Pixi environment.
 
 > [!WARNING]
-> MojoTUI is compiler-version-specific. The current checkout and published 0.1.2 package target exact Mojo 1.0.0. Do not assume compatibility with Mojo 1.2.0 or another compiler release. The fork's 1.2.0 modernization is tracked in [the project plan](https://github.com/zharia/mojotui/blob/main/PLAN.md#compiler-modernization-mojo-120).
+> MojoTUI is compiler-version-specific. The current checkout and published 0.1.2 package target exact Mojo 1.0.0. Do not assume compatibility with Mojo 1.2.0 or another compiler release. The fork's 1.2.0 modernization is tracked in [the project plan](https://github.com/zharia/blob/main/PLAN.md#compiler-modernization-mojo-120).
 
 ## Clone and install
 
@@ -52,7 +52,7 @@ pixi run mojo run -I . my_app.mojo
 
 ## Next steps
 
-- [Build your first application](/mojotui/guide/first-application)
-- [Understand the rendering model](/mojotui/guide/rendering)
-- [Explore widgets](/mojotui/guide/widgets)
-- [Review compiler and platform compatibility](/mojotui/quality/compatibility)
+- [Build your first application](/guide/first-application)
+- [Understand the rendering model](/guide/rendering)
+- [Explore widgets](/guide/widgets)
+- [Review compiler and platform compatibility](/quality/compatibility)
