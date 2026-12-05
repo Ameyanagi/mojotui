@@ -76,6 +76,10 @@ Rich-text spans store `StylePatch`, not a fully resolved `Style`. This allows a 
 - `render_line(line, area, buffer, ...)`
 - `render_text(text, area, buffer, ...)`
 
+## Width implementation and compatibility
+
+The public `mojotui.text` width functions are compatibility exports backed by the lower-level `mojotui.core.unicode` implementation. This keeps the dependency graph acyclic: `core` owns the width primitive used by `Cell`, while rich text in `text` builds on core.
+
 ## Member index
 
 - `Span`: `raw`, `styled`, `patched`, `width`, `resolved_style`, `render`, `write`, `apply_style_patch`, `patched_style`, `bold`, `italic`, `dim`, `underlined`, `reversed`, `crossed_out`, `fg`, `bg`.
