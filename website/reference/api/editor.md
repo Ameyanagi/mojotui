@@ -163,7 +163,7 @@ Trait with `read()` and `write(text)` operations. Implementations may raise when
 In-memory clipboard for tests and non-system workflows. Construct with optional initial content.
 
 ### `Osc52Clipboard`
-Terminal OSC 52 clipboard writer/reader abstraction. OSC 52 support varies by terminal and multiplexers; clipboard read is not guaranteed. Writes are bounded by the configured maximum payload.
+Terminal OSC 52 clipboard writer/reader abstraction. OSC 52 support varies by terminal and multiplexers. The provider's `read()` returns only the last value written through that same provider; it cannot synchronously read the external system clipboard. Writes are bounded by the configured maximum payload.
 
 ### `encode_base64(text)`
 Encode text for OSC 52 transport.
