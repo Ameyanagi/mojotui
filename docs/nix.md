@@ -1,6 +1,6 @@
 # Nix development environment
 
-MojoTUI provides a Nix flake for a reproducible *system-tooling* layer around
+MojoTUI provides a Nix flake for a declarative *system-tooling* layer around
 its existing Pixi workspace. Pixi remains authoritative for the Mojo compiler,
 Moji, rattler-build, and the project task environment; Nix does not duplicate
 or replace the Conda/Pixi dependency lock.
