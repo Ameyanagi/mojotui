@@ -31,10 +31,11 @@ model -> view -> Frame -> Terminal diff -> FramePatch -> backend -> terminal
 
 ## Package direction
 
-`core` defines geometry, style, cells, buffers, layout, and widget traits. It
-also defines pure terminal capability values and adaptive colors without
-reading the environment. `text` adds grapheme width and rich text. Widgets
-depend on those two packages.
+`core` defines geometry, Unicode scalar/grapheme cell-width primitives, style,
+cells, buffers, layout, and widget traits. It also defines pure terminal
+capability values and adaptive colors without reading the environment. `text`
+adds rich text on top of core; its historical width API re-exports the
+core-owned measurement functions. Widgets depend on core and text.
 
 `terminal` owns presentation, while `event` parses input, resolves contextual key
 sequences and polls descriptors. Generic keymap primitives live in `event`;
