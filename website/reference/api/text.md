@@ -67,6 +67,15 @@ All three rich-text values (`Span`, `Line`, `Text`) implement the core `Widget` 
 
 Rich-text spans store `StylePatch`, not a fully resolved `Style`. This allows a paragraph or block base style, a span foreground and a selection modifier to compose without one erasing the others. Use `resolved_style(base)` when concrete appearance is required.
 
+## Exported free functions
+
+- `unicode_version()`
+- `codepoint_width(value, ambiguous_is_wide=False)`
+- `grapheme_width(grapheme, ambiguous_is_wide=False)`
+- `text_width(text, ambiguous_is_wide=False)`
+- `render_line(line, area, buffer, ...)`
+- `render_text(text, area, buffer, ...)`
+
 ## Source map
 
 - [Rich text values and rendering](https://github.com/zharia/mojotui/blob/main/mojotui/text/rich.mojo)
