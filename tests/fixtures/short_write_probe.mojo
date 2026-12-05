@@ -1,7 +1,6 @@
 """Exercise terminal recovery after a real nonblocking short write."""
 
 from std.collections import List
-from std.io import FileDescriptor
 
 from mojotui import AnsiBackend, Cell, Rect, Terminal, TerminalCapabilities
 
@@ -40,7 +39,7 @@ def main() raises:
             raise Error("failed presentation committed ANSI backend state")
         print("FAILED_WITHOUT_COMMIT ", String(error), flush=True)
 
-        var signal = FileDescriptor(0)
+        var signal = RawFileDescriptor(Int32(0))
         var storage = List[UInt8](length=1, fill=0)
         _ = signal.read_bytes(storage)
 
