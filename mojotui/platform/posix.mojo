@@ -300,9 +300,9 @@ def write_all(descriptor: Int, content: StringSlice) raises:
         # libc reads at most the remaining count and retains no pointer. A
         # partial write may end inside UTF-8, so progress is byte-granular.
         var written = external_call["write", Int](
-            descriptor,
+            c_int(descriptor),
             bytes.unsafe_ptr().unsafe_offset(offset),
-            payload.byte_length() - offset,
+            c_ulong(payload.byte_length() - offset),
         )
         if written < 0:
             if get_errno().value == _EINTR:
