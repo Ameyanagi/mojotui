@@ -210,36 +210,39 @@ def main() -> None:
                 )
 
     pixi_text = (ROOT / "pixi.toml").read_text(encoding="utf-8")
-    for task in (contract.get("ci_gate", {}).get("pixi_task", "ontology-check"),):
-        task_pattern = rf"(?m)^{re.escape(task)}\s*=\s*\{{[^\n]*\}}"
-        if not re.search(task_pattern, pixi_text):
-            errors.append(f"required Pixi task {task!r} is missing")
+    def task_line(name: str) -> str:
+        prefix = f"{name} = "
+        return next(
+            (line for line in pixi_text.splitlines() if line.startswith(prefix)),
+            "",
+        )
+
+    ontology_task = contract.get("ci_gate", {}).get("pixi_task", "ontology-check")
+    if not task_line(ontology_task):
+        errors.append(f"required Pixi task {ontology_task!r} is missing")
     for parent_task in contract.get("ci_gate", {}).get("required_by", []):
-        task_pattern = rf"(?m)^{re.escape(parent_task)}\\s*=\\s*\\{{([^\\n]*)\\}}"
-        match = re.search(task_pattern, pixi_text)
-        if not match or contract["ci_gate"]["pixi_task"] not in match.group(1):
+        if ontology_task not in task_line(parent_task):
             errors.append(
-                f"Pixi task {parent_task!r} does not require "
-                f"{contract['ci_gate']['pixi_task']!r}"
+                f"Pixi task {parent_task!r} does not require {ontology_task!r}"
             )
 
     aggregate_task = contract["ci_gate"].get("aggregate_task", "check")
-    aggregate_pattern = rf"(?m)^{re.escape(aggregate_task)}\\s*=\\s*\\{{([^\\n]*)\\}}"
-    aggregate_match = re.search(aggregate_pattern, pixi_text)
-    if not aggregate_match:
+    aggregate_line = task_line(aggregate_task)
+    if not aggregate_line:
         errors.append(f"aggregate Pixi task {aggregate_task!r} is missing")
     else:
         for required_task in contract["ci_gate"].get("aggregate_requires", []):
-            if required_task not in aggregate_match.group(1):
+            if required_task not in aggregate_line:
                 errors.append(
-                    f"aggregate task {aggregate_task!r} does not require {required_task!r}"
+                    f"aggregate task {aggregate_task!r} does not require "
+                    f"{required_task!r}"
                 )
 
     test_runner = contract["ci_gate"].get("test_runner")
-    test_pattern = r"(?m)^test\\s*=\\s*\\{([^\\n]*)\\}"
-    test_match = re.search(test_pattern, pixi_text)
-    if not test_match or (test_runner and test_runner not in test_match.group(1)):
-        errors.append("Pixi test task does not invoke the ontology's behavioural test runner")
+    if test_runner and test_runner not in task_line("test"):
+        errors.append(
+            "Pixi test task does not invoke the ontology's behavioural test runner"
+        )
     workflow_path = ROOT / contract.get("ci_gate", {}).get(
         "workflow", ".github/workflows/ci.yml"
     )
