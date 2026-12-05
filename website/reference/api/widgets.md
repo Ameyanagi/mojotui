@@ -150,6 +150,10 @@ Stateful scrollbar widget. Construct with orientation and optional symbols; `Scr
 - Collection state must be normalized when item counts or viewport dimensions change.
 - Multi-column graphemes are treated as complete cell footprints. Do not write arbitrary wide symbols into repeated-fill or scrollbar glyph slots.
 
+## Exported names
+
+The package exports the following widget and support types: `Axis`, `BarChart`, `Block`, `BorderType`, `Borders`, `Clear`, `Chart`, `Dataset`, `Fill`, `Gauge`, `GraphKind`, `HighlightSpacing`, `LineGauge`, `List`, `ListItem`, `ListLineProvider`, `ListRenderContext`, `ListState`, `Marker`, `Paragraph`, `Padding`, `Ratio`, `Row`, `Scrollbar`, `ScrollbarOrientation`, `ScrollbarState`, `ScrollbarSymbols`, `Sparkline`, `Table`, `TableSelection`, `TableState`, `Tabs`, `TitlePosition` and `VirtualList`.
+
 ## Source map
 
 - [Basic widgets](https://github.com/zharia/mojotui/blob/main/mojotui/widgets/basic.mojo)
