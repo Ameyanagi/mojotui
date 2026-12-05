@@ -20,7 +20,7 @@ from mojotui import (
 comptime ROW_COUNT = 50_000
 comptime ITERATIONS = 500
 comptime WARMUP_SAMPLES = 5
-comptime SAMPLES = 31
+comptime SAMPLES = 101
 
 
 def _sort_timings(mut values: MojoList[Int]):
@@ -99,6 +99,16 @@ def main() raises:
         table_timings.append(
             _table_sample(table_widget, table_state, table_buffer, index)
         )
+    # Preserve acquisition order in the artifact. This makes drift, warmup
+    # residue, and transient runner contention visible instead of hiding them
+    # behind the sorted percentile summary.
+    print("list viewport samples (us), acquisition order:")
+    for index in range(SAMPLES):
+        print(index, Float64(list_timings[index]) / 1_000.0)
+    print("table viewport samples (us), acquisition order:")
+    for index in range(SAMPLES):
+        print(index, Float64(table_timings[index]) / 1_000.0)
+
     _sort_timings(list_timings)
     _sort_timings(table_timings)
 
@@ -108,17 +118,17 @@ def main() raises:
     print("measured samples:", SAMPLES)
     print(
         "list viewport mean p50 (us):",
-        Float64(list_timings[15]) / 1_000.0,
+        Float64(list_timings[50]) / 1_000.0,
     )
     print(
         "list viewport mean p95 (us):",
-        Float64(list_timings[29]) / 1_000.0,
+        Float64(list_timings[95]) / 1_000.0,
     )
     print(
         "table viewport mean p50 (us):",
-        Float64(table_timings[15]) / 1_000.0,
+        Float64(table_timings[50]) / 1_000.0,
     )
     print(
         "table viewport mean p95 (us):",
-        Float64(table_timings[29]) / 1_000.0,
+        Float64(table_timings[95]) / 1_000.0,
     )
