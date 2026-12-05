@@ -198,6 +198,28 @@ The widget handles visible line rendering, line-number gutter, cursor visibility
 
 Never pass a terminal display column where an API expects a UTF-8 byte offset.
 
+## Exported helper functions
+
+- `default_editor_keymap()`
+- `emacs_editor_keymap()`
+- `vim_normal_keymap()`
+- `vim_insert_keymap()`
+- `display_column(document, offset, ...)`
+- `offset_for_display_column(document, line, column, ...)`
+- `next_grapheme_offset(document, offset)`
+- `previous_grapheme_offset(document, offset)`
+- `move_vertical(...)`
+- `move_selection_left(...)`
+- `move_selection_right(...)`
+- `move_selection_vertical(...)`
+- `execute_editor_command(...)`
+- `selected_text(engine)`
+- `text_input_action(...)`
+- `terminal_text_input_command(...)`
+- `clipboard_round_trip(...)`
+- `encode_base64(text)`
+- `osc52_copy_sequence(text, max_bytes=100_000)`
+
 ## Source map
 
 - [Document](https://github.com/zharia/mojotui/blob/main/mojotui/editor/document.mojo)
