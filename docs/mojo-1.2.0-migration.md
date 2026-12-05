@@ -137,8 +137,8 @@ Review both release notes, because this is a 1.0.0 → 1.2.0 migration and the
 
 ## Current status
 
-**Active — Gate 0 blocked on the Moji compiler migration and package release.**
-The Mojo 1.2.0 compiler is available on all three target architectures, but
-the current Moji package is still built for Mojo 1.0.0. No 1.2.0 compatibility
-claim is made until that prerequisite is resolved and the full gates above
-pass.
+**Active — Gate 0 is in progress.** The Moji source migration is underway
+in [`zharia/moji#1`](https://github.com/zharia/moji/pull/1), but the
+compiler-specific 0.2.0 package is not yet published. No MojoTUI compiler pin
+change or 1.2.0 compatibility claim is permitted until that artifact is
+available and the full gates above pass.
