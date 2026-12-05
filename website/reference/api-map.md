@@ -2,6 +2,19 @@
 
 This page is a navigational map of MojoTUI's public surface, not a replacement for the source-level API or compiler-checked examples. The exact exported symbols are documented in the repository's [API map](https://github.com/zharia/mojotui/blob/main/docs/api.md).
 
+## API-by-API reference
+
+The package reference is split by architectural layer. Each page describes the exported types and functions, their responsibilities, key methods, ownership and failure semantics, with direct links to the defining Mojo source modules.
+
+- [Core: geometry, layout, buffers, styles and widget contracts](/reference/api/core)
+- [Text: rich text and Unicode measurement](/reference/api/text)
+- [Widgets: basic, collection, chart, data and navigation widgets](/reference/api/widgets)
+- [Terminal: frames, backends, capabilities and sessions](/reference/api/terminal)
+- [Events: input types, incremental parser and POSIX reactor](/reference/api/events)
+- [Application: model, effects, adapters, queues, focus and hosts](/reference/api/application)
+- [Editor: document, history, selections, commands, services and widget](/reference/api/editor)
+- [Forms: text input, text area, checkbox and button](/reference/api/forms)
+
 ## Choose the layer you need
 
 | If you need to… | Start with | Main concepts |
