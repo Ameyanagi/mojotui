@@ -24,7 +24,7 @@ The aggregate task runs the Mojo tests and executable fixtures, PTY and file-ser
 | Formatting | Non-mutating formatting check |
 | Compiler diagnostics | Package compilation with warnings treated as errors |
 | API reference coverage | Parses top-level package re-exports and verifies every exported symbol appears in its package reference and API map |
-| Ontology conformance | Enforces allowed package dependencies, pure rendering layers, structural ownership boundaries and the POSIX-only unsafe boundary |
+| Ontology conformance | Enforces an acyclic package dependency graph, pure rendering layers, structural ownership boundaries and the POSIX-only unsafe boundary |
 | Type policy | Static scan for prohibited declarations and dynamic escape-hatch types |
 | Unsafe boundary | Audit that pointer and FFI operations remain inside the approved platform module |
 | Source distribution | Archive handoff tests in the aggregate check; extracted-source consumer smoke in the separate artifact workflow |
