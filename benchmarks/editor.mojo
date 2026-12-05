@@ -99,7 +99,7 @@ def _report(label: String, values: MojoList[Int], divisor: Float64):
         " p50 (us): ",
         Float64(values[len(values) // 2]) / divisor,
         " p95 (us): ",
-        Float64(values[len(values) - 2]) / divisor,
+        Float64(values[len(values) - 1]) / divisor,
         sep="",
     )
 
