@@ -139,7 +139,7 @@ The editor can also be started without a path to open an in-memory buffer. See t
 
 - A supported macOS ARM64, Linux x86-64 or Linux ARM64 environment.
 - [Pixi](https://pixi.sh/) for the pinned, reproducible Mojo toolchain.
-- [Nix with flakes enabled](docs/nix.md) for an optional reproducible system development shell.
+- [Nix with flakes enabled](docs/nix.md) for an optional declarative system development shell.
 - A system C compiler and linker for source builds.
 - The exact stable Mojo compiler version pinned by this checkout: **1.0.0**.
 
