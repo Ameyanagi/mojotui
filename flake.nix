@@ -13,7 +13,8 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     in
     {
-      devShells = forAllSystems (system:
+      devShells = forAllSystems (
+        system:
         let
           pkgs = import nixpkgs { inherit system; };
           commonPackages = with pkgs; [
@@ -51,9 +52,11 @@
               echo "Run checks with: pixi run --locked check"
             '';
           };
-        });
+        }
+      );
 
-      formatter = forAllSystems (system:
-        (import nixpkgs { inherit system; }).nixfmt-tree);
+      formatter = forAllSystems (
+        system: (import nixpkgs { inherit system; }).nixfmt-tree
+      );
     };
 }
