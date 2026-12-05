@@ -12,6 +12,7 @@
 **A typed, immediate-mode toolkit for building capable, responsive and testable terminal applications.**
 
 <p>
+  <a href="https://zharia.github.io/mojotui/"><img src="https://img.shields.io/badge/docs-mojotui.github.io-70D9F2?logo=githubpages&logoColor=white" alt="Documentation"></a>
   <a href="https://github.com/zharia/mojotui/actions/workflows/ci.yml"><img src="https://github.com/zharia/mojotui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <img src="https://img.shields.io/badge/Mojo-1.0.0-orange?logo=mojo" alt="Mojo 1.0.0">
   <img src="https://img.shields.io/badge/status-experimental-yellow" alt="Experimental">
@@ -20,6 +21,7 @@
 </p>
 
 <p>
+  <a href="https://zharia.github.io/mojotui/">Documentation site</a> ·
   <a href="#why-mojotui">Why MojoTUI?</a> ·
   <a href="#what-makes-it-different">What makes it different</a> ·
   <a href="#quickstart">Quickstart</a> ·
