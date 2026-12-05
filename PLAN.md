@@ -15,6 +15,31 @@ runtime dependencies.
 Implementation is gated. Each phase must meet its exit criteria before later
 layers can rely on it.
 
+
+## Compiler modernization: Mojo 1.2.0
+
+**Target:** Bring the fork to exact stable Mojo `1.2.0` compatibility before it is adopted as a dependency by Hyrx++ and other consumers.
+
+The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This is an intentional compiler-specific package boundary, not a claim of source compatibility with later Mojo releases. Do not simply change the version pin and publish: compiler/API changes must be repaired and validated as a complete release candidate.
+
+### Work
+
+1. Change the exact compiler pin to Mojo `1.2.0` and regenerate `pixi.lock` from a clean environment.
+2. Resolve compiler diagnostics and API changes while preserving strict nominal typing, static generic contracts, deterministic rendering and the narrow audited unsafe/FFI boundary.
+3. Review all dependency pins and the Conda recipe so the package metadata, build compiler and consumer compiler agree exactly.
+4. Run the complete locked test suite, compile-fail fixtures, formatting and README checks, strict compiler lint, type-policy checks, unsafe audit, examples, benchmarks and PTY lifecycle suite.
+5. Build the source and binary package from a clean checkout; test installation and representative consumer compilation in fresh Pixi environments on every supported platform.
+6. Update compatibility, migration, changelog and release documentation; publish a new compiler-specific package and source release only after all gates pass.
+
+### Exit criteria
+
+- Exact Mojo 1.2.0 is recorded in `pixi.toml`, `pixi.lock`, recipe metadata and release notes.
+- No warnings are hidden by weakening compiler or type checks.
+- Full source, PTY and installed-package consumer suites pass on the supported platform matrix.
+- The published package can be resolved and compiled by a fresh consumer pinned to Mojo 1.2.0.
+
+**Status:** Planned. Current baseline remains pinned to Mojo 1.0.0; no 1.2.0 compatibility is claimed.
+
 The Phase 0 evidence and go decision are recorded in
 [`FEASIBILITY.md`](FEASIBILITY.md). Phases 1 through 6 have local
 implementations and test coverage, including the renderer, terminal session,
