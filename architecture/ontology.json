@@ -31,7 +31,7 @@
         "core",
         "platform"
       ],
-      "role": "Typed input observations, parsing and readiness polling."
+      "role": "Typed input observations, parsing, key-sequence mapping and readiness polling."
     },
     "app": {
       "allowed_dependencies": [
@@ -44,9 +44,10 @@
     "editor": {
       "allowed_dependencies": [
         "core",
+        "event",
+        "platform",
         "text",
-        "widgets",
-        "platform"
+        "widgets"
       ],
       "role": "Document editing semantics, editor projection and file services."
     },
@@ -135,6 +136,32 @@
         "struct Document"
       ],
       "reason": "The editor document is a distinct logical data model, not a widget or form control."
+    },
+    {
+      "id": "event-keymap-ownership",
+      "path": "mojotui/event/keymap.mojo",
+      "must_contain": [
+        "struct KeyChord",
+        "struct KeymapState",
+        "struct Keymap"
+      ],
+      "reason": "Generic key-sequence interpretation belongs to the input/event layer, not the application coordinator."
+    },
+    {
+      "id": "app-keymap-compatibility",
+      "path": "mojotui/app/keymap.mojo",
+      "must_contain": [
+        "from ..event.keymap import"
+      ],
+      "reason": "Preserve the established app import path as a compatibility re-export while the event layer owns the implementation."
+    },
+    {
+      "id": "editor-event-decoupling",
+      "path": "mojotui/editor/controllers.mojo",
+      "must_contain": [
+        "from ..event.keymap import"
+      ],
+      "reason": "Editor controller mappings depend on input contracts, not on the application host package."
     }
   ]
 }
