@@ -12,10 +12,10 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'MojoTUI — Terminal interfaces, reimagined for Mojo' }],
     ['meta', { property: 'og:description', content: 'A typed, immediate-mode toolkit for building capable, responsive and testable terminal applications.' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/mojotui/mojotui-mark.svg' }]
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/mojotui-mark.svg' }]
   ],
   themeConfig: {
-    logo: '/mojotui/mojotui-mark.svg',
+    logo: '/mojotui-mark.svg',
     siteTitle: 'MojoTUI',
     outline: { label: 'On this page', level: [2, 3] },
     search: { provider: 'local' },
