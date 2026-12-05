@@ -2,7 +2,7 @@
 
 from std.collections import List, Optional
 
-from ..event.input import KeyCode, KeyEvent, KeyModifiers
+from .input import KeyCode, KeyEvent, KeyModifiers
 
 
 struct KeyChord(Copyable):
