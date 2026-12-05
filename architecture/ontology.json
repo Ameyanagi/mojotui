@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "ontology": "docs/ontology.md",
+  "packages": {
+    "core": {
+      "allowed_dependencies": [],
+      "role": "Pure geometry, style, cells, buffers, layout and widget contracts."
+    },
+    "text": {
+      "allowed_dependencies": [
+        "core"
+      ],
+      "role": "Unicode-aware logical text and terminal width."
+    },
+    "widgets": {
+      "allowed_dependencies": [
+        "core",
+        "text"
+      ],
+      "role": "Immediate-mode visual components."
+    },
+    "terminal": {
+      "allowed_dependencies": [
+        "core",
+        "platform"
+      ],
+      "role": "Frame lifecycle, backends, terminal sessions and presentation."
+    },
+    "event": {
+      "allowed_dependencies": [
+        "core",
+        "platform"
+      ],
+      "role": "Typed input observations, parsing and readiness polling."
+    },
+    "app": {
+      "allowed_dependencies": [
+        "core",
+        "event",
+        "terminal"
+      ],
+      "role": "Sequential application state transitions and runtime coordination."
+    },
+    "editor": {
+      "allowed_dependencies": [
+        "core",
+        "text",
+        "widgets",
+        "platform"
+      ],
+      "role": "Document editing semantics, editor projection and file services."
+    },
+    "forms": {
+      "allowed_dependencies": [
+        "core",
+        "editor",
+        "text",
+        "widgets"
+      ],
+      "role": "Higher-level controls composed from editor and widget primitives."
+    },
+    "platform": {
+      "allowed_dependencies": [],
+      "role": "Private POSIX and FFI boundary."
+    }
+  },
+  "pure_packages": [
+    "core",
+    "text",
+    "widgets"
+  ],
+  "platform_boundary": {
+    "package": "platform",
+    "allowed_unsafe_paths": [
+      "mojotui/platform/posix.mojo"
+    ],
+    "forbidden_tokens_outside": [
+      "UnsafePointer",
+      "DTypePointer",
+      "external_call",
+      "OwnedDLHandle"
+    ]
+  },
+  "structural_contracts": [
+    {
+      "id": "forms-use-editor",
+      "path": "mojotui/forms/controls.mojo",
+      "must_contain": [
+        "from ..editor.widget import",
+        "from ..editor.commands import"
+      ],
+      "reason": "Forms must reuse the editor state and command model rather than introduce a parallel text model."
+    },
+    {
+      "id": "core-widget-contract",
+      "path": "mojotui/core/widget.mojo",
+      "must_contain": [
+        "trait Widget:",
+        "trait StatefulWidget:"
+      ],
+      "reason": "Widget rendering contracts belong to the core layer."
+    },
+    {
+      "id": "terminal-frame-authority",
+      "path": "mojotui/terminal/frame.mojo",
+      "must_contain": [
+        "struct Frame",
+        "struct CompletedFrame",
+        "struct FramePatch"
+      ],
+      "reason": "Frame transaction artefacts belong to the terminal presentation layer."
+    },
+    {
+      "id": "terminal-session-ownership",
+      "path": "mojotui/terminal/session.mojo",
+      "must_contain": [
+        "struct TerminalSession",
+        "def close("
+      ],
+      "reason": "Terminal mode acquisition and restoration belong to the scoped session owner."
+    },
+    {
+      "id": "app-runtime-boundary",
+      "path": "mojotui/app/adapter.mojo",
+      "must_contain": [
+        "trait RuntimeAdapter",
+        "struct RuntimeScope"
+      ],
+      "reason": "Runtime-specific effect execution must cross the adapter boundary."
+    },
+    {
+      "id": "editor-document-authority",
+      "path": "mojotui/editor/document.mojo",
+      "must_contain": [
+        "struct Document"
+      ],
+      "reason": "The editor document is a distinct logical data model, not a widget or form control."
+    }
+  ]
+}
