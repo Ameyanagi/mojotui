@@ -52,7 +52,7 @@ else
   fi
   mkdir "$destination"
   tar -xzf "${output}/${archive}" --strip-components=1 -C "$destination"
-  for required in pixi.toml pixi.lock mojotui/__init__.mojo conda.recipe/recipe.yaml conda.recipe/test_package.mojo; do
+  for required in pixi.toml pixi.lock moji/__init__.mojo moji/UPSTREAM.md mojotui/__init__.mojo conda.recipe/recipe.yaml conda.recipe/test_package.mojo; do
     test -s "${destination}/${required}" || {
       echo "restored source is missing required file '$required'" >&2
       exit 1

@@ -24,9 +24,9 @@ The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This 
 
 ### Work
 
-1. Change the exact compiler pin to Mojo `1.2.0` and regenerate `pixi.lock` from a clean environment.
+1. Pin exact Mojo `1.2.0`, vendor Moji 0.2.0 from an immutable upstream commit, and regenerate `pixi.lock` from a clean environment.
 2. Resolve compiler diagnostics and API changes while preserving strict nominal typing, static generic contracts, deterministic rendering and the narrow audited unsafe/FFI boundary.
-3. Review all dependency pins and the Conda recipe so the package metadata, build compiler and consumer compiler agree exactly.
+3. Review all dependency pins and the Conda recipe so both vendored Moji and MojoTUI are compiled with the same compiler; remove the external `mojo-moji` package dependency.
 4. Run the complete locked test suite, compile-fail fixtures, formatting and README checks, strict compiler lint, type-policy checks, unsafe audit, examples, benchmarks and PTY lifecycle suite.
 5. Build the source and binary package from a clean checkout; test installation and representative consumer compilation in fresh Pixi environments on every supported platform.
 6. Update compatibility, migration, changelog and release documentation; publish a new compiler-specific package and source release only after all gates pass.
@@ -36,9 +36,9 @@ The current `0.1.2` package and source manifest target exact Mojo `1.0.0`. This 
 - Exact Mojo 1.2.0 is recorded in `pixi.toml`, `pixi.lock`, recipe metadata and release notes.
 - No warnings are hidden by weakening compiler or type checks.
 - Full source, PTY and installed-package consumer suites pass on the supported platform matrix.
-- The published package can be resolved and compiled by a fresh consumer pinned to Mojo 1.2.0.
+- The package installs both `moji.mojoc` and `mojotui.mojoc` and compiles a fresh consumer pinned to Mojo 1.2.0 without an external `mojo-moji` package.
 
-**Status:** Active on `milestone/mojo-1.2.0`; Gate 0 is blocked on a Moji package rebuilt for Mojo 1.2.0. The current baseline remains pinned to Mojo 1.0.0; no 1.2.0 compatibility is claimed. The migration gates and upstream API audit are tracked in [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md).
+**Status:** Active on `feature/moji-0.2.0-mojo-1.2.0`, stacked on `milestone/mojo-1.2.0`. The Moji 0.2.0 source is vendored from immutable upstream commit `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the workspace and recipe now target exact Mojo 1.2.0. The Pixi lockfile and all source/package/platform validation gates remain outstanding, so 1.2.0 compatibility is not yet claimed. See [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md).
 
 The Phase 0 evidence and go decision are recorded in
 [`FEASIBILITY.md`](FEASIBILITY.md). Phases 1 through 6 have local

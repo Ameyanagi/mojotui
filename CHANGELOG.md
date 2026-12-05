@@ -70,7 +70,8 @@ a corresponding Git tag or GitHub source release. Its runtime compiler metadata
 was broader than the precompiled ABI contract. Version `0.1.1` supersedes it;
 new consumers should not install `0.1.0`.
 
-[Unreleased]: https://github.com/Ameyanagi/mojotui/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/zharia/mojotui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/zharia/mojotui/releases/tag/v0.2.0
 [0.1.2]: https://github.com/Ameyanagi/mojotui/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Ameyanagi/mojotui/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Ameyanagi/mojo-channel
