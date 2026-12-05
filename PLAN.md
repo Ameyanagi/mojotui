@@ -74,7 +74,7 @@ commands, default subscriptions, nominal exit control, adapter/application type
 binding, embedded and POSIX terminal hosts, dashboard migration, PTY lifecycle
 coverage, and documented API stability tiers.
 
-Stage G is implemented locally on pinned stable Mojo `1.0.0`. Adapter batches
+Stage G is implemented on pinned stable Mojo `1.2.0`. Adapter batches
 are retained losslessly across queue pressure, host turns have a finite message
 budget, subscriptions reconcile after each batch, and `HostSchedule` separates
 tick, Escape, frame, and adapter deadlines. Tick and resize messages coalesce
@@ -173,7 +173,7 @@ design around heterogeneous collections of runtime trait objects. Use closed
 
 ### Strict types
 
-The pinned stable Mojo `1.0.0` release uses `def` as the standard function declaration
+The pinned stable Mojo `1.2.0` release uses `def` as the standard function declaration
 syntax. `fn` is deprecated upstream and is rejected by project policy and the
 warnings-as-errors build. This project preserves the strict semantics formerly
 associated with `fn`: arguments and returned values are statically typed,
@@ -184,7 +184,7 @@ documented in [`TYPE_SAFETY.md`](TYPE_SAFETY.md).
 
 ### Stable language policy
 
-- Pin stable Mojo `1.0.0` exactly in `pixi.toml`, `pixi.lock`, and the package
+- Pin stable Mojo `1.2.0` exactly in `pixi.toml`, `pixi.lock`, and the package
   recipe. Do not add a prerelease compiler lane or an unbounded dependency.
 - Use `def` for functions, methods, closures, and function types. Do not add
   `fn`, including in examples or generated fixtures.
@@ -193,7 +193,7 @@ documented in [`TYPE_SAFETY.md`](TYPE_SAFETY.md).
   initialization, and `deinit` for consuming deinitialization.
 - Prefer trait-constrained static generics and `comptime` control flow. Avoid
   dynamic erasure and private runtime/compiler APIs.
-- Keep imports explicit. Mojo `1.0.0` rejects implicit intra-package access and
+- Keep imports explicit. Mojo `1.2.0` rejects implicit intra-package access and
   combining same-named imported functions into an overload set.
 - Prefer safe standard-library values and operations. Pointer and raw
   memory APIs are permitted only inside the audited platform boundary.
@@ -925,7 +925,7 @@ after every target passes.
 | POSIX ABIs differ | Use a narrow audited boundary and allow a minimal C shim. |
 | Dynamic trait objects are unavailable | Use static generics, immediate rendering, and closed variants. |
 | Grapheme count differs from terminal width | Use moji's versioned width tables and conformance tests. |
-| Compiler upgrades break source | Keep stable `1.0.0` exact and upgrade only through tested commits. |
+| Compiler upgrades break source | Keep the currently validated stable `1.2.0` exact and upgrade only through tested commits. |
 | Editor scope delays usable rendering | Ship it as an independent later subsystem. |
 | Terminal state leaks after failure | Use a session guard and PTY lifecycle tests. |
 | Unsafe optimization spreads | Enforce a zero-default budget and an explicit allowlist in CI. |
