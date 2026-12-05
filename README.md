@@ -14,7 +14,7 @@
 <p>
   <a href="https://zharia.github.io/mojotui/"><img src="https://img.shields.io/badge/docs-mojotui.github.io-70D9F2?logo=githubpages&logoColor=white" alt="Documentation"></a>
   <a href="https://github.com/zharia/mojotui/actions/workflows/ci.yml"><img src="https://github.com/zharia/mojotui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Mojo-1.0.0-orange?logo=mojo" alt="Mojo 1.0.0">
+  <img src="https://img.shields.io/badge/Mojo-1.2.0-orange?logo=mojo" alt="Mojo 1.2.0">
   <img src="https://img.shields.io/badge/status-experimental-yellow" alt="Experimental">
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20macOS-informational" alt="Linux and macOS">
   <img src="https://img.shields.io/badge/rendering-immediate--mode-blueviolet" alt="Immediate mode rendering">
@@ -141,9 +141,9 @@ The editor can also be started without a path to open an in-memory buffer. See t
 - [Pixi](https://pixi.sh/) for the pinned, reproducible Mojo toolchain.
 - [Nix with flakes enabled](docs/nix.md) for an optional declarative system development shell.
 - A system C compiler and linker for source builds.
-- The exact stable Mojo compiler version pinned by this checkout: **1.0.0**.
+- The exact stable Mojo compiler version pinned by this checkout: **1.2.0**.
 
-> **Compiler compatibility matters.** MojoTUI's source and precompiled packages are compiler-version-specific. Do not assume that a package built for one Mojo release can be consumed by another. This checkout currently targets exact Mojo 1.0.0; the Mojo 1.2.0 modernization is tracked separately in [PLAN.md](PLAN.md).
+> **Compiler compatibility matters.** MojoTUI's source and precompiled packages are compiler-version-specific. Do not assume that a package built for one Mojo release can be consumed by another. This checkout pins exact Mojo 1.2.0; see [PLAN.md](PLAN.md) for the migration gates and current verification status.
 
 ### Build the checkout
 
@@ -240,14 +240,14 @@ MojoTUI is being developed around a few uncompromising principles:
 
 MojoTUI is **experimental and pre-1.0**. The public API may change, including through breaking changes, as the language and framework evolve.
 
-- This checkout is pinned to exact stable Mojo **1.0.0**.
-- The published `0.1.2` package is compiled for that exact compiler release; it is not a compiler-independent static library.
-- The upstream hosted package channel is maintained separately from this fork. A fork-specific package release must be built and published before consumers can install a binary from a fork-controlled channel.
+- This checkout pins exact stable Mojo **1.2.0**; the compiler pin is not a compatibility claim until the full verification matrix passes.
+- The migration package candidate is `0.2.0`; its precompiled `.mojoc` modules must be rebuilt with the exact compiler and are not compiler-independent static libraries.
+- Moji 0.2.0 is vendored from [`zharia/moji`](https://github.com/zharia/moji) at a recorded immutable commit. Its source and licences are included in this checkout and compiled as part of MojoTUI; no separately published `mojo-moji` binary package is required.
 - The CI workflow is configured for Linux x86-64, Linux ARM64 and macOS ARM64.
 - The locked check includes Mojo tests, executable fixtures, PTY lifecycle checks, formatting, warnings-as-errors compilation, static type policy and unsafe-boundary auditing.
 - The repository's recorded release evidence and current development status are maintained in [PLAN.md](PLAN.md), [FEASIBILITY.md](FEASIBILITY.md) and [docs/compatibility.md](docs/compatibility.md).
 
-The next compiler milestone is **Mojo 1.2.0 modernization**. It is not complete until the source, dependencies, package recipe, lockfile, examples and full verification matrix agree. See [the modernization plan](PLAN.md#compiler-modernization-mojo-120).
+The active compiler milestone is **Mojo 1.2.0**. Compatibility is not claimed until the source, dependency lock, package recipe, examples and full verification matrix agree. See [the modernization plan](PLAN.md#compiler-modernization-mojo-120).
 
 </details>
 

@@ -1,7 +1,6 @@
 """PTY child used by the terminal lifecycle integration tests."""
 
 from std.collections import List, Optional
-from std.io import FileDescriptor
 from std.sys import argv
 
 from mojotui import (
@@ -40,7 +39,7 @@ struct BlockingFailBackend(Backend):
         # Keep raw mode active until the parent acknowledges this readiness.
         print("READY", flush=True)
         var storage = List[UInt8](length=1, fill=0)
-        var input = FileDescriptor(0)
+        var input = RawFileDescriptor(Int32(0))
         _ = input.read_bytes(storage)
         raise Error("intentional backend initialization failure")
 
@@ -133,7 +132,7 @@ def cleanup_options() -> SessionOptions:
 
 def wait_for_byte() raises:
     var storage = List[UInt8](length=1, fill=0)
-    var input = FileDescriptor(0)
+    var input = RawFileDescriptor(Int32(0))
     _ = input.read_bytes(storage)
 
 

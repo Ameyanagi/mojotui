@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-format_roots=(mojotui tests)
+format_roots=(mojotui moji tests)
 
 for optional_root in examples benchmarks; do
   if [[ -d "$optional_root" ]]; then

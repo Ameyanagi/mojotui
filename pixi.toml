@@ -1,13 +1,12 @@
 [workspace]
 authors = ["Ameyanagi <ryuichi@ameyanagi.com>"]
 channels = [
-    "https://ameyanagi.github.io/mojo-channel",
     "https://conda.modular.com/max",
     "conda-forge",
 ]
 name = "mojotui"
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
-version = "0.1.2"
+version = "0.2.0"
 
 [tasks]
 source-artifact-check = { cmd = "bash scripts/check-source-artifact.sh", description = "Precompile extracted sources and run a consumer against the artifact" }
@@ -21,7 +20,8 @@ bench-editor = { cmd = "mojo run -I . benchmarks/editor.mojo", description = "Be
 profile-large-list-build = { cmd = "mojo build -O3 -g1 -I . benchmarks/large_list.mojo -o .pixi/large-list-profile", description = "Build the symbolized optimized large-list profiler binary" }
 profile-render-build = { cmd = "mojo build -O3 -g1 -I . benchmarks/render.mojo -o .pixi/render-profile", description = "Build the symbolized optimized render profiler binary" }
 check = { depends-on = ["test", "lint", "release-contract-test", "source-artifact-test"], description = "Run the complete non-mutating validation suite" }
-compiler-lint = { cmd = "mojo precompile --Werror --warn-on-unstable-apis mojotui -o .pixi/mojotui-lint.mojoc", description = "Compile the package with warnings treated as errors" }
+moji-precompile = { cmd = "mojo precompile --Werror --warn-on-unstable-apis moji -o .pixi/moji.mojoc", description = "Compile the vendored Moji dependency with warnings as errors" }
+compiler-lint = { depends-on = ["moji-precompile"], cmd = "mojo precompile --Werror --warn-on-unstable-apis -I . mojotui -o .pixi/mojotui-lint.mojoc", description = "Compile the package with warnings treated as errors" }
 counter = { cmd = "mojo run -I . examples/counter.mojo", description = "Run the counter tutorial example" }
 dashboard = { cmd = "mojo run -I . examples/dashboard.mojo", description = "Run the interactive system-monitor dashboard example" }
 editor = { cmd = "mojo run -I . examples/editor.mojo", description = "Run the interactive text editor; pass a file path after --" }
@@ -32,8 +32,8 @@ virtual-list = { cmd = "mojo run -I . examples/virtual_list.mojo", description =
 format-check = { cmd = "bash scripts/check-format.sh", description = "Verify Mojo formatting without modifying source files" }
 hello-loop = { cmd = "mojo run -I . examples/hello_loop.mojo", description = "Run the manual-event-loop hello example" }
 lint = { depends-on = ["format-check", "readme-check", "api-reference-check", "ontology-check", "type-check", "unsafe-check"], description = "Run formatting, README, API reference, ontology conformance, strict-type, and unsafe-boundary checks" }
-package = { cmd = "rattler-build build --recipe conda.recipe/recipe.yaml -c https://ameyanagi.github.io/mojo-channel -c https://conda.modular.com/max -c conda-forge", description = "Build the local Conda package" }
-precompile = { cmd = "mojo precompile mojotui -o .pixi/mojotui-check.mojoc", description = "Precompile the mojotui package" }
+package = { cmd = "rattler-build build --recipe conda.recipe/recipe.yaml -c https://conda.modular.com/max -c conda-forge", description = "Build the local Conda package" }
+precompile = { depends-on = ["moji-precompile"], cmd = "mojo precompile -I . mojotui -o .pixi/mojotui-check.mojoc", description = "Precompile the mojotui package" }
 release-contract-test = { cmd = "bash scripts/test-release-contract.sh", description = "Verify release tag, version, and compiler guards" }
 readme-check = { cmd = "bash scripts/check-readme.sh", description = "Compile the README's fenced Mojo blocks exactly as pasted" }
 test = { cmd = "bash scripts/test.sh", description = "Run all Mojo TestSuite files" }
@@ -42,7 +42,6 @@ type-policy-check = { cmd = "bash scripts/check-types.sh", description = "Reject
 unsafe-check = { cmd = "bash scripts/check-unsafe.sh", description = "Reject unsafe or FFI operations outside the platform boundary" }
 
 [dependencies]
-mojo-moji = "==0.1.0"
-mojo = "==1.0.0"
+mojo = "==1.2.0"
 rattler-build = ">=0.74,<0.75"
 ripgrep = ">=14,<16"

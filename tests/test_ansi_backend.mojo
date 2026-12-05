@@ -54,7 +54,7 @@ def read_exact(mut pipe: Pipe, count: Int) raises -> String:
 
 def test_ansi_backend_clears_once_then_emits_diffs() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         AnsiBackend(
             Rect(0, 0, 2, 1),
@@ -75,12 +75,12 @@ def test_ansi_backend_clears_once_then_emits_diffs() raises:
     _ = second.buffer.set_cell({1, 0}, Cell("b"))
     _ = terminal.finish_frame(second^)
     assert_equal(read_exact(pipe, 11), "\x1b[0m\x1b[1;2Hb")
-    assert_equal(pipe.fd_out.value().value, output_descriptor)
+    assert_equal(Int(pipe.fd_out.value().value), output_descriptor)
 
 
 def test_ansi_backend_writes_initial_clear_for_blank_frame() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         AnsiBackend(
             Rect(0, 0, 1, 1),
@@ -92,12 +92,12 @@ def test_ansi_backend_writes_initial_clear_for_blank_frame() raises:
     _ = terminal.finish_frame(frame^)
     assert_equal(read_exact(pipe, 7), "\x1b[2J\x1b[H")
     assert_true(terminal.last_frame().cell({0, 0}).equals(Cell.blank()))
-    assert_equal(pipe.fd_out.value().value, output_descriptor)
+    assert_equal(Int(pipe.fd_out.value().value), output_descriptor)
 
 
 def test_ansi_backend_brackets_synchronized_presentations() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var capabilities = TerminalCapabilities(synchronized_output=True)
     var terminal = Terminal(
         AnsiBackend(
@@ -117,7 +117,7 @@ def test_ansi_backend_brackets_synchronized_presentations() raises:
 
 def test_ansi_backend_omits_synchronized_output_by_default() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var capabilities = TerminalCapabilities()
     var terminal = Terminal(
         AnsiBackend(
@@ -134,7 +134,7 @@ def test_ansi_backend_omits_synchronized_output_by_default() raises:
 
 def test_ansi_backend_applies_visible_and_hidden_cursor_intent() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         AnsiBackend(
             Rect(0, 0, 2, 1),
@@ -156,7 +156,7 @@ def test_ansi_backend_applies_visible_and_hidden_cursor_intent() raises:
 
 def test_inline_backend_reserves_once_and_emits_relative_diffs() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         InlineBackend(
             2,
@@ -185,7 +185,7 @@ def test_inline_backend_reserves_once_and_emits_relative_diffs() raises:
 
 def test_inline_backend_returns_to_anchor_when_hiding_cursor() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         InlineBackend(
             2,
@@ -209,7 +209,7 @@ def test_inline_backend_returns_to_anchor_when_hiding_cursor() raises:
 
 def test_inline_backend_follows_width_but_keeps_fixed_height_on_resize() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         InlineBackend(
             2,
@@ -227,7 +227,7 @@ def test_inline_backend_follows_width_but_keeps_fixed_height_on_resize() raises:
 
 def test_inline_resize_retains_cursor_anchor_state() raises:
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         InlineBackend(
             2,
@@ -265,7 +265,7 @@ def test_inline_backend_failed_writes_do_not_commit_transport_state() raises:
     assert_true(failed.force_full_redraw)
 
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var terminal = Terminal(
         InlineBackend(
             1,
@@ -290,7 +290,7 @@ def test_inline_backend_failed_writes_do_not_commit_transport_state() raises:
     var completed = terminal.finish_frame(retry^)
     assert_true(completed.full_redraw)
     assert_false(terminal.force_full_redraw)
-    assert_equal(pipe.fd_out.value().value, output_descriptor)
+    assert_equal(Int(pipe.fd_out.value().value), output_descriptor)
 
 
 def test_backends_expose_explicit_terminal_capabilities() raises:
@@ -303,7 +303,7 @@ def test_backends_expose_explicit_terminal_capabilities() raises:
     assert_true(headless.capabilities().equals(capabilities))
 
     var pipe = Pipe()
-    var output_descriptor = pipe.fd_out.value().value
+    var output_descriptor = Int(pipe.fd_out.value().value)
     var ansi = Terminal(
         AnsiBackend(
             Rect(0, 0, 1, 1),
