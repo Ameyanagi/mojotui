@@ -16,4 +16,4 @@ Colour resolution is a pure operation over an explicit `TerminalCapabilities` va
 
 The design prefers an explicit application override, then conservative detection and environment hints, followed by a documented fallback. Headless tests should pass capabilities explicitly when exercising a particular appearance or colour profile.
 
-[Backends and capabilities](/mojotui/reference/backends)
+[Backends and capabilities](/reference/backends)
