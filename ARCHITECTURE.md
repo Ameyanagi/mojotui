@@ -1,5 +1,11 @@
 # Architecture
 
+The normative concepts, ownership rules and invariants are defined in
+[`docs/ontology.md`](docs/ontology.md). Package dependency edges and structural
+conformance rules are machine-readable in
+[`architecture/ontology.json`](architecture/ontology.json) and enforced by
+`pixi run ontology-check` as part of the lint/check gate.
+
 Mojotui separates deterministic rendering from terminal I/O and task execution.
 You can use the core and widgets without the application layer, and you can use
 the editor engine without a terminal.
@@ -25,14 +31,18 @@ model -> view -> Frame -> Terminal diff -> FramePatch -> backend -> terminal
 
 ## Package direction
 
-`core` defines geometry, style, cells, buffers, layout, and widget traits. It
-also defines pure terminal capability values and adaptive colors without
-reading the environment. `text` adds grapheme width and rich text. Widgets
-depend on those two packages.
+`core` defines geometry, Unicode scalar/grapheme cell-width primitives, style,
+cells, buffers, layout, and widget traits. It also defines pure terminal
+capability values and adaptive colors without reading the environment. `text`
+adds rich text on top of core; its historical width API re-exports the
+core-owned measurement functions. Widgets depend on core and text.
 
-`terminal` owns presentation, while `event` parses input and polls descriptors.
-Both packages call the private POSIX boundary where the standard library lacks
-a safe terminal operation. Platform pointers do not appear in public types.
+`terminal` owns presentation, while `event` parses input, resolves contextual key
+sequences and polls descriptors. Generic keymap primitives live in `event`;
+`app/keymap.mojo` remains a compatibility re-export, so editor controllers do
+not depend on the application coordinator. Both terminal and event packages
+call the private POSIX boundary where the standard library lacks a safe
+terminal operation. Platform pointers do not appear in public types.
 
 `app` owns sequential model updates, bounded messages, focus, keymaps, hit
 testing, operation generations, and the runtime-neutral adapter contract.

@@ -10,12 +10,12 @@ def test_poll_reports_timeout_and_readiness() raises:
     var pipe = Pipe()
     var input_descriptor = pipe.fd_in.value().value
 
-    var empty = poll_readable(input_descriptor, 0)
+    var empty = poll_readable(Int(input_descriptor), 0)
     assert_true(empty.timed_out)
     assert_false(empty.readable)
 
     pipe.write_bytes("x".as_bytes())
-    var ready = poll_readable(input_descriptor, 100)
+    var ready = poll_readable(Int(input_descriptor), 100)
     assert_true(ready.readable)
     assert_false(ready.timed_out)
     assert_equal(pipe.fd_in.value().value, input_descriptor)
@@ -24,7 +24,7 @@ def test_poll_reports_timeout_and_readiness() raises:
 def test_reactor_reads_a_ready_event_batch() raises:
     var pipe = Pipe()
     var input_descriptor = pipe.fd_in.value().value
-    var reactor = PosixReactor(input_descriptor, terminal_descriptor=-1)
+    var reactor = PosixReactor(Int(input_descriptor), terminal_descriptor=-1)
     var parser = InputParser()
 
     pipe.write_bytes("q".as_bytes())
@@ -43,9 +43,9 @@ def test_reactor_wakes_for_background_message_pipe() raises:
     var input_descriptor = input_pipe.fd_in.value().value
     var wakeup_descriptor = wakeup_pipe.fd_in.value().value
     var reactor = PosixReactor(
-        input_descriptor,
+        Int(input_descriptor),
         terminal_descriptor=-1,
-        wakeup_descriptor=wakeup_descriptor,
+        wakeup_descriptor=Int(wakeup_descriptor),
     )
     wakeup_pipe.write_bytes("!".as_bytes())
     var observed = reactor.wait(100)

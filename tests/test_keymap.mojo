@@ -1,6 +1,11 @@
 from std.testing import TestSuite, assert_equal, assert_false, assert_true
 
 from mojotui import KeyChord, KeyEvent, Keymap, KeymapState
+from mojotui.event import (
+    KeyChord as EventKeyChord,
+    Keymap as EventKeymap,
+    KeymapState as EventKeymapState,
+)
 
 
 def test_context_binding_overrides_global_binding() raises:
@@ -100,3 +105,12 @@ def test_release_in_new_context_clears_pending_exact_before_flush() raises:
 
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
+
+
+def test_event_package_owns_public_keymap_contract() raises:
+    var keymap = EventKeymap[Int]()
+    keymap.bind_key("editor", EventKeyChord.character("x"), 42)
+    var state = EventKeymapState[Int]()
+    var result = keymap.resolve(state, EventKeyChord.character("x"), "editor", 0)
+    assert_equal(len(result.actions), 1)
+    assert_equal(result.actions[0], 42)

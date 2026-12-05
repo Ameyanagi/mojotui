@@ -16,3 +16,4 @@ from .input import (
     UnknownEvent,
 )
 from .reactor import PosixReactor, ReactorPoll
+from .keymap import KeyChord, KeyResolution, Keymap, KeymapState

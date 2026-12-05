@@ -1,0 +1,79 @@
+name: Update Nix flake lock
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: nix-flake-lock
+  cancel-in-progress: false
+
+jobs:
+  update-lock:
+    name: Resolve and validate Nix inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+          ref: development
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b1 # v31.11.3
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve and update flake inputs
+        run: nix flake update
+
+      - name: Validate flake outputs
+        run: nix flake check --no-build --show-trace
+
+      - name: Smoke-test development shell
+        run: nix develop --command bash -euc 'pixi --version && git --version && python3 --version'
+
+      - name: Check Nix formatting
+        run: nix fmt -- --fail-on-change --no-cache
+
+      - name: Create lockfile update pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- flake.lock; then
+            echo "flake.lock is already current; no pull request is needed."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C automation/nix-flake-lock
+          git add flake.lock
+          git commit -m "chore(nix): update flake lock"
+          git push --force origin automation/nix-flake-lock
+
+          if gh pr view automation/nix-flake-lock --json number >/dev/null 2>&1; then
+            gh pr edit automation/nix-flake-lock \
+              --title "chore(nix): update flake lock" \
+              --body "Automated Nix input refresh. The workflow resolved the flake lock, evaluated all declared outputs, smoke-tested the Linux development shell, and checked Nix formatting."
+          else
+            gh pr create \
+              --head automation/nix-flake-lock \
+              --base development \
+              --title "chore(nix): update flake lock" \
+              --body "Automated Nix input refresh. The workflow resolved the flake lock, evaluated all declared outputs, smoke-tested the Linux development shell, and checked Nix formatting."
+          fi
+
+          # GITHUB_TOKEN-created PRs do not trigger pull_request workflows.
+          # Dispatch both validation workflows explicitly against the PR branch.
+          gh workflow run CI --ref automation/nix-flake-lock
+          gh workflow run Nix --ref automation/nix-flake-lock

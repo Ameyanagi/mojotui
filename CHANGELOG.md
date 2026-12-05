@@ -4,6 +4,14 @@ All notable user-facing changes to MojoTUI are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
+### Changed
+
+- Upgrade the exact compiler baseline to Mojo 1.2.0.
+- Vendor Moji 0.2.0 source at an immutable upstream commit and compile it with MojoTUI, removing the separately compiled `mojo-moji` runtime dependency.
+- Update package metadata, compiler guards, and compatibility documentation for the source-integrated dependency model.
+
 ## [0.1.2] - 2026-09-05
 
 ### Fixed
@@ -62,7 +70,8 @@ a corresponding Git tag or GitHub source release. Its runtime compiler metadata
 was broader than the precompiled ABI contract. Version `0.1.1` supersedes it;
 new consumers should not install `0.1.0`.
 
-[Unreleased]: https://github.com/Ameyanagi/mojotui/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/zharia/mojotui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/zharia/mojotui/releases/tag/v0.2.0
 [0.1.2]: https://github.com/Ameyanagi/mojotui/releases/tag/v0.1.2
 [0.1.1]: https://github.com/Ameyanagi/mojotui/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Ameyanagi/mojo-channel

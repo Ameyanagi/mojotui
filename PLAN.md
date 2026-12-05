@@ -15,6 +15,31 @@ runtime dependencies.
 Implementation is gated. Each phase must meet its exit criteria before later
 layers can rely on it.
 
+
+## Compiler modernization: Mojo 1.2.0
+
+**Target:** Bring the fork to exact stable Mojo `1.2.0` compatibility before it is adopted as a dependency by Hyrx++ and other consumers.
+
+The `0.2.0` package and source manifest now target exact stable Mojo `1.2.0`. This is an intentional compiler-specific package boundary, not a claim of source compatibility with other Mojo releases. The migration is complete; do not publish until the release audit, metadata review, and distribution contract are closed.
+
+### Work
+
+1. Pin exact Mojo `1.2.0`, vendor Moji 0.2.0 from an immutable upstream commit, and regenerate `pixi.lock` from a clean environment.
+2. Resolve compiler diagnostics and API changes while preserving strict nominal typing, static generic contracts, deterministic rendering and the narrow audited unsafe/FFI boundary.
+3. Review all dependency pins and the Conda recipe so both vendored Moji and MojoTUI are compiled with the same compiler; remove the external `mojo-moji` package dependency.
+4. Run the complete locked test suite, compile-fail fixtures, formatting and README checks, strict compiler lint, type-policy checks, unsafe audit, examples, benchmarks and PTY lifecycle suite.
+5. Build the source and binary package from a clean checkout; test installation and representative consumer compilation in fresh Pixi environments on every supported platform.
+6. Update compatibility, migration, changelog and release documentation; publish a new compiler-specific package and source release only after all gates pass.
+
+### Exit criteria
+
+- Exact Mojo 1.2.0 is recorded in `pixi.toml`, `pixi.lock`, recipe metadata and release notes.
+- No warnings are hidden by weakening compiler or type checks.
+- Full source, PTY and installed-package consumer suites pass on the supported platform matrix.
+- The package installs both `moji.mojoc` and `mojotui.mojoc` and compiles a fresh consumer pinned to Mojo 1.2.0 without an external `mojo-moji` package.
+
+**Status:** Mojo 1.2.0 source and package compatibility validation is complete on `main`. Moji 0.2.0 is vendored from immutable upstream commit `6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e`; the workspace and recipe target exact Mojo 1.2.0. The full source, installed-consumer, Nix, and clean-source-archive matrix passed on Linux x86-64, Linux ARM64, and macOS ARM64. The migration, package and benchmark workstreams were consolidated through PRs #1–#8 and promoted to `main` by PR #9 (merge commit `e7295ea9b1b16019138f4daa5c25d5ed8b1c6cde`). CI, Nix and source-artifact smoke all passed on that merge commit. The repeated benchmark comparison and 101-sample collection-tail follow-up are documented in `benchmarks/results/mojo-1.0.0-vs-1.2.0-2026-12-05.md`. The official Mojo 1.1.0 and 1.2.0 release-note source audit is complete; see [`docs/mojo-1.2.0-migration.md`](docs/mojo-1.2.0-migration.md). Publication remains gated by final release metadata review and the distribution decision. The existing hosted Conda channel currently targets a different source repository and exact Mojo 1.0.0, so it cannot publish this fork's Mojo 1.2.0 candidate without a separate channel update.
+
 The Phase 0 evidence and go decision are recorded in
 [`FEASIBILITY.md`](FEASIBILITY.md). Phases 1 through 6 have local
 implementations and test coverage, including the renderer, terminal session,
@@ -49,7 +74,7 @@ commands, default subscriptions, nominal exit control, adapter/application type
 binding, embedded and POSIX terminal hosts, dashboard migration, PTY lifecycle
 coverage, and documented API stability tiers.
 
-Stage G is implemented locally on pinned stable Mojo `1.0.0`. Adapter batches
+Stage G is implemented on pinned stable Mojo `1.2.0`. Adapter batches
 are retained losslessly across queue pressure, host turns have a finite message
 budget, subscriptions reconcile after each batch, and `HostSchedule` separates
 tick, Escape, frame, and adapter deadlines. Tick and resize messages coalesce
@@ -148,7 +173,7 @@ design around heterogeneous collections of runtime trait objects. Use closed
 
 ### Strict types
 
-The pinned stable Mojo `1.0.0` release uses `def` as the standard function declaration
+The pinned stable Mojo `1.2.0` release uses `def` as the standard function declaration
 syntax. `fn` is deprecated upstream and is rejected by project policy and the
 warnings-as-errors build. This project preserves the strict semantics formerly
 associated with `fn`: arguments and returned values are statically typed,
@@ -159,7 +184,7 @@ documented in [`TYPE_SAFETY.md`](TYPE_SAFETY.md).
 
 ### Stable language policy
 
-- Pin stable Mojo `1.0.0` exactly in `pixi.toml`, `pixi.lock`, and the package
+- Pin stable Mojo `1.2.0` exactly in `pixi.toml`, `pixi.lock`, and the package
   recipe. Do not add a prerelease compiler lane or an unbounded dependency.
 - Use `def` for functions, methods, closures, and function types. Do not add
   `fn`, including in examples or generated fixtures.
@@ -168,7 +193,7 @@ documented in [`TYPE_SAFETY.md`](TYPE_SAFETY.md).
   initialization, and `deinit` for consuming deinitialization.
 - Prefer trait-constrained static generics and `comptime` control flow. Avoid
   dynamic erasure and private runtime/compiler APIs.
-- Keep imports explicit. Mojo `1.0.0` rejects implicit intra-package access and
+- Keep imports explicit. Mojo `1.2.0` rejects implicit intra-package access and
   combining same-named imported functions into an overload set.
 - Prefer safe standard-library values and operations. Pointer and raw
   memory APIs are permitted only inside the audited platform boundary.
@@ -900,7 +925,7 @@ after every target passes.
 | POSIX ABIs differ | Use a narrow audited boundary and allow a minimal C shim. |
 | Dynamic trait objects are unavailable | Use static generics, immediate rendering, and closed variants. |
 | Grapheme count differs from terminal width | Use moji's versioned width tables and conformance tests. |
-| Compiler upgrades break source | Keep stable `1.0.0` exact and upgrade only through tested commits. |
+| Compiler upgrades break source | Keep the currently validated stable `1.2.0` exact and upgrade only through tested commits. |
 | Editor scope delays usable rendering | Ship it as an independent later subsystem. |
 | Terminal state leaks after failure | Use a session guard and PTY lifecycle tests. |
 | Unsafe optimization spreads | Enforce a zero-default budget and an explicit allowlist in CI. |

@@ -8,31 +8,28 @@ fixture_dir="$(mktemp -d "${TMPDIR:-/tmp}/mojotui-release-contract.XXXXXX")"
 trap 'rm -rf -- "$fixture_dir"' EXIT
 
 write_metadata() {
-  local version="${1:-0.1.1}"
-  local mojo="${2:-==1.0.0}"
-  local moji="${3:-==0.1.0}"
-  local recipe_version="${4:-$version}"
+  local version="${1:-0.2.0}"
+  local mojo="${2:-==1.2.0}"
+  local recipe_version="${3:-$version}"
+  local recipe_mojo="${4:-$mojo}"
   printf '%s\n' \
     '[workspace]' \
     "version = \"$version\"" \
     '[dependencies]' \
-    "mojo = \"$mojo\"" \
-    "mojo-moji = \"$moji\"" >"${fixture_dir}/pixi.toml"
-  mkdir -p "${fixture_dir}/conda.recipe"
+    "mojo = \"$mojo\"" >"${fixture_dir}/pixi.toml"
+  mkdir -p "${fixture_dir}/conda.recipe" "${fixture_dir}/moji"
   printf '%s\n' \
     'context:' \
     "  version: \"$recipe_version\"" \
     'requirements:' \
     '  build:' \
-    '    - mojo-compiler ==1.0.0' \
-    '    - mojo-moji ==0.1.0' \
+    "    - mojo-compiler $recipe_mojo" \
     '  host:' \
-    '    - mojo-compiler ==1.0.0' \
-    '    - mojo-moji ==0.1.0' \
+    "    - mojo-compiler $recipe_mojo" \
     '  run:' \
-    '    - mojo-compiler ==1.0.0' \
-    '    - mojo-moji ==0.1.0' >"${fixture_dir}/conda.recipe/recipe.yaml"
-  printf '## [%s] - 2026-08-22\n' "$version" >"${fixture_dir}/CHANGELOG.md"
+    "    - mojo-compiler $recipe_mojo" >"${fixture_dir}/conda.recipe/recipe.yaml"
+  printf '%s\n' 'Upstream commit: 6cdab9d08cd7390f8e5ee0b9f61d64340f90c44e' >"${fixture_dir}/moji/UPSTREAM.md"
+  printf '## [%s] - 2026-12-05\n' "$version" >"${fixture_dir}/CHANGELOG.md"
 }
 
 expect_failure() {
@@ -52,14 +49,14 @@ git -C "$fixture_dir" add .
 git -C "$fixture_dir" commit --quiet -m 'release fixture'
 commit="$(git -C "$fixture_dir" rev-parse HEAD)"
 git -C "$fixture_dir" update-ref refs/remotes/origin/main "$commit"
-git -C "$fixture_dir" tag --annotate v0.1.1 -m 'annotated release'
+git -C "$fixture_dir" tag --annotate v0.2.0 -m 'annotated release'
 
 run_tag_check() {
   local sha="${1:-$commit}"
   (
     cd "$fixture_dir"
-    GITHUB_REF='refs/tags/v0.1.1' \
-      GITHUB_REF_NAME='v0.1.1' \
+    GITHUB_REF='refs/tags/v0.2.0' \
+      GITHUB_REF_NAME='v0.2.0' \
       GITHUB_SHA="$sha" \
       bash "$contract_check"
   )
@@ -70,18 +67,20 @@ run_tag_check >/dev/null
 zero_sha="0000000000000000000000000000000000000000"
 expect_failure 'a mismatched tag target' run_tag_check "$zero_sha"
 
-git -C "$fixture_dir" tag --delete v0.1.1 >/dev/null
-git -C "$fixture_dir" tag v0.1.1
+git -C "$fixture_dir" tag --delete v0.2.0 >/dev/null
+git -C "$fixture_dir" tag v0.2.0
 expect_failure 'a lightweight tag' run_tag_check
-git -C "$fixture_dir" tag --delete v0.1.1 >/dev/null
-git -C "$fixture_dir" tag --annotate v0.1.1 -m 'annotated release'
+git -C "$fixture_dir" tag --delete v0.2.0 >/dev/null
+git -C "$fixture_dir" tag --annotate v0.2.0 -m 'annotated release'
 
-write_metadata 0.1.1 '>=1.0'
+write_metadata 0.2.0 '>=1.2'
 expect_failure 'an inexact workspace compiler' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
-write_metadata 0.1.1 ==1.0.0 ==0.1.0 0.1.2
+write_metadata 0.2.0 ==1.2.0 0.2.0 ==1.0.0
+expect_failure 'a compiler recipe mismatch' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
+write_metadata 0.2.0 ==1.2.0 0.1.9
 expect_failure 'a recipe version mismatch' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
 write_metadata
-perl -0pi -e 's/mojo-moji ==0\.1\.0/mojo-moji/' "${fixture_dir}/conda.recipe/recipe.yaml"
+perl -0pi -e 's/mojo-compiler ==1\.2\.0/mojo-compiler/' "${fixture_dir}/conda.recipe/recipe.yaml"
 expect_failure 'an inexact recipe dependency' bash -c "cd '$fixture_dir' && bash '$contract_check' --metadata-only"
 
 if ! grep -Fq 'GH_REPO: ${{ github.repository }}' "$release_workflow"; then
@@ -89,4 +88,4 @@ if ! grep -Fq 'GH_REPO: ${{ github.repository }}' "$release_workflow"; then
   exit 1
 fi
 
-echo 'release contract tests passed (metadata, exact dependencies, annotated tag, target, ancestry, and repository context)'
+echo 'release contract tests passed (source provenance, exact compiler, annotated tag, target, ancestry, and repository context)'

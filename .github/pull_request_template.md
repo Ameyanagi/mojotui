@@ -6,6 +6,8 @@ Describe the behavior or contract changed and why.
 
 - [ ] `pixi run --locked check`
 - [ ] Documentation and changelog updated when user-visible
+- [ ] Ontology and machine-readable contract updated when architecture/ownership changes
+- [ ] `pixi run ontology-check` passes
 - [ ] Benchmarks included for performance claims
 - [ ] Generated-data provenance updated when applicable
 

@@ -6,12 +6,13 @@ No pointer or platform ABI type from this module is exposed publicly. See
 
 from std.collections import Array, List
 from std.ffi import c_int, c_short, c_uint, c_ulong, external_call, get_errno
-from std.io import FileDescriptor, FileHandle
+from std.io import FileHandle
 from std.io.file import O_CLOEXEC, O_CREAT, O_WRONLY
 from std.pathlib import Path
 from std.os.path import islink
 from std.stat import S_ISREG
-from std.sys import CompilationTarget, is_little_endian
+from std.sys import CompilationTarget
+from std.sys.info import Endian
 
 
 comptime _TERMIOS_WORDS = 32
@@ -98,7 +99,7 @@ struct PosixTerminalMode(Movable):
         self.saved = Array[UInt64, _TERMIOS_WORDS](fill=0)
         self.active = False
 
-        if not FileDescriptor(descriptor).isatty():
+        if not RawFileDescriptor(Int32(descriptor)).isatty():
             raise Error(
                 String(
                     "input descriptor ",
@@ -230,7 +231,7 @@ def poll_readable_pair(
 ) raises -> PosixPollPairStatus:
     """Wait for input plus an optional second descriptor in one libc call."""
     comptime assert (
-        is_little_endian()
+        Endian.native() == Endian.little
     ), "POSIX poll packing requires a little-endian target"
     # `struct pollfd` is eight bytes on both targets: one 32-bit descriptor,
     # followed by the requested and returned 16-bit event masks. Packing the
@@ -277,10 +278,10 @@ def poll_readable(descriptor: Int, timeout_ms: Int) raises -> PosixPollStatus:
 
 
 def read_available(descriptor: Int, limit: Int = 4096) raises -> List[UInt8]:
-    """Read one ready descriptor through Mojo's safe `FileDescriptor` API."""
+    """Read one ready descriptor through Mojo's `RawFileDescriptor` API."""
     var capacity = max(1, min(limit, 65536))
     var storage = List[UInt8](length=capacity, fill=0)
-    var fd = FileDescriptor(descriptor)
+    var fd = RawFileDescriptor(Int32(descriptor))
     var count = fd.read_bytes(storage)
     var result = List[UInt8](capacity=count)
     for index in range(count):
@@ -299,9 +300,9 @@ def write_all(descriptor: Int, content: StringSlice) raises:
         # libc reads at most the remaining count and retains no pointer. A
         # partial write may end inside UTF-8, so progress is byte-granular.
         var written = external_call["write", Int](
-            descriptor,
+            c_int(descriptor),
             bytes.unsafe_ptr().unsafe_offset(offset),
-            payload.byte_length() - offset,
+            c_ulong(payload.byte_length() - offset),
         )
         if written < 0:
             if get_errno().value == _EINTR:
@@ -328,7 +329,7 @@ def atomic_replace_file(var source: String, var destination: String) raises:
     # provide null-terminated read-only C views. POSIX `rename` retains no
     # pointer and atomically replaces `destination` on the same filesystem.
     var status = external_call["rename", c_int](
-        source.as_c_string_slice(), destination.as_c_string_slice()
+        source.as_c_string_span(), destination.as_c_string_span()
     )
     if status != 0:
         raise Error("atomic file replace failed with errno ", String(get_errno().value))
@@ -386,7 +387,7 @@ def write_atomic_file(
     # SAFETY: the owned string is NUL-free and live for open(2), flags are the
     # native platform constants, and the variadic mode is promoted to c_int.
     var descriptor = external_call["open", c_int, num_fixed_args=2](
-        temporary_path.as_c_string_slice(),
+        temporary_path.as_c_string_span(),
         c_int(O_WRONLY | O_CREAT | O_CLOEXEC | exclusive),
         c_int(0o600),
     )
@@ -474,5 +475,5 @@ def write_atomic_file(
     except error:
         # SAFETY: unlink only the temporary path successfully created here.
         # The directory is caller-controlled and no pointer survives the call.
-        _ = external_call["unlink", c_int](temporary_path.as_c_string_slice())
+        _ = external_call["unlink", c_int](temporary_path.as_c_string_span())
         raise error^

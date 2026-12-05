@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "ontology": "docs/ontology.md",
+  "packages": {
+    "core": {
+      "allowed_dependencies": [],
+      "role": "Pure geometry, Unicode cell-width primitives, style, cells, buffers, layout and widget contracts."
+    },
+    "text": {
+      "allowed_dependencies": [
+        "core"
+      ],
+      "role": "Unicode-aware rich text built on core cell-width primitives."
+    },
+    "widgets": {
+      "allowed_dependencies": [
+        "core",
+        "text"
+      ],
+      "role": "Immediate-mode visual components."
+    },
+    "terminal": {
+      "allowed_dependencies": [
+        "core",
+        "platform"
+      ],
+      "role": "Frame lifecycle, backends, terminal sessions and presentation."
+    },
+    "event": {
+      "allowed_dependencies": [
+        "core",
+        "platform"
+      ],
+      "role": "Typed input observations, parsing, key-sequence mapping and readiness polling."
+    },
+    "app": {
+      "allowed_dependencies": [
+        "core",
+        "event",
+        "terminal"
+      ],
+      "role": "Sequential application state transitions and runtime coordination."
+    },
+    "editor": {
+      "allowed_dependencies": [
+        "core",
+        "event",
+        "platform",
+        "text",
+        "widgets"
+      ],
+      "role": "Document editing semantics, editor projection and file services."
+    },
+    "forms": {
+      "allowed_dependencies": [
+        "core",
+        "editor",
+        "text",
+        "widgets"
+      ],
+      "role": "Higher-level controls composed from editor and widget primitives."
+    },
+    "platform": {
+      "allowed_dependencies": [],
+      "role": "Private POSIX and FFI boundary."
+    }
+  },
+  "pure_packages": [
+    "core",
+    "text",
+    "widgets"
+  ],
+  "platform_boundary": {
+    "package": "platform",
+    "allowed_unsafe_paths": [
+      "mojotui/platform/posix.mojo"
+    ],
+    "forbidden_tokens_outside": [
+      "UnsafePointer",
+      "DTypePointer",
+      "external_call",
+      "OwnedDLHandle"
+    ]
+  },
+  "structural_contracts": [
+    {
+      "id": "forms-use-editor",
+      "path": "mojotui/forms/controls.mojo",
+      "must_contain": [
+        "from ..editor.widget import",
+        "from ..editor.commands import"
+      ],
+      "reason": "Forms must reuse the editor state and command model rather than introduce a parallel text model."
+    },
+    {
+      "id": "core-widget-contract",
+      "path": "mojotui/core/widget.mojo",
+      "must_contain": [
+        "trait Widget:",
+        "trait StatefulWidget:"
+      ],
+      "reason": "Widget rendering contracts belong to the core layer."
+    },
+    {
+      "id": "terminal-frame-authority",
+      "path": "mojotui/terminal/frame.mojo",
+      "must_contain": [
+        "struct Frame",
+        "struct CompletedFrame",
+        "struct FramePatch"
+      ],
+      "reason": "Frame transaction artefacts belong to the terminal presentation layer."
+    },
+    {
+      "id": "terminal-session-ownership",
+      "path": "mojotui/terminal/session.mojo",
+      "must_contain": [
+        "struct TerminalSession",
+        "def close("
+      ],
+      "reason": "Terminal mode acquisition and restoration belong to the scoped session owner."
+    },
+    {
+      "id": "app-runtime-boundary",
+      "path": "mojotui/app/adapter.mojo",
+      "must_contain": [
+        "trait RuntimeAdapter",
+        "struct RuntimeScope"
+      ],
+      "reason": "Runtime-specific effect execution must cross the adapter boundary."
+    },
+    {
+      "id": "editor-document-authority",
+      "path": "mojotui/editor/document.mojo",
+      "must_contain": [
+        "struct Document"
+      ],
+      "reason": "The editor document is a distinct logical data model, not a widget or form control."
+    },
+    {
+      "id": "event-keymap-ownership",
+      "path": "mojotui/event/keymap.mojo",
+      "must_contain": [
+        "struct KeyChord",
+        "struct KeymapState",
+        "struct Keymap",
+        "from .input import"
+      ],
+      "reason": "Generic key-sequence interpretation belongs to the input/event layer, not the application coordinator."
+    },
+    {
+      "id": "app-keymap-compatibility",
+      "path": "mojotui/app/keymap.mojo",
+      "must_contain": [
+        "from ..event.keymap import"
+      ],
+      "reason": "Preserve the established app import path as a compatibility re-export while the event layer owns the implementation."
+    },
+    {
+      "id": "editor-event-decoupling",
+      "path": "mojotui/editor/controllers.mojo",
+      "must_contain": [
+        "from ..event.keymap import"
+      ],
+      "reason": "Editor controller mappings depend on input contracts, not on the application host package."
+    },
+    {
+      "id": "core-unicode-ownership",
+      "path": "mojotui/core/cell.mojo",
+      "must_contain": [
+        "from .unicode import grapheme_width"
+      ],
+      "reason": "Cell integrity depends on a core-owned grapheme-width primitive; core must not import the higher-level text package."
+    },
+    {
+      "id": "text-width-compatibility",
+      "path": "mojotui/text/width.mojo",
+      "must_contain": [
+        "from ..core.unicode import",
+        "grapheme_width"
+      ],
+      "reason": "Preserve the established text width import path while keeping primitive Unicode measurement owned by core."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "acyclic-package-graph",
+      "statement": "Internal package dependencies follow the declared acyclic graph.",
+      "enforcement": "static",
+      "evidence": [
+        "scripts/check-ontology.py"
+      ]
+    },
+    {
+      "id": "pure-rendering-layers",
+      "statement": "Core, text and widgets do not depend on terminal I/O, clocks, filesystem, OS or FFI facilities.",
+      "enforcement": "static-and-behavioural",
+      "evidence": [
+        "scripts/check-ontology.py",
+        "tests/test_core.mojo",
+        "tests/test_text.mojo",
+        "tests/test_widgets.mojo"
+      ]
+    },
+    {
+      "id": "cell-footprint-integrity",
+      "statement": "Cell writes preserve grapheme footprints and never leave orphaned wide-cell continuations.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_core.mojo",
+        "tests/test_rich_text.mojo",
+        "tests/test_text.mojo"
+      ]
+    },
+    {
+      "id": "frame-history-commit",
+      "statement": "A terminal advances its last-presented frame history only after successful backend presentation.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_ansi_backend.mojo",
+        "scripts/test-short-write.py"
+      ]
+    },
+    {
+      "id": "sequential-model-transitions",
+      "statement": "Application messages transition the authoritative model sequentially.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_app_runtime.mojo",
+        "tests/test_app_host.mojo"
+      ]
+    },
+    {
+      "id": "effects-outside-update",
+      "statement": "Update returns effect descriptions; adapters execute effects outside the state transition.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_effects.mojo",
+        "tests/test_runtime_adapter.mojo"
+      ]
+    },
+    {
+      "id": "bounded-input-and-queues",
+      "statement": "Input parsing, message queues and host turns have explicit bounds or budgets.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "tests/test_input.mojo",
+        "tests/test_message_queue.mojo",
+        "tests/test_reactor.mojo"
+      ]
+    },
+    {
+      "id": "terminal-session-restoration",
+      "statement": "Normal and catchable failure paths attempt terminal-session restoration.",
+      "enforcement": "behavioural",
+      "evidence": [
+        "scripts/test-pty.py",
+        "tests/fixtures/session_probe.mojo"
+      ]
+    },
+    {
+      "id": "unsafe-platform-boundary",
+      "statement": "Unsafe pointer and FFI operations remain in the audited POSIX platform module.",
+      "enforcement": "static-and-behavioural",
+      "evidence": [
+        "scripts/check-unsafe.sh",
+        "mojotui/platform/SAFETY.md"
+      ]
+    },
+    {
+      "id": "editor-form-composition",
+      "statement": "Forms reuse editor state and commands rather than introducing a parallel text model.",
+      "enforcement": "structural-and-behavioural",
+      "evidence": [
+        "mojotui/forms/controls.mojo",
+        "tests/test_forms.mojo",
+        "tests/test_editor_widget.mojo"
+      ]
+    },
+    {
+      "id": "public-api-reference",
+      "statement": "Every top-level exported symbol appears in the API reference.",
+      "enforcement": "static",
+      "evidence": [
+        "scripts/check-api-reference.py",
+        "docs/api.md"
+      ]
+    }
+  ],
+  "ci_gate": {
+    "pixi_task": "ontology-check",
+    "required_by": [
+      "lint"
+    ],
+    "workflow": ".github/workflows/ci.yml",
+    "aggregate_task": "check",
+    "aggregate_requires": [
+      "lint",
+      "test"
+    ],
+    "test_runner": "scripts/test.sh"
+  }
+}

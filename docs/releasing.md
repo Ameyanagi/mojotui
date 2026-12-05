@@ -1,8 +1,13 @@
 # Releasing
 
-Mojotui uses an immutable source tag plus the shared
-[`Ameyanagi/mojo-channel`](https://github.com/Ameyanagi/mojo-channel). Conda-forge
-is a transitive dependency channel, not a requirement for publishing Mojotui.
+Mojotui uses an immutable source tag. The shared
+[`Ameyanagi/mojo-channel`](https://github.com/Ameyanagi/mojo-channel) is the
+intended hosted Conda distribution, while Conda-forge is a transitive dependency
+channel. **Release caveat for this fork's 0.2.0 candidate:** the current channel
+publisher targets `Ameyanagi/mojotui` and exact Mojo `1.0.0`; this candidate
+is in `zharia/mojotui` and requires exact Mojo `1.2.0`. The channel path must
+not be used until that cross-repository contract is corrected and verified.
+See [the Mojo 1.2.0 migration release gate](mojo-1.2.0-migration.md).
 
 1. Update the workspace, recipe, lockfile, changelog, compatibility, and
    security policy. Regenerate `pixi.lock` through Pixi; never edit it manually.
@@ -12,9 +17,12 @@ is a transitive dependency channel, not a requirement for publishing Mojotui.
 4. Create an annotated `vX.Y.Z` tag at the tested `main` commit. The release
    workflow checks the peeled target, `origin/main` ancestry, exact dependency
    metadata, and dated changelog before testing the source archive.
-5. After the protected GitHub source release succeeds, dispatch the central
-   channel workflow for repository `mojotui`, that immutable tag, and
-   `publish=true`. Verify exact clean installs from all three subdirectories.
+5. For this 0.2.0 candidate, do **not** dispatch the central channel
+   workflow: its current source checkout and compiler-version contract do not
+   match this fork. Publish the source archive only if that distribution choice
+   is explicitly approved. Hosted Conda publication requires a separately
+   reviewed channel-repository change followed by exact clean installs and
+   consumer smoke tests on all three native platforms.
 
 Never move a published tag or overwrite a channel artifact. A correction uses
 a new patch version; `0.1.1` follows this rule because `0.1.0` was already
