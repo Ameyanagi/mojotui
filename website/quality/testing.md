@@ -38,6 +38,7 @@ pixi run type-check
 pixi run unsafe-check
 pixi run readme-check
 pixi run api-reference-check
+pixi run ontology-check
 pixi run source-artifact-check
 ```
 
