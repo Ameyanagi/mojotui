@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Nix
-        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+        uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b1 # v31.11.3
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -42,10 +42,4 @@ jobs:
         run: nix develop --command bash -euc 'pixi --version && git --version && python3 --version'
 
       - name: Check Nix formatting
-        run: |
-          nix fmt -- --no-cache
-          if ! git diff --quiet -- flake.nix; then
-            echo "::error::nixfmt changed flake.nix; formatter output follows"
-            git --no-pager diff -- flake.nix
-            exit 1
-          fi
+        run: nix fmt -- --fail-on-change --no-cache
