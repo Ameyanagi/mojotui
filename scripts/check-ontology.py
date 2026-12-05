@@ -60,6 +60,34 @@ def dependency_violations(package: str, dependencies: set[str], packages: dict) 
     )
 
 
+def dependency_graph_errors(packages: dict) -> list[str]:
+    errors: list[str] = []
+    dependents = {name: [] for name in packages}
+    indegree = {name: 0 for name in packages}
+    for name, record in packages.items():
+        for dependency in record["allowed_dependencies"]:
+            if dependency not in packages:
+                errors.append(f"package {name!r} depends on undeclared package {dependency!r}")
+                continue
+            indegree[name] += 1
+            dependents[dependency].append(name)
+
+    ready = [name for name, degree in indegree.items() if degree == 0]
+    visited = 0
+    while ready:
+        dependency = ready.pop()
+        visited += 1
+        for dependent in dependents[dependency]:
+            indegree[dependent] -= 1
+            if indegree[dependent] == 0:
+                ready.append(dependent)
+
+    if visited != len(packages):
+        cyclic = sorted(name for name, degree in indegree.items() if degree > 0)
+        errors.append("package dependency graph contains a cycle involving: " + ", ".join(cyclic))
+    return errors
+
+
 def self_test() -> None:
     cases = {
         "from ..core.buffer import Buffer": {"core"},
@@ -81,13 +109,23 @@ def self_test() -> None:
         fail(["allowed dependency was rejected by ontology self-test"])
     if dependency_violations("core", {"terminal"}, fixture) != ["terminal"]:
         fail(["forbidden dependency was not rejected by ontology self-test"])
+    if not dependency_graph_errors({
+        "upper": {"allowed_dependencies": ["lower"]},
+        "lower": {"allowed_dependencies": []},
+    }) == []:
+        fail(["acyclic package graph was rejected by ontology self-test"])
+    if not dependency_graph_errors({
+        "upper": {"allowed_dependencies": ["lower"]},
+        "lower": {"allowed_dependencies": ["upper"]},
+    }):
+        fail(["cyclic package graph was accepted by ontology self-test"])
 
 
 def main() -> None:
     self_test()
     contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
     packages = contract["packages"]
-    errors: list[str] = []
+    errors: list[str] = dependency_graph_errors(packages)
     source_files = sorted((ROOT / "mojotui").rglob("*.mojo"))
     seen_packages: set[str] = set()
 
