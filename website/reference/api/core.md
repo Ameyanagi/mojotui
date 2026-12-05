@@ -145,6 +145,11 @@ Generic helper to invoke a `StatefulWidget` implementation with caller-owned sta
 - Out-of-bounds reads, invalid validated values, arithmetic overflow and malformed buffer topology are reported through `raises` where specified.
 - Core values and rendering contracts are backend-independent. Terminal sessions, terminal detection and I/O belong to `terminal`, not `core`.
 
+## Exported generic functions
+
+- `render_widget(widget, area, buffer)`
+- `render_stateful_widget(widget, area, buffer, state)`
+
 ## Source map
 
 - [Geometry](https://github.com/zharia/mojotui/blob/main/mojotui/core/geometry.mojo)
